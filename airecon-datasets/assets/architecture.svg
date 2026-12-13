@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 455" font-family="'Segoe UI', system-ui, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="455" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="450" y="24" text-anchor="middle" fill="#f0f6fc" font-size="15" font-weight="bold">How AIRecon Uses These Datasets</text>
+
+  <!-- ═══════════ HuggingFace Hub Box ═══════════ -->
+  <rect x="10" y="33" width="880" height="102" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1.5"/>
+  <text x="18" y="50" fill="#58a6ff" font-size="11" font-weight="bold">📚  HuggingFace Hub — pikpikcu/airecon-datasets</text>
+
+  <!-- recon-playbook (green) -->
+  <rect x="18" y="55" width="200" height="70" rx="6" fill="#0d2818" stroke="#238636" stroke-width="1.5"/>
+  <text x="118" y="75" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">recon-playbook</text>
+  <text x="118" y="92" text-anchor="middle" fill="#7ee787" font-size="10">3,000 entries</text>
+  <text x="118" y="108" text-anchor="middle" fill="#56d364" font-size="9">methodology · phase tactics</text>
+
+  <!-- network-recon (green) -->
+  <rect x="230" y="55" width="200" height="70" rx="6" fill="#0d2818" stroke="#238636" stroke-width="1.5"/>
+  <text x="330" y="75" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">network-recon</text>
+  <text x="330" y="92" text-anchor="middle" fill="#7ee787" font-size="10">3,000 entries</text>
+  <text x="330" y="108" text-anchor="middle" fill="#56d364" font-size="9">port scan · fingerprinting</text>
+
+  <!-- web-vuln-patterns (orange) -->
+  <rect x="452" y="55" width="200" height="70" rx="6" fill="#2d1a00" stroke="#d29922" stroke-width="1.5"/>
+  <text x="552" y="75" text-anchor="middle" fill="#e3b341" font-size="11" font-weight="bold">web-vuln-patterns</text>
+  <text x="552" y="92" text-anchor="middle" fill="#f0c84f" font-size="10">3,000 entries</text>
+  <text x="552" y="108" text-anchor="middle" fill="#f0c84f" font-size="9">XSS · SQLi · SSTI patterns</text>
+
+  <!-- api-security (orange) -->
+  <rect x="664" y="55" width="218" height="70" rx="6" fill="#2d1a00" stroke="#d29922" stroke-width="1.5"/>
+  <text x="773" y="75" text-anchor="middle" fill="#e3b341" font-size="11" font-weight="bold">api-security</text>
+  <text x="773" y="92" text-anchor="middle" fill="#f0c84f" font-size="10">3,000 entries</text>
+  <text x="773" y="108" text-anchor="middle" fill="#f0c84f" font-size="9">REST · GraphQL · auth bypass</text>
+
+  <!-- ═══════════ Arrow: HF Hub → Local Store ═══════════ -->
+  <line x1="450" y1="135" x2="450" y2="153" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="450,155 444,145 456,145" fill="#6e7681"/>
+  <text x="455" y="148" fill="#6e7681" font-size="9">airecon-dataset install</text>
+
+  <!-- ═══════════ Local Dataset Store ═══════════ -->
+  <rect x="275" y="157" width="350" height="44" rx="7" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+  <text x="450" y="177" text-anchor="middle" fill="#c9d1d9" font-size="12" font-weight="bold">🗄️  Local Dataset Store</text>
+  <text x="450" y="194" text-anchor="middle" fill="#6e7681" font-size="10">~/.airecon/datasets/ — fully offline</text>
+
+  <!-- ═══════════ Arrow: Local Store → Agent ═══════════ -->
+  <line x1="450" y1="201" x2="450" y2="218" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="450,220 444,210 456,210" fill="#6e7681"/>
+  <text x="455" y="214" fill="#6e7681" font-size="9">RAG — retrieve per phase</text>
+
+  <!-- ═══════════ AIRecon Agent ═══════════ -->
+  <rect x="180" y="222" width="240" height="52" rx="7" fill="#0c2a4a" stroke="#388bfd" stroke-width="2"/>
+  <text x="300" y="244" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">🤖  AIRecon Agent</text>
+  <text x="300" y="261" text-anchor="middle" fill="#79c0ff" font-size="9">LLM loop · tool executor · pipeline</text>
+
+  <!-- Arrow ↔ Agent–LLM -->
+  <line x1="422" y1="248" x2="490" y2="248" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="490,248 480,243 480,253" fill="#388bfd"/>
+  <polygon points="422,248 432,243 432,253" fill="#388bfd"/>
+
+  <!-- ═══════════ Ollama LLM ═══════════ -->
+  <rect x="492" y="222" width="165" height="52" rx="7" fill="#0c2a4a" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="574" y="244" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">🧠  Ollama LLM</text>
+  <text x="574" y="261" text-anchor="middle" fill="#79c0ff" font-size="9">local · private</text>
+
+  <!-- ═══════════ Pipeline Bus: Agent → 4 Phases ═══════════ -->
+  <!-- Vertical from agent bottom to bus rail -->
+  <line x1="300" y1="274" x2="300" y2="285" stroke="#6e7681" stroke-width="1.5"/>
+  <!-- Horizontal rail connecting all phase centers -->
+  <!-- Phase centers: RECON=95, ANALYSIS=270, EXPLOIT=445, REPORT=620 -->
+  <line x1="95" y1="285" x2="620" y2="285" stroke="#6e7681" stroke-width="1.5"/>
+  <!-- Vertical drop arrows to each phase top (y=300) -->
+  <line x1="95"  y1="285" x2="95"  y2="298" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="95,300 89,290 101,290" fill="#6e7681"/>
+  <line x1="270" y1="285" x2="270" y2="298" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="270,300 264,290 276,290" fill="#6e7681"/>
+  <line x1="445" y1="285" x2="445" y2="298" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="445,300 439,290 451,290" fill="#6e7681"/>
+  <line x1="620" y1="285" x2="620" y2="298" stroke="#6e7681" stroke-width="1.5"/>
+  <polygon points="620,300 614,290 626,290" fill="#6e7681"/>
+
+  <!-- ═══════════ Phase Boxes ═══════════ -->
+
+  <!-- ① RECON (green) -->
+  <rect x="20" y="300" width="150" height="120" rx="6" fill="#0d2818" stroke="#238636" stroke-width="2"/>
+  <text x="95" y="320" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="bold">① RECON</text>
+  <line x1="30" y1="325" x2="160" y2="325" stroke="#238636" stroke-width="0.5" opacity="0.6"/>
+  <text x="95" y="340" text-anchor="middle" fill="#7ee787" font-size="9" font-style="italic">uses:</text>
+  <text x="95" y="354" text-anchor="middle" fill="#7ee787" font-size="9">recon-playbook</text>
+  <text x="95" y="367" text-anchor="middle" fill="#7ee787" font-size="9">network-recon</text>
+  <line x1="30" y1="373" x2="160" y2="373" stroke="#238636" stroke-width="0.5" opacity="0.6"/>
+  <text x="95" y="386" text-anchor="middle" fill="#56d364" font-size="9">subdomain · port</text>
+  <text x="95" y="399" text-anchor="middle" fill="#56d364" font-size="9">service enum</text>
+
+  <!-- Arrow RECON → ANALYSIS -->
+  <line x1="170" y1="360" x2="195" y2="360" stroke="#30363d" stroke-width="2"/>
+  <polygon points="197,360 187,355 187,365" fill="#30363d"/>
+
+  <!-- ② ANALYSIS (blue) -->
+  <rect x="197" y="300" width="147" height="120" rx="6" fill="#0c2338" stroke="#388bfd" stroke-width="2"/>
+  <text x="270" y="320" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">② ANALYSIS</text>
+  <line x1="207" y1="325" x2="334" y2="325" stroke="#388bfd" stroke-width="0.5" opacity="0.6"/>
+  <text x="270" y="340" text-anchor="middle" fill="#79c0ff" font-size="9" font-style="italic">uses:</text>
+  <text x="270" y="354" text-anchor="middle" fill="#79c0ff" font-size="9">web-vuln-patterns</text>
+  <text x="270" y="367" text-anchor="middle" fill="#79c0ff" font-size="9">api-security</text>
+  <line x1="207" y1="373" x2="334" y2="373" stroke="#388bfd" stroke-width="0.5" opacity="0.6"/>
+  <text x="270" y="386" text-anchor="middle" fill="#79c0ff" font-size="9">vuln detection</text>
+  <text x="270" y="399" text-anchor="middle" fill="#79c0ff" font-size="9">pattern match</text>
+
+  <!-- Arrow ANALYSIS → EXPLOIT -->
+  <line x1="344" y1="360" x2="369" y2="360" stroke="#30363d" stroke-width="2"/>
+  <polygon points="371,360 361,355 361,365" fill="#30363d"/>
+
+  <!-- ③ EXPLOIT (red) -->
+  <rect x="371" y="300" width="148" height="120" rx="6" fill="#2d1010" stroke="#f85149" stroke-width="2"/>
+  <text x="445" y="320" text-anchor="middle" fill="#f85149" font-size="12" font-weight="bold">③ EXPLOIT</text>
+  <line x1="381" y1="325" x2="509" y2="325" stroke="#f85149" stroke-width="0.5" opacity="0.6"/>
+  <text x="445" y="340" text-anchor="middle" fill="#ff7b72" font-size="9" font-style="italic">uses:</text>
+  <text x="445" y="354" text-anchor="middle" fill="#ff7b72" font-size="9">web-vuln-patterns</text>
+  <text x="445" y="367" text-anchor="middle" fill="#ff7b72" font-size="9">api-security</text>
+  <line x1="381" y1="373" x2="509" y2="373" stroke="#f85149" stroke-width="0.5" opacity="0.6"/>
+  <text x="445" y="386" text-anchor="middle" fill="#ff7b72" font-size="9">payload · PoC</text>
+  <text x="445" y="399" text-anchor="middle" fill="#ff7b72" font-size="9">validation</text>
+
+  <!-- Arrow EXPLOIT → REPORT -->
+  <line x1="519" y1="360" x2="544" y2="360" stroke="#30363d" stroke-width="2"/>
+  <polygon points="546,360 536,355 536,365" fill="#30363d"/>
+
+  <!-- ④ REPORT (gray) -->
+  <rect x="546" y="300" width="148" height="120" rx="6" fill="#1e232a" stroke="#6e7681" stroke-width="2"/>
+  <text x="620" y="320" text-anchor="middle" fill="#c9d1d9" font-size="12" font-weight="bold">④ REPORT</text>
+  <line x1="556" y1="325" x2="684" y2="325" stroke="#6e7681" stroke-width="0.5" opacity="0.6"/>
+  <text x="620" y="347" text-anchor="middle" fill="#8b949e" font-size="9">findings summary</text>
+  <text x="620" y="362" text-anchor="middle" fill="#8b949e" font-size="9">severity rating</text>
+  <text x="620" y="377" text-anchor="middle" fill="#8b949e" font-size="9">evidence log</text>
+  <text x="620" y="396" text-anchor="middle" fill="#8b949e" font-size="9">structured output</text>
+
+  <!-- Arrow REPORT → Doc -->
+  <line x1="694" y1="360" x2="718" y2="360" stroke="#6e7681" stroke-width="2"/>
+  <polygon points="720,360 710,355 710,365" fill="#6e7681"/>
+
+  <!-- Security Report Document -->
+  <rect x="722" y="318" width="70" height="84" rx="5" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+  <text x="757" y="355" text-anchor="middle" font-size="24">📄</text>
+  <text x="757" y="374" text-anchor="middle" fill="#8b949e" font-size="10">Security</text>
+  <text x="757" y="387" text-anchor="middle" fill="#8b949e" font-size="10">Report</text>
+
+  <!-- ═══════════ Legend footer ═══════════ -->
+  <rect x="10" y="432" width="880" height="18" rx="4" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <rect x="18" y="437" width="10" height="8" rx="1" fill="#0d2818" stroke="#238636" stroke-width="1"/>
+  <text x="32" y="446" fill="#7ee787" font-size="9">RECON phase datasets</text>
+  <rect x="155" y="437" width="10" height="8" rx="1" fill="#2d1a00" stroke="#d29922" stroke-width="1"/>
+  <text x="169" y="446" fill="#f0c84f" font-size="9">ANALYSIS + EXPLOIT datasets</text>
+  <text x="420" y="446" fill="#6e7681" font-size="9">12,000 entries total · 0 cross-split duplicates · 100% offline — no data leaves your machine</text>
+
+</svg>

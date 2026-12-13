@@ -1,0 +1,15 @@
+{
+  "soc-analyst-en": "blue_team",
+  "blue_team_defense_dataset": "blue_team",
+  "threat-intelligence": "blue_team",
+  "gdpr-en": "general",
+  "incident-response-playbooks": "blue_team",
+  "linux_window_priv_esic_dataset": "red_team",
+  "nist-csf-en": "general",
+  "m365-security-en": "blue_team",
+  "YARA_Rules_Dataset": "blue_team",
+  "Forensic_Toolkit_Dataset": "blue_team",
+  "Cryptanalysis_Toolkit_Dataset": "general",
+  "supply-chain-attacks-en": "red_team",
+  "ANTI_forensic_dataset.jsonl": "red_team"
+}

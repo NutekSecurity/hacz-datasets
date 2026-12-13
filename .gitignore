@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Temp logs from the one-time Git LFS pointer recovery
+_lfs_fix*.log

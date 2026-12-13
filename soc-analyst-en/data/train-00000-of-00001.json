@@ -1,0 +1,3467 @@
+[
+  {
+    "type": "playbook",
+    "alert_type": "phishing",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Verify email headers (SPF/DKIM/DMARC)",
+      "Analyze suspicious URL with VirusTotal and URLScan",
+      "Check if other users received same email",
+      "Review proxy logs for any clicks",
+      "Analyze attachments in sandbox"
+    ],
+    "investigation_steps": [
+      "Extract IOCs (URL, domain, attachment hash)",
+      "Search IOCs in SIEM for past 30 days",
+      "Identify all recipients via mail server logs",
+      "Check network connections to suspicious domains",
+      "Analyze user endpoint via EDR"
+    ],
+    "containment_actions": [
+      "Block domain/URL on proxy and firewall",
+      "Delete email from all mailboxes",
+      "Reset compromised user password",
+      "Isolate endpoint if payload executed"
+    ],
+    "eradication_steps": [
+      "Scan endpoint with EDR",
+      "Remove malware and persistence mechanisms",
+      "Check for malicious email forwarding rules",
+      "Update detection signatures"
+    ],
+    "recovery_steps": [
+      "Reimage endpoint from clean image if needed",
+      "Re-enable user access after verification",
+      "Monitor account for 30 days",
+      "Send security awareness communication"
+    ],
+    "mitre_techniques": [
+      "T1566.001",
+      "T1566.002",
+      "T1204.001",
+      "T1204.002"
+    ],
+    "tools_required": [
+      "SIEM (Splunk/Sentinel)",
+      "VirusTotal",
+      "URLScan.io",
+      "EDR (CrowdStrike/Defender)",
+      "Sandbox (Any.Run)"
+    ],
+    "escalation_criteria": "Escalate to T2 if payload executed, to T3/CERT if data exfiltration confirmed",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0001",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "malware",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify file hash (MD5/SHA256)",
+      "Check hash reputation on VirusTotal",
+      "Confirm if EDR blocked/quarantined the file",
+      "Verify initial infection vector (email/USB/download)",
+      "Check running processes on endpoint"
+    ],
+    "investigation_steps": [
+      "Analyze malware in sandbox",
+      "Identify network IOCs (C2/domains/IPs)",
+      "Search for lateral spread in SIEM",
+      "Check registry modifications and scheduled tasks",
+      "Correlate with IDS/IPS alerts"
+    ],
+    "containment_actions": [
+      "Isolate infected endpoint via EDR",
+      "Block network IOCs on firewall/proxy",
+      "Disable compromised user account",
+      "Block malware hash on EDR"
+    ],
+    "eradication_steps": [
+      "Remove malware and persistence artifacts",
+      "Clean modified registry keys",
+      "Remove malicious scheduled tasks",
+      "Verify system file integrity"
+    ],
+    "recovery_steps": [
+      "Reimage endpoint if necessary",
+      "Restore files from verified backup",
+      "Reintegrate to network with enhanced monitoring",
+      "Update antivirus and EDR signatures"
+    ],
+    "mitre_techniques": [
+      "T1059",
+      "T1053",
+      "T1547.001",
+      "T1055",
+      "T1071"
+    ],
+    "tools_required": [
+      "EDR",
+      "SIEM",
+      "Sandbox",
+      "VirusTotal",
+      "YARA"
+    ],
+    "escalation_criteria": "Escalate to T3 if unknown malware (0-day) or confirmed lateral movement",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0002",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "ransomware",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Confirm encryption signs (modified extensions, ransom notes)",
+      "Identify ransomware strain (ID Ransomware)",
+      "Assess encryption scope (endpoints/servers/shares)",
+      "Verify backup integrity and accessibility",
+      "Alert management and CERT immediately"
+    ],
+    "investigation_steps": [
+      "Identify patient zero and entry vector",
+      "Analyze activity timeline via EDR/SIEM logs",
+      "Check lateral movement (PsExec/WMI/RDP)",
+      "Identify compromised accounts (especially admin)",
+      "Check for data exfiltration before encryption (double extortion)"
+    ],
+    "containment_actions": [
+      "Isolate all affected network segments immediately",
+      "Disable network shares and RDP connections",
+      "Block IOCs on all security appliances",
+      "Disable compromised accounts in Active Directory",
+      "Disconnect backup systems if unaffected"
+    ],
+    "eradication_steps": [
+      "Identify and remove all persistence points",
+      "Reset all domain passwords (including KRBTGT)",
+      "Rebuild compromised systems from clean images",
+      "Patch exploited vulnerabilities"
+    ],
+    "recovery_steps": [
+      "Restore data from verified backups",
+      "Rebuild servers by business priority",
+      "Validate restored data integrity",
+      "Enhanced monitoring for 90 days",
+      "File law enforcement report"
+    ],
+    "mitre_techniques": [
+      "T1486",
+      "T1490",
+      "T1027",
+      "T1021.001",
+      "T1048",
+      "T1562.001"
+    ],
+    "tools_required": [
+      "EDR",
+      "SIEM",
+      "ID Ransomware",
+      "Velociraptor",
+      "Offline backups"
+    ],
+    "escalation_criteria": "Immediate crisis team activation. Notify regulators if personal data impacted",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0003",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "brute_force",
+    "severity": "medium",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Identify targeted account and source of attempts",
+      "Check number and frequency of failures",
+      "Determine if targeted or password spraying",
+      "Check for successful login after failures",
+      "Geolocate source IP"
+    ],
+    "investigation_steps": [
+      "Analyze authentication logs (AD/VPN/O365)",
+      "Search source IP in threat intel",
+      "Check if other accounts targeted simultaneously",
+      "Review post-authentication activities",
+      "Check if IP is on proxy/VPN/Tor lists"
+    ],
+    "containment_actions": [
+      "Block source IP on firewall",
+      "Lock account temporarily",
+      "Enforce MFA if not enabled",
+      "Add rate limiting"
+    ],
+    "eradication_steps": [
+      "Reset password if compromised",
+      "Revoke active sessions",
+      "Check for persistence if login succeeded"
+    ],
+    "recovery_steps": [
+      "Unlock account after password reset",
+      "Enable mandatory MFA",
+      "Monitor account for 15 days",
+      "Update password policy if needed"
+    ],
+    "mitre_techniques": [
+      "T1110.001",
+      "T1110.003",
+      "T1110.004"
+    ],
+    "tools_required": [
+      "SIEM",
+      "Active Directory",
+      "Firewall",
+      "Threat Intelligence Platform"
+    ],
+    "escalation_criteria": "Escalate to T2 if successful login detected after brute force",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0004",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "lateral_movement",
+    "severity": "high",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify source and destination machines",
+      "Verify protocols used (RDP/SMB/WMI/PsExec/SSH)",
+      "Confirm if movement is legitimate (IT admin)",
+      "Check account used and privileges",
+      "Correlate with recent alerts on same machines"
+    ],
+    "investigation_steps": [
+      "Analyze complete movement timeline",
+      "Identify initial entry point",
+      "Check for Mimikatz/BloodHound/Cobalt Strike usage",
+      "Search for pass-the-hash or pass-the-ticket artifacts",
+      "Map all accessed systems"
+    ],
+    "containment_actions": [
+      "Isolate source and destination machines",
+      "Disable compromised account",
+      "Block unauthorized SMB/RDP communications",
+      "Segment network if necessary"
+    ],
+    "eradication_steps": [
+      "Remove deployed attack tools",
+      "Reset Kerberos tickets if pass-the-ticket detected",
+      "Reset compromised account passwords",
+      "Fix security misconfigurations"
+    ],
+    "recovery_steps": [
+      "Rebuild compromised systems",
+      "Strengthen network segmentation",
+      "Implement least privilege principle",
+      "Deploy lateral movement detection"
+    ],
+    "mitre_techniques": [
+      "T1021.001",
+      "T1021.002",
+      "T1021.006",
+      "T1047",
+      "T1570"
+    ],
+    "tools_required": [
+      "EDR",
+      "SIEM",
+      "NDR",
+      "Active Directory logs",
+      "Velociraptor"
+    ],
+    "escalation_criteria": "Immediate escalation to T3 - strong indicator of advanced compromise",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0005",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "data_exfiltration",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify data volume transferred and destination",
+      "Check if destination is known or unknown",
+      "Verify protocol used (HTTPS/DNS/FTP/cloud storage)",
+      "Identify user and source machine",
+      "Check data classification of potentially exfiltrated data"
+    ],
+    "investigation_steps": [
+      "Analyze DLP logs for transferred files",
+      "Check proxy/firewall logs for abnormal outbound connections",
+      "Search for DNS tunneling signs",
+      "Identify exfiltration tools (rclone/MEGAsync)",
+      "Correlate with previous compromises"
+    ],
+    "containment_actions": [
+      "Block exfiltration destination immediately",
+      "Isolate source machine",
+      "Revoke suspect user access",
+      "Block identified exfiltration protocols"
+    ],
+    "eradication_steps": [
+      "Remove exfiltration tools",
+      "Revoke compromised tokens and API keys",
+      "Identify and remove associated C2 channels"
+    ],
+    "recovery_steps": [
+      "Assess impact on exposed data",
+      "Notify regulators if personal data (within 72h)",
+      "Strengthen DLP rules",
+      "Enhanced outbound traffic monitoring"
+    ],
+    "mitre_techniques": [
+      "T1048",
+      "T1041",
+      "T1567",
+      "T1071.004",
+      "T1030"
+    ],
+    "tools_required": [
+      "DLP",
+      "SIEM",
+      "NDR",
+      "Proxy logs",
+      "CASB"
+    ],
+    "escalation_criteria": "Immediate escalation to CISO and DPO. Regulatory notification if personal data",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0006",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "ddos",
+    "severity": "high",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Confirm DDoS attack (abnormal traffic increase)",
+      "Identify attack type (volumetric/protocol/application)",
+      "Assess impact on service availability",
+      "Check source IPs (botnet/amplification)",
+      "Alert infrastructure team and ISP"
+    ],
+    "investigation_steps": [
+      "Analyze traffic patterns (NetFlow/sFlow)",
+      "Identify amplification vectors (DNS/NTP/Memcached)",
+      "Research motivations (hacktivism/extortion/diversion)",
+      "Check if DDoS masks another attack",
+      "Analyze application logs for L7 attacks"
+    ],
+    "containment_actions": [
+      "Activate anti-DDoS protection (Cloudflare/Akamai/AWS Shield)",
+      "Implement rate limiting",
+      "Block identified source IPs on firewall",
+      "Activate blackhole/null route if necessary",
+      "Redirect traffic through scrubbing center"
+    ],
+    "eradication_steps": [
+      "Patch services vulnerable to amplification",
+      "Update network ACLs",
+      "Configure anti-spoofing protections (BCP38)"
+    ],
+    "recovery_steps": [
+      "Restore services by priority",
+      "Verify service integrity post-attack",
+      "Document for lessons learned",
+      "Strengthen DDoS protection architecture"
+    ],
+    "mitre_techniques": [
+      "T1498",
+      "T1499"
+    ],
+    "tools_required": [
+      "Anti-DDoS (Cloudflare/Akamai)",
+      "Firewall",
+      "NetFlow analyzer",
+      "SIEM",
+      "WAF"
+    ],
+    "escalation_criteria": "Escalate to management if critical service downtime exceeds 15 minutes",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0007",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "insider_threat",
+    "severity": "high",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Identify user and suspicious activities",
+      "Check unusual access (hours/volumes/resources)",
+      "Monitor data movements (USB/cloud/email)",
+      "Check HR context (resignation/termination/conflict)",
+      "Consult HR and legal before any action"
+    ],
+    "investigation_steps": [
+      "Analyze complete user activity history",
+      "Check sensitive data access frequency",
+      "Monitor file transfers to external destinations",
+      "Analyze print and copy logs",
+      "Check for account creation or privilege escalation"
+    ],
+    "containment_actions": [
+      "Restrict user access without alerting them",
+      "Enable enhanced monitoring on account",
+      "Block unauthorized USB/cloud transfers",
+      "Coordinate with HR and legal"
+    ],
+    "eradication_steps": [
+      "Revoke access after HR/legal validation",
+      "Recover company equipment",
+      "Check for backdoors left by user"
+    ],
+    "recovery_steps": [
+      "Audit all access and modifications",
+      "Change shared system passwords",
+      "Assess impact on data and intellectual property",
+      "Strengthen access controls and DLP"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1530",
+      "T1213",
+      "T1052"
+    ],
+    "tools_required": [
+      "UEBA",
+      "DLP",
+      "SIEM",
+      "CASB",
+      "PAM"
+    ],
+    "escalation_criteria": "Mandatory coordination with HR and legal. Escalate to CISO for confirmed exfiltration",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0008",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "c2_beacon",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify communication pattern (regular beaconing)",
+      "Check destination on threat intel databases",
+      "Analyze protocol used (HTTP/HTTPS/DNS/ICMP)",
+      "Identify source machine and user",
+      "Check if EDR detected a malicious agent"
+    ],
+    "investigation_steps": [
+      "Analyze traffic to identify C2 framework (Cobalt Strike/Metasploit/Sliver)",
+      "Extract IOCs (JA3/JA3S, SSL certificates)",
+      "Search for other machines communicating with same C2",
+      "Analyze commands executed via C2 (EDR logs)",
+      "Identify initial infection vector"
+    ],
+    "containment_actions": [
+      "Isolate compromised machine immediately",
+      "Block C2 domain/IP on firewall and DNS",
+      "Sinkhole domain if possible",
+      "Block associated JA3 fingerprints"
+    ],
+    "eradication_steps": [
+      "Identify and remove C2 implant",
+      "Remove all persistence mechanisms",
+      "Check for additional backdoors",
+      "Scan entire network for other implants"
+    ],
+    "recovery_steps": [
+      "Rebuild machine from clean image",
+      "Reset user credentials",
+      "Monitor network for residual callbacks",
+      "Add IOCs to permanent detection lists"
+    ],
+    "mitre_techniques": [
+      "T1071.001",
+      "T1071.004",
+      "T1573",
+      "T1132",
+      "T1095"
+    ],
+    "tools_required": [
+      "NDR (Darktrace/Vectra)",
+      "SIEM",
+      "EDR",
+      "Wireshark",
+      "JA3/JA3S tools"
+    ],
+    "escalation_criteria": "Immediate escalation to T3/CERT - active compromise indicator",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0009",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "suspicious_login",
+    "severity": "medium",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Verify login geolocation",
+      "Check login time against user habits",
+      "Verify user-agent and device",
+      "Detect impossible travel",
+      "Verify MFA usage"
+    ],
+    "investigation_steps": [
+      "Analyze 30-day login history",
+      "Check post-login activities",
+      "Search for simultaneous logins from different locations",
+      "Check source IP in threat intel",
+      "Check for commercial VPN usage"
+    ],
+    "containment_actions": [
+      "Force disconnect suspicious session",
+      "Reset user password",
+      "Enable MFA if not active",
+      "Block malicious source IP"
+    ],
+    "eradication_steps": [
+      "Revoke active session tokens",
+      "Remove suspicious authorized third-party apps",
+      "Check for added email forwarding rules"
+    ],
+    "recovery_steps": [
+      "Contact user to confirm legitimacy",
+      "Restore access after identity verification",
+      "Enable enhanced MFA (FIDO2)",
+      "Monitor account for 30 days"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1078.004",
+      "T1110"
+    ],
+    "tools_required": [
+      "SIEM",
+      "Azure AD/Entra ID",
+      "UEBA",
+      "Threat Intelligence"
+    ],
+    "escalation_criteria": "Escalate to T2 if malicious post-login activities detected",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0010",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "privilege_escalation",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify account that gained elevated privileges",
+      "Check if elevation is authorized",
+      "Verify escalation method (admin group/sudo/exploit)",
+      "Check temporal context",
+      "Correlate with previous alerts"
+    ],
+    "investigation_steps": [
+      "Analyze AD logs (Event ID 4728/4732/4756)",
+      "Check sudo/su logs on Linux systems",
+      "Search for kernel/service exploits",
+      "Verify GPO modifications",
+      "Analyze post-escalation activities"
+    ],
+    "containment_actions": [
+      "Revoke elevated privileges immediately",
+      "Disable account if not legitimate",
+      "Isolate machine if vulnerability exploited",
+      "Block detected escalation tools"
+    ],
+    "eradication_steps": [
+      "Remove unauthorized AD modifications",
+      "Patch exploited vulnerabilities",
+      "Remove attack tools (Mimikatz/PowerSploit)",
+      "Reset privileged account passwords"
+    ],
+    "recovery_steps": [
+      "Audit all privileged accounts",
+      "Implement PAM",
+      "Strengthen privilege escalation monitoring",
+      "Apply least privilege principle"
+    ],
+    "mitre_techniques": [
+      "T1068",
+      "T1548.002",
+      "T1078.002",
+      "T1134"
+    ],
+    "tools_required": [
+      "SIEM",
+      "EDR",
+      "Active Directory",
+      "PAM",
+      "Vulnerability Scanner"
+    ],
+    "escalation_criteria": "Escalate T2/T3 if vulnerability exploit or domain admin account compromised",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0011",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "web_shell",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify suspicious file on web server",
+      "Check file creation/modification date",
+      "Analyze content (suspicious PHP/ASP/JSP)",
+      "Check web access logs for requests to file",
+      "Identify vulnerability that allowed upload"
+    ],
+    "investigation_steps": [
+      "Analyze web access logs to identify attacker",
+      "Search for other web shells on server",
+      "Check commands executed via web shell",
+      "Identify accessed or exfiltrated data",
+      "Correlate with recent vulnerability scans"
+    ],
+    "containment_actions": [
+      "Remove web shell immediately",
+      "Block attacker IP",
+      "Restrict write permissions on web server",
+      "Isolate server if extended compromise"
+    ],
+    "eradication_steps": [
+      "Scan all web servers for other web shells",
+      "Patch exploited vulnerability",
+      "Verify application file integrity",
+      "Update WAF with detection signatures"
+    ],
+    "recovery_steps": [
+      "Redeploy application from source code",
+      "Harden web server configuration",
+      "Implement File Integrity Monitoring (FIM)",
+      "Audit web directory permissions"
+    ],
+    "mitre_techniques": [
+      "T1505.003",
+      "T1190",
+      "T1059.001"
+    ],
+    "tools_required": [
+      "WAF",
+      "SIEM",
+      "Web shell scanner (LOKI/Thor)",
+      "FIM",
+      "EDR"
+    ],
+    "escalation_criteria": "Immediate T3 escalation - confirmed server compromise",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0012",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "cryptominer",
+    "severity": "medium",
+    "sla_minutes": 120,
+    "triage_steps": [
+      "Identify machine with abnormal CPU/GPU usage",
+      "Check running processes",
+      "Search for connections to known mining pools",
+      "Verify infection vector",
+      "Assess performance impact"
+    ],
+    "investigation_steps": [
+      "Identify mining binary and parameters",
+      "Analyze persistence mechanism",
+      "Search for other infected machines",
+      "Identify vulnerability or entry vector",
+      "Check if accompanied by other malware"
+    ],
+    "containment_actions": [
+      "Terminate mining process",
+      "Block connections to mining pools",
+      "Isolate machine if vector unidentified",
+      "Block pool domains on DNS"
+    ],
+    "eradication_steps": [
+      "Remove binary and crontabs/scheduled tasks",
+      "Patch exploited vulnerability",
+      "Verify absence of other malware",
+      "Clean persistence mechanisms"
+    ],
+    "recovery_steps": [
+      "Verify normal system performance",
+      "Monitor machine for 15 days",
+      "Update detection signatures",
+      "Harden system configuration"
+    ],
+    "mitre_techniques": [
+      "T1496",
+      "T1059",
+      "T1053.003"
+    ],
+    "tools_required": [
+      "EDR",
+      "SIEM",
+      "Network monitoring",
+      "Process explorer"
+    ],
+    "escalation_criteria": "Escalate to T2 if cryptominer accompanied by RAT or other malware",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0013",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "dns_tunneling",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify abnormally long/frequent DNS queries",
+      "Check domains with high subdomain entropy",
+      "Monitor DNS query volume per machine",
+      "Identify record type used (TXT/CNAME/NULL)",
+      "Check DNS query destination"
+    ],
+    "investigation_steps": [
+      "Analyze DNS query patterns (size/frequency/entropy)",
+      "Identify tunneling tool (iodine/dnscat2/dns2tcp)",
+      "Check encoded data in queries",
+      "Correlate with other IOCs",
+      "Analyze source machine via EDR"
+    ],
+    "containment_actions": [
+      "Block domain used for tunneling",
+      "Isolate source machine",
+      "Configure DNS to block abnormal queries",
+      "Limit authorized DNS query size"
+    ],
+    "eradication_steps": [
+      "Remove tunneling tool from machine",
+      "Identify and remove associated malware",
+      "Clean persistence mechanisms"
+    ],
+    "recovery_steps": [
+      "Implement controlled DoH",
+      "Deploy advanced DNS monitoring",
+      "Configure alerts on high DNS entropy",
+      "Restrict authorized DNS resolvers"
+    ],
+    "mitre_techniques": [
+      "T1071.004",
+      "T1048.003",
+      "T1572"
+    ],
+    "tools_required": [
+      "NDR",
+      "SIEM",
+      "DNS analytics",
+      "Passive DNS",
+      "EDR"
+    ],
+    "escalation_criteria": "Escalate T2/T3 - sophisticated exfiltration technique indicating advanced attacker",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0014",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "unauthorized_access",
+    "severity": "high",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Identify accessed system and account used",
+      "Check if access violates security policy",
+      "Verify account permissions",
+      "Check access time and source",
+      "Determine if accidental or intentional"
+    ],
+    "investigation_steps": [
+      "Analyze target system access logs",
+      "Check modifications made during access",
+      "Search for viewed or downloaded data",
+      "Correlate with RBAC policies",
+      "Interview account owner"
+    ],
+    "containment_actions": [
+      "Revoke unauthorized access immediately",
+      "Change system passwords if needed",
+      "Temporarily block suspect account"
+    ],
+    "eradication_steps": [
+      "Fix excessive permissions",
+      "Update access matrices",
+      "Implement stricter access controls"
+    ],
+    "recovery_steps": [
+      "Audit permissions on similar accounts",
+      "Implement quarterly access reviews",
+      "Strengthen sensitive access monitoring"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1021"
+    ],
+    "tools_required": [
+      "SIEM",
+      "IAM/PAM",
+      "Active Directory",
+      "CASB"
+    ],
+    "escalation_criteria": "Escalate to T2 if sensitive data or critical systems accessed",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0015",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "supply_chain_attack",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify compromised third-party component",
+      "Check deployed versions",
+      "Consult security advisories (CVE/CERT)",
+      "Identify all systems using affected component",
+      "Assess potential impact"
+    ],
+    "investigation_steps": [
+      "Analyze compromised component artifacts",
+      "Check modifications vs legitimate version",
+      "Search associated IOCs in threat intel",
+      "Scan systems for compromise indicators",
+      "Analyze network traffic from affected systems"
+    ],
+    "containment_actions": [
+      "Isolate systems with compromised component",
+      "Block C2 communications",
+      "Disable compromised component",
+      "Quarantine suspicious packages"
+    ],
+    "eradication_steps": [
+      "Remove component from all systems",
+      "Deploy patched version",
+      "Verify software supply chain integrity",
+      "Update SBOM"
+    ],
+    "recovery_steps": [
+      "Rebuild from verified sources",
+      "Implement package signature verification",
+      "Strengthen dependency management",
+      "Establish third-party review process"
+    ],
+    "mitre_techniques": [
+      "T1195.001",
+      "T1195.002",
+      "T1199"
+    ],
+    "tools_required": [
+      "SBOM tools",
+      "SIEM",
+      "EDR",
+      "Vulnerability Scanner",
+      "Dependency checker"
+    ],
+    "escalation_criteria": "Crisis team activation. Coordinate with national CERT and partners",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0016",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "account_takeover",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Check takeover indicators (MFA/email/password changes)",
+      "Analyze modification source (IP/user-agent)",
+      "Verify if legitimate user is aware",
+      "Check recent account activities",
+      "Verify active sessions"
+    ],
+    "investigation_steps": [
+      "Analyze account modification timeline",
+      "Search for access from unrecognized IPs/devices",
+      "Check emails sent from account",
+      "Review data accessed post-takeover",
+      "Identify compromise vector"
+    ],
+    "containment_actions": [
+      "Reset password immediately",
+      "Revoke all active sessions",
+      "Restore legitimate MFA settings",
+      "Block suspicious IPs"
+    ],
+    "eradication_steps": [
+      "Remove added email forwarding rules",
+      "Revoke added third-party apps",
+      "Check permission changes"
+    ],
+    "recovery_steps": [
+      "Restore account settings to original state",
+      "Enable enhanced MFA (FIDO2)",
+      "Monitor account for 30 days",
+      "Train user on security"
+    ],
+    "mitre_techniques": [
+      "T1078",
+      "T1556",
+      "T1098"
+    ],
+    "tools_required": [
+      "SIEM",
+      "IAM",
+      "Email gateway",
+      "UEBA"
+    ],
+    "escalation_criteria": "Escalate to T2 if compromised account has admin access",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0017",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "zero_day_exploit",
+    "severity": "critical",
+    "sla_minutes": 15,
+    "triage_steps": [
+      "Identify exploited vulnerability and affected systems",
+      "Check security advisories and CERT bulletins",
+      "Assess vulnerable system exposure",
+      "Search for active exploitation signs",
+      "Determine if patch or workaround exists"
+    ],
+    "investigation_steps": [
+      "Analyze logs for exploitation attempts",
+      "Identify already compromised systems",
+      "Search IOCs published by security researchers",
+      "Assess impact on data and services",
+      "Analyze payloads used"
+    ],
+    "containment_actions": [
+      "Apply recommended workarounds immediately",
+      "Isolate most exposed systems",
+      "Create specific detection rules (WAF/IPS)",
+      "Restrict network access to vulnerable systems"
+    ],
+    "eradication_steps": [
+      "Apply patch when available",
+      "Verify all systems are patched",
+      "Remove compromise artifacts",
+      "Update detection signatures"
+    ],
+    "recovery_steps": [
+      "Validate patch effectiveness",
+      "Rebuild compromised systems",
+      "Strengthen monitoring on previously vulnerable systems",
+      "Document lessons learned"
+    ],
+    "mitre_techniques": [
+      "T1190",
+      "T1203",
+      "T1068"
+    ],
+    "tools_required": [
+      "Vulnerability Scanner",
+      "SIEM",
+      "EDR",
+      "WAF/IPS",
+      "Threat Intelligence"
+    ],
+    "escalation_criteria": "Immediate crisis team activation if active exploitation confirmed",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0018",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "email_compromise",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify compromised email account",
+      "Check suspicious forwarding rules",
+      "Review emails sent from account",
+      "Check logins from unusual IPs/countries",
+      "Assess if BEC in progress"
+    ],
+    "investigation_steps": [
+      "Analyze 30-day email login logs",
+      "Search phishing emails sent from account",
+      "Check configuration changes",
+      "Identify contacts who received fraudulent emails",
+      "Check wire transfer or bank detail change requests"
+    ],
+    "containment_actions": [
+      "Reset password",
+      "Remove malicious forwarding rules",
+      "Revoke active sessions",
+      "Block attacker IP"
+    ],
+    "eradication_steps": [
+      "Remove malicious OAuth apps",
+      "Restore security settings",
+      "Notify contacts who received fraudulent emails"
+    ],
+    "recovery_steps": [
+      "Enable MFA",
+      "Train user on phishing risks",
+      "Set up forwarding rule alerts",
+      "Implement anti-BEC policies"
+    ],
+    "mitre_techniques": [
+      "T1114",
+      "T1078",
+      "T1566",
+      "T1098.002"
+    ],
+    "tools_required": [
+      "Email gateway",
+      "SIEM",
+      "Azure AD/M365 logs",
+      "UEBA"
+    ],
+    "escalation_criteria": "Escalate to CISO if BEC with wire transfer request detected",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0019",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "rogue_device",
+    "severity": "medium",
+    "sla_minutes": 120,
+    "triage_steps": [
+      "Identify unauthorized device on network",
+      "Check MAC address and manufacturer",
+      "Physically locate device if possible",
+      "Check network segment connected to",
+      "Monitor device network activities"
+    ],
+    "investigation_steps": [
+      "Analyze device network traffic",
+      "Identify device type (IoT/Raspberry Pi/Rogue AP)",
+      "Check for scanning/reconnaissance activity",
+      "Identify who connected the device",
+      "Check exposed network vulnerabilities"
+    ],
+    "containment_actions": [
+      "Block device via 802.1X/MAC filtering",
+      "Isolate switch port",
+      "Alert physical security",
+      "Capture traffic for forensic analysis"
+    ],
+    "eradication_steps": [
+      "Physically remove device",
+      "Verify network segment integrity",
+      "Strengthen NAC"
+    ],
+    "recovery_steps": [
+      "Deploy NAC solution if absent",
+      "Enhance new device monitoring",
+      "Update asset inventory",
+      "Train staff on connection policy"
+    ],
+    "mitre_techniques": [
+      "T1200",
+      "T1557"
+    ],
+    "tools_required": [
+      "NAC",
+      "SIEM",
+      "Switch management",
+      "Wireless IDS"
+    ],
+    "escalation_criteria": "Escalate to T2 if device performing malicious activities",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0020",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "data_integrity_violation",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify unauthorized data modifications",
+      "Check checksums and FIM alerts",
+      "Identify account that made modifications",
+      "Assess integrity impact",
+      "Check backup availability"
+    ],
+    "investigation_steps": [
+      "Analyze modification timeline",
+      "Compare with previous file versions",
+      "Identify modification vector (direct access/malware/API)",
+      "Check database audit logs",
+      "Assess extent of affected data"
+    ],
+    "containment_actions": [
+      "Block access to affected system",
+      "Isolate database if necessary",
+      "Preserve forensic evidence",
+      "Revoke suspect account access"
+    ],
+    "eradication_steps": [
+      "Restore from verified backup",
+      "Fix vulnerability that allowed modification",
+      "Strengthen access controls"
+    ],
+    "recovery_steps": [
+      "Validate restored data integrity",
+      "Implement additional integrity controls",
+      "Audit write permissions",
+      "Enable continuous integrity monitoring"
+    ],
+    "mitre_techniques": [
+      "T1565.001",
+      "T1565.002"
+    ],
+    "tools_required": [
+      "FIM",
+      "SIEM",
+      "Backup solution",
+      "Database audit tools"
+    ],
+    "escalation_criteria": "Escalate to management if financial or regulatory data affected",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0021",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "ssl_tls_anomaly",
+    "severity": "medium",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Identify abnormal SSL/TLS certificate detected",
+      "Check certificate validity and issuer",
+      "Check if self-signed or expired",
+      "Verify connection destination",
+      "Compare with known organization certificates"
+    ],
+    "investigation_steps": [
+      "Analyze JA3/JA3S traffic fingerprints",
+      "Search suspicious certificates in CT logs",
+      "Check if traffic matches encrypted C2",
+      "Analyze certificate metadata",
+      "Correlate with network anomalies"
+    ],
+    "containment_actions": [
+      "Block connection to suspect server",
+      "Add certificate to blocklist",
+      "Alert users if potential MITM"
+    ],
+    "eradication_steps": [
+      "Identify and fix anomaly cause",
+      "Renew expired organization certificates",
+      "Remove unauthorized self-signed certificates"
+    ],
+    "recovery_steps": [
+      "Implement Certificate Pinning where applicable",
+      "Deploy certificate monitoring",
+      "Update certificate management policy"
+    ],
+    "mitre_techniques": [
+      "T1557.002",
+      "T1573"
+    ],
+    "tools_required": [
+      "NDR",
+      "SSL inspection proxy",
+      "Certificate monitoring",
+      "SIEM"
+    ],
+    "escalation_criteria": "Escalate to T2 if MITM confirmed or C2 traffic suspected",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0022",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "cloud_misconfiguration",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify misconfigured cloud resource (S3/blob/IAM)",
+      "Assess public data exposure",
+      "Check who modified configuration",
+      "Check potentially exposed data",
+      "Assess exposure duration"
+    ],
+    "investigation_steps": [
+      "Analyze CloudTrail/Activity Log",
+      "Check public access to exposed resources",
+      "Identify compromised sensitive data",
+      "Search for unauthorized access during exposure",
+      "Assess regulatory compliance impact"
+    ],
+    "containment_actions": [
+      "Fix misconfiguration immediately",
+      "Block public access to resources",
+      "Revoke excessive permissions",
+      "Enable encryption if not active"
+    ],
+    "eradication_steps": [
+      "Apply corrected IaC policies",
+      "Update cloud security baselines",
+      "Implement cloud guardrails (SCPs/Azure Policies)"
+    ],
+    "recovery_steps": [
+      "Deploy CSPM (Cloud Security Posture Management)",
+      "Automate misconfiguration detection",
+      "Train DevOps teams on cloud security",
+      "Implement IaC code review"
+    ],
+    "mitre_techniques": [
+      "T1530",
+      "T1537",
+      "T1078.004"
+    ],
+    "tools_required": [
+      "CSPM (Prisma Cloud/Wiz)",
+      "CloudTrail/Activity Log",
+      "SIEM",
+      "CASB"
+    ],
+    "escalation_criteria": "Escalate to CISO if sensitive data publicly exposed",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0023",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "watering_hole",
+    "severity": "high",
+    "sla_minutes": 30,
+    "triage_steps": [
+      "Identify compromised website visited by employees",
+      "Check injected redirections and iframes",
+      "Analyze delivered payload",
+      "Verify machines that visited the site",
+      "Correlate with EDR/IDS alerts"
+    ],
+    "investigation_steps": [
+      "Analyze injected code on compromised site",
+      "Identify exploit kit used",
+      "Search compromised machines via SIEM",
+      "Check associated network IOCs",
+      "Analyze downloaded payloads"
+    ],
+    "containment_actions": [
+      "Block compromised URL/domain on proxy",
+      "Isolate machines that downloaded payload",
+      "Notify site owner",
+      "Block network IOCs on firewall"
+    ],
+    "eradication_steps": [
+      "Remove malware from infected machines",
+      "Clean persistence",
+      "Patch vulnerable browsers and plugins"
+    ],
+    "recovery_steps": [
+      "Scan all machines that visited the site",
+      "Reintegrate machines after cleanup",
+      "Strengthen web filtering",
+      "Add detection signatures"
+    ],
+    "mitre_techniques": [
+      "T1189",
+      "T1203",
+      "T1059"
+    ],
+    "tools_required": [
+      "SIEM",
+      "EDR",
+      "Proxy logs",
+      "Sandbox",
+      "IDS/IPS"
+    ],
+    "escalation_criteria": "Escalate to T3 if compromise confirmed on multiple machines",
+    "source_url": "https://attack.mitre.org/",
+    "id": "SOC-EN-0024",
+    "language": "en"
+  },
+  {
+    "type": "playbook",
+    "alert_type": "api_abuse",
+    "severity": "medium",
+    "sla_minutes": 60,
+    "triage_steps": [
+      "Identify targeted API and abuse type",
+      "Check request volume and patterns",
+      "Identify API account/token used",
+      "Verify if requests are authorized",
+      "Check data returned by API"
+    ],
+    "investigation_steps": [
+      "Analyze API logs for abuse patterns (scraping/enumeration)",
+      "Check targeted endpoints",
+      "Search for authentication bypass attempts",
+      "Assess data potentially exfiltrated via API",
+      "Identify client (user-agent/IP/token)"
+    ],
+    "containment_actions": [
+      "Revoke compromised API token",
+      "Apply rate limiting on targeted endpoints",
+      "Block source IP",
+      "Enable WAF on API gateway"
+    ],
+    "eradication_steps": [
+      "Fix API vulnerabilities (BOLA/injection)",
+      "Strengthen authentication and authorization",
+      "Implement input validation"
+    ],
+    "recovery_steps": [
+      "Deploy API protection solution",
+      "Implement API monitoring",
+      "Set up regular API security testing",
+      "Document best practices"
+    ],
+    "mitre_techniques": [
+      "T1106",
+      "T1059"
+    ],
+    "tools_required": [
+      "API Gateway",
+      "WAF",
+      "SIEM",
+      "API security platform"
+    ],
+    "escalation_criteria": "Escalate to T2 if data exfiltration via API confirmed",
+    "source_url": "https://owasp.org/API-Security/",
+    "id": "SOC-EN-0025",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Active Directory Brute Force Detection",
+    "description": "Detects brute force attempts by counting failed authentications followed by success.",
+    "detection_logic": "Count Windows 4625 events grouped by account, followed by 4624 within 10 min.",
+    "query_example": "index=wineventlog sourcetype=WinEventLog:Security (EventCode=4625 OR EventCode=4624) | stats count(eval(EventCode=4625)) as failures count(eval(EventCode=4624)) as successes by Account_Name, src_ip | where failures > 10 AND successes > 0 | sort -failures",
+    "data_sources": [
+      "Windows Security Event Log",
+      "Active Directory"
+    ],
+    "false_positive_handling": "Exclude service accounts. Whitelist monitoring tool IPs.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0026",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Impossible Travel Detection",
+    "description": "Detects logins from geographically incompatible locations in too short a timeframe.",
+    "detection_logic": "Azure AD login analysis with geographic and temporal correlation.",
+    "query_example": "SigninLogs | where ResultType == 0 | project TimeGenerated, UserPrincipalName, Location, IPAddress | sort by UserPrincipalName, TimeGenerated asc | extend PrevLocation = prev(Location), PrevTime = prev(TimeGenerated), PrevUser = prev(UserPrincipalName) | where UserPrincipalName == PrevUser | extend TimeDiff = datetime_diff(\"minute\", TimeGenerated, PrevTime) | where Location != PrevLocation and TimeDiff < 60",
+    "data_sources": [
+      "Azure AD Sign-in Logs",
+      "Entra ID"
+    ],
+    "false_positive_handling": "Exclude known VPN connections. Adjust time threshold.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1078",
+      "T1078.004"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0027",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "DNS Data Exfiltration Detection",
+    "description": "Detects data exfiltration via abnormally long DNS queries indicating DNS tunneling.",
+    "detection_logic": "DNS query analysis for high entropy and abnormal length subdomain names.",
+    "query_example": "index=dns sourcetype=stream:dns | eval query_length=len(query) | where query_length > 50 | stats count avg(query_length) as avg_len dc(query) as unique_queries by src_ip | where count > 100 AND avg_len > 40 | sort -count",
+    "data_sources": [
+      "DNS logs",
+      "Network traffic (Zeek)",
+      "Passive DNS"
+    ],
+    "false_positive_handling": "Exclude CDN and software update domains. Whitelist long internal domains.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1071.004",
+      "T1048.003"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0028",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Suspicious Privilege Escalation",
+    "description": "Detects unauthorized user additions to high-privilege AD groups.",
+    "detection_logic": "Monitor Windows events for admin group additions outside change windows.",
+    "query_example": "SecurityEvent | where EventID in (4728, 4732, 4756) | where TargetAccount has_any (\"Domain Admins\", \"Enterprise Admins\", \"Administrators\") | extend IsBusinessHours = hourofday(TimeGenerated) between (8 .. 18) | where IsBusinessHours == false | sort by TimeGenerated desc",
+    "data_sources": [
+      "Windows Security Event Log",
+      "Active Directory"
+    ],
+    "false_positive_handling": "Correlate with approved change tickets.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1078.002",
+      "T1098"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0029",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "PsExec Lateral Movement Detection",
+    "description": "Detects PsExec usage for remote command execution.",
+    "detection_logic": "Monitor PSEXESVC service creation and characteristic named pipes.",
+    "query_example": "index=wineventlog sourcetype=WinEventLog:System EventCode=7045 ServiceName=\"PSEXESVC\" | stats count values(ServiceName) by dest, Account_Name | where count > 0 | sort -count",
+    "data_sources": [
+      "Windows System Event Log",
+      "Sysmon"
+    ],
+    "false_positive_handling": "Exclude authorized IT admin accounts. Verify approved tools.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1021.002",
+      "T1570",
+      "T1569.002"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0030",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "QRadar",
+    "use_case_name": "VPN Connection from High-Risk Country",
+    "description": "Detects successful VPN connections from unauthorized or high-risk countries.",
+    "detection_logic": "Correlate VPN logs with source IP geolocation.",
+    "query_example": "SELECT sourceip, username, GEODATA(sourceip, \"country\") as Country FROM events WHERE LOGSOURCETYPENAME(devicetype) = \"VPN\" AND GEODATA(sourceip, \"country\") NOT IN (\"United States\", \"United Kingdom\", \"Canada\") AND EventName ILIKE \"%success%\" GROUP BY sourceip, username, Country LAST 24 HOURS",
+    "data_sources": [
+      "VPN logs",
+      "GeoIP database"
+    ],
+    "false_positive_handling": "Maintain per-profile authorized country list. Account for business travel.",
+    "severity": "medium",
+    "mitre_mapping": [
+      "T1133"
+    ],
+    "source_url": "https://www.ibm.com/docs/en/qradar-common",
+    "id": "SOC-EN-0031",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Elastic Security",
+    "use_case_name": "Mimikatz Detection",
+    "description": "Detects Mimikatz via process signatures, LSASS memory access, and command line artifacts.",
+    "detection_logic": "Correlate LSASS process access, characteristic command line arguments, and known file hashes.",
+    "query_example": "{\"query\":{\"bool\":{\"should\":[{\"match\":{\"process.command_line\":\"sekurlsa::logonpasswords\"}},{\"match\":{\"process.command_line\":\"lsadump::sam\"}},{\"bool\":{\"must\":[{\"match\":{\"event.action\":\"accessed\"}},{\"match\":{\"process.name\":\"lsass.exe\"}}]}}]}}}",
+    "data_sources": [
+      "Sysmon",
+      "Windows Security Event Log",
+      "EDR telemetry"
+    ],
+    "false_positive_handling": "Exclude legitimate security tools accessing LSASS.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1003.001",
+      "T1003.002"
+    ],
+    "source_url": "https://www.elastic.co/guide/en/security/current/",
+    "id": "SOC-EN-0032",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Ransomware File Modification Detection",
+    "description": "Detects ransomware encryption activity by monitoring mass file modifications.",
+    "detection_logic": "Count file modifications per process with detection of new suspicious extensions.",
+    "query_example": "index=sysmon EventCode=11 | rex field=TargetFilename \"(?P<extension>\\.[^.]+)$\" | stats count dc(TargetFilename) as unique_files dc(extension) as unique_ext by Computer, Image | where unique_files > 100 AND unique_ext < 3 | sort -unique_files",
+    "data_sources": [
+      "Sysmon (Event ID 11)",
+      "EDR telemetry"
+    ],
+    "false_positive_handling": "Exclude known backup and archiving processes.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1486",
+      "T1083"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0033",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Suspicious Email Forwarding Rule",
+    "description": "Detects creation of email forwarding rules in O365 indicating account compromise (BEC).",
+    "detection_logic": "Monitor inbox rule creation operations in O365 audit logs, especially forwarding to external domains.",
+    "query_example": "OfficeActivity | where Operation in (\"New-InboxRule\", \"Set-InboxRule\") | where Parameters has_any (\"ForwardTo\", \"RedirectTo\") | extend ForwardingAddress = tostring(parse_json(Parameters)[0].Value) | where ForwardingAddress !endswith \"yourdomain.com\" | sort by TimeGenerated desc",
+    "data_sources": [
+      "Office 365 Audit Logs",
+      "Exchange Online"
+    ],
+    "false_positive_handling": "Whitelist authorized partner domains.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1114.003",
+      "T1098.002"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0034",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Periodic C2 Beacon Detection",
+    "description": "Detects C2 communications by identifying regular periodicity in network connections.",
+    "detection_logic": "Statistical analysis of connection intervals to external destinations to detect regular patterns with low jitter.",
+    "query_example": "index=proxy action=allowed dest_port=443 | bin _time span=1m | stats count by src_ip, dest_ip, _time | streamstats current=f window=10 stdev(_time) as stdev_time by src_ip, dest_ip | eval jitter_ratio=stdev_time/avg(_time) | where jitter_ratio < 0.1 | stats avg(jitter_ratio) count by src_ip, dest_ip",
+    "data_sources": [
+      "Proxy logs",
+      "Firewall logs",
+      "NetFlow"
+    ],
+    "false_positive_handling": "Exclude legitimate heartbeat services (monitoring/NTP).",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1071.001",
+      "T1573",
+      "T1095"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0035",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Azure AD Password Spraying Detection",
+    "description": "Detects password spraying attacks targeting Azure AD.",
+    "detection_logic": "Aggregate authentication failures by source IP to detect attempts across multiple accounts.",
+    "query_example": "SigninLogs | where ResultType == 50126 | summarize FailedAccounts = dcount(UserPrincipalName), TotalFailures = count() by IPAddress, bin(TimeGenerated, 1h) | where FailedAccounts > 10 | sort by FailedAccounts desc",
+    "data_sources": [
+      "Azure AD Sign-in Logs"
+    ],
+    "false_positive_handling": "Exclude enterprise SSO application IPs.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1110.003"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0036",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "QRadar",
+    "use_case_name": "Internal Port Scan Detection",
+    "description": "Detects internal reconnaissance via port scanning.",
+    "detection_logic": "Count connections from same source to multiple ports or destinations.",
+    "query_example": "SELECT sourceip, COUNT(DISTINCT destinationport) as port_count, COUNT(DISTINCT destinationip) as dest_count FROM flows GROUP BY sourceip HAVING port_count > 50 OR dest_count > 20 LAST 1 HOURS",
+    "data_sources": [
+      "Firewall logs",
+      "NetFlow",
+      "IDS/IPS"
+    ],
+    "false_positive_handling": "Exclude authorized vulnerability scanners (Nessus/Qualys).",
+    "severity": "medium",
+    "mitre_mapping": [
+      "T1046",
+      "T1018"
+    ],
+    "source_url": "https://www.ibm.com/docs/en/qradar-common",
+    "id": "SOC-EN-0037",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Elastic Security",
+    "use_case_name": "Scheduled Task Persistence Detection",
+    "description": "Detects suspicious scheduled task creation for persistence.",
+    "detection_logic": "Monitor Sysmon/Windows events for task creation by non-standard processes.",
+    "query_example": "{\"query\":{\"bool\":{\"must\":[{\"terms\":{\"event.code\":[\"4698\",\"1\"]}},{\"wildcard\":{\"process.command_line\":\"*schtasks*\"}}],\"must_not\":[{\"terms\":{\"process.executable\":[\"C:\\\\Windows\\\\System32\\\\svchost.exe\"]}}]}}}",
+    "data_sources": [
+      "Sysmon",
+      "Windows Task Scheduler Log"
+    ],
+    "false_positive_handling": "Exclude SCCM/Intune created tasks.",
+    "severity": "medium",
+    "mitre_mapping": [
+      "T1053.005"
+    ],
+    "source_url": "https://www.elastic.co/guide/en/security/current/",
+    "id": "SOC-EN-0038",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Encoded PowerShell Detection",
+    "description": "Detects Base64 encoded PowerShell commands, a common attacker obfuscation technique.",
+    "detection_logic": "Search for -EncodedCommand arguments in PowerShell command lines.",
+    "query_example": "index=wineventlog EventCode=4688 (NewProcessName=\"*powershell*\") (CommandLine=\"*-enc*\" OR CommandLine=\"*-EncodedCommand*\" OR CommandLine=\"*FromBase64String*\") | table _time, Computer, Account_Name, CommandLine",
+    "data_sources": [
+      "Windows Security Event Log (4688)",
+      "Sysmon",
+      "PowerShell Script Block Logging"
+    ],
+    "false_positive_handling": "Exclude known encoded IT admin scripts.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1059.001",
+      "T1027"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0039",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Log Deletion Detection",
+    "description": "Detects Windows event log clearing, a common anti-forensic technique.",
+    "detection_logic": "Monitor Windows event 1102 (security log clearing) and wevtutil usage.",
+    "query_example": "SecurityEvent | where EventID == 1102 | union (SecurityEvent | where EventID == 4688 | where CommandLine has_any (\"wevtutil cl\", \"Clear-EventLog\")) | sort by TimeGenerated desc",
+    "data_sources": [
+      "Windows Security Event Log",
+      "Sysmon"
+    ],
+    "false_positive_handling": "Verify scheduled log rotations.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1070.001"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0040",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Web Shell Detection via Access Logs",
+    "description": "Detects web shells by analyzing unusual access patterns in web server logs.",
+    "detection_logic": "Identify files accessed exclusively by a single IP with suspicious POST patterns.",
+    "query_example": "index=web (status=200) (method=POST) | stats dc(clientip) as unique_visitors count by uri_path | where unique_visitors < 3 AND count > 5 | eval suspicious=if(match(uri_path,\"\\.(php|asp|aspx|jsp)$\"),1,0) | where suspicious=1",
+    "data_sources": [
+      "Apache/Nginx access logs",
+      "WAF logs"
+    ],
+    "false_positive_handling": "Exclude legitimate admin pages.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1505.003"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0041",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Malicious OAuth App Consent Detection",
+    "description": "Detects consent grants to suspicious OAuth applications in Azure AD.",
+    "detection_logic": "Monitor application consent events with sensitive permissions.",
+    "query_example": "AuditLogs | where OperationName == \"Consent to application\" | extend Permissions = tostring(AdditionalDetails[0].value) | where Permissions has_any (\"Mail.Read\", \"Files.ReadWrite.All\", \"User.ReadWrite.All\") | sort by TimeGenerated desc",
+    "data_sources": [
+      "Azure AD Audit Logs"
+    ],
+    "false_positive_handling": "Maintain approved application registry.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1098.003",
+      "T1550.001"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0042",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Large Data Transfer Detection",
+    "description": "Detects abnormally large data transfers to external destinations indicating exfiltration.",
+    "detection_logic": "Aggregate outbound data volume with anomaly detection against historical baselines.",
+    "query_example": "index=proxy action=allowed direction=outbound | stats sum(bytes_out) as total_bytes by src_ip | eval total_MB=round(total_bytes/1024/1024,2) | where total_MB > 500 | sort -total_MB",
+    "data_sources": [
+      "Proxy logs",
+      "Firewall logs",
+      "DLP logs"
+    ],
+    "false_positive_handling": "Exclude transfers to corporate cloud services.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1048",
+      "T1567"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0043",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Elastic Security",
+    "use_case_name": "LOLBins Detection",
+    "description": "Detects abuse of legitimate Windows binaries (certutil, mshta, regsvr32) for malicious purposes.",
+    "detection_logic": "Monitor LOLBin executions with suspicious command line arguments.",
+    "query_example": "{\"query\":{\"bool\":{\"should\":[{\"bool\":{\"must\":[{\"match\":{\"process.name\":\"certutil.exe\"}},{\"wildcard\":{\"process.command_line\":\"*-urlcache*\"}}]}},{\"bool\":{\"must\":[{\"match\":{\"process.name\":\"mshta.exe\"}},{\"wildcard\":{\"process.command_line\":\"*http*\"}}]}}]}}}",
+    "data_sources": [
+      "Sysmon",
+      "EDR telemetry"
+    ],
+    "false_positive_handling": "Exclude legitimate certutil certificate management usage.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1218",
+      "T1105",
+      "T1059"
+    ],
+    "source_url": "https://www.elastic.co/guide/en/security/current/",
+    "id": "SOC-EN-0044",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "Sensitive File Share Access Detection",
+    "description": "Detects unusual access to network shares containing sensitive data.",
+    "detection_logic": "Correlate file access to sensitive shares against normal user access profiles.",
+    "query_example": "index=wineventlog EventCode=5145 ShareName IN (\"\\\\*\\Finance$\", \"\\\\*\\HR$\") | stats count dc(RelativeTargetName) as files_accessed by SubjectUserName, ShareName | where count > 50 | sort -count",
+    "data_sources": [
+      "Windows Security Event Log (5145)",
+      "DLP"
+    ],
+    "false_positive_handling": "Establish per-user per-share baselines.",
+    "severity": "medium",
+    "mitre_mapping": [
+      "T1039",
+      "T1213"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0045",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Suspicious MFA Disable Detection",
+    "description": "Detects MFA disabling on user accounts, potentially indicating compromise preparation.",
+    "detection_logic": "Monitor authentication method changes in Azure AD, especially MFA factor removal.",
+    "query_example": "AuditLogs | where OperationName has_any (\"User deleted security info\", \"Admin disabled MFA\") | extend TargetUser = tostring(TargetResources[0].userPrincipalName) | sort by TimeGenerated desc",
+    "data_sources": [
+      "Azure AD Audit Logs"
+    ],
+    "false_positive_handling": "Check IT support tickets for legitimate MFA resets.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1556",
+      "T1098"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0046",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "QRadar",
+    "use_case_name": "Tor Exit Node Communication Detection",
+    "description": "Detects network connections to known Tor exit nodes.",
+    "detection_logic": "Correlate network traffic with updated Tor exit node list.",
+    "query_example": "SELECT sourceip, destinationip, SUM(bytesout) as total_bytes FROM flows WHERE destinationip IN (SELECT sourceip FROM reference_data.tor_exit_nodes) GROUP BY sourceip, destinationip ORDER BY total_bytes DESC LAST 24 HOURS",
+    "data_sources": [
+      "Firewall logs",
+      "Tor exit node lists"
+    ],
+    "false_positive_handling": "Exclude authorized security research teams.",
+    "severity": "medium",
+    "mitre_mapping": [
+      "T1090.003",
+      "T1573"
+    ],
+    "source_url": "https://www.ibm.com/docs/en/qradar-common",
+    "id": "SOC-EN-0047",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "DCShadow Attack Detection",
+    "description": "Detects DCShadow attacks that create fake domain controllers to inject AD modifications.",
+    "detection_logic": "Monitor unusual GC-type SPN registrations and AD replications from non-DC machines.",
+    "query_example": "index=wineventlog (EventCode=4742 ServicePrincipalNames=\"*GC/*\" NOT dest IN (known_dc_list)) OR (EventCode=4929) | stats count by src, dest, Account_Name",
+    "data_sources": [
+      "Active Directory",
+      "Domain Controller logs"
+    ],
+    "false_positive_handling": "Maintain up-to-date list of legitimate domain controllers.",
+    "severity": "critical",
+    "mitre_mapping": [
+      "T1207"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0048",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Microsoft Sentinel",
+    "use_case_name": "Azure AD Lateral Movement Detection",
+    "description": "Detects lateral movement attempts in Azure cloud by monitoring role assignments.",
+    "detection_logic": "Monitor Azure RBAC role assignments and cross-tenant access.",
+    "query_example": "AzureActivity | where OperationNameValue has_any (\"MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE\", \"MICROSOFT.AUTHORIZATION/ELEVATEACCESS/ACTION\") | where ActivityStatusValue == \"Success\" | sort by TimeGenerated desc",
+    "data_sources": [
+      "Azure Activity Logs",
+      "Azure AD Audit Logs"
+    ],
+    "false_positive_handling": "Exclude planned Terraform/Bicep operations.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1078.004",
+      "T1098.001"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+    "id": "SOC-EN-0049",
+    "language": "en"
+  },
+  {
+    "type": "siem_usecase",
+    "siem_platform": "Splunk",
+    "use_case_name": "WMI Remote Script Execution Detection",
+    "description": "Detects remote script execution via WMI.",
+    "detection_logic": "Monitor wmiprvse.exe spawning suspicious script processes.",
+    "query_example": "index=sysmon EventCode=1 ParentImage=\"*wmiprvse.exe\" | where match(Image, \"(powershell|cmd|cscript|wscript)\") | stats count by Computer, User, Image, CommandLine | sort -count",
+    "data_sources": [
+      "Sysmon",
+      "Windows Security Event Log"
+    ],
+    "false_positive_handling": "Exclude SCCM/Intune WMI management scripts.",
+    "severity": "high",
+    "mitre_mapping": [
+      "T1047",
+      "T1059"
+    ],
+    "source_url": "https://docs.splunk.com/Documentation",
+    "id": "SOC-EN-0050",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Phishing Alert",
+    "initial_assessment": "Verify email headers, suspicious URL and attachments. Determine if user clicked or opened attachment.",
+    "priority_matrix": {
+      "P1 - Critical": "User executed payload or submitted credentials",
+      "P2 - High": "User clicked link but no data submission",
+      "P3 - Medium": "Email received but no interaction",
+      "P4 - Low": "Email blocked by spam filter"
+    },
+    "escalation_path": "T1 -> T2 (if click/submission) -> T3/CERT (if compromise) -> CISO",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Email capture, full headers, URL/attachment hashes, user action timeline, extracted IOCs",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0051",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "EDR Malware Alert",
+    "initial_assessment": "Check if malware was blocked or executed. Identify hash and reputation. Check infection vector.",
+    "priority_matrix": {
+      "P1 - Critical": "Malware executed with persistence or active C2",
+      "P2 - High": "Malware executed but blocked by EDR",
+      "P3 - Medium": "Malware detected on disk without execution",
+      "P4 - Low": "PUP/adware detected and quarantined"
+    },
+    "escalation_path": "T1 -> T2 (if executed) -> T3 (if C2/lateral) -> CERT",
+    "response_time_sla": "P1:15min, P2:30min, P3:1h, P4:4h",
+    "documentation_required": "Malware hash, file path, parent process, sandbox result, network IOCs",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0052",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "IDS/IPS Alert",
+    "initial_assessment": "Verify triggered signature and criticality. Confirm if traffic blocked or allowed.",
+    "priority_matrix": {
+      "P1 - Critical": "Active exploitation of critical vulnerability on exposed asset",
+      "P2 - High": "High severity signature with allowed traffic",
+      "P3 - Medium": "Medium severity signature or blocked traffic",
+      "P4 - Low": "Informational signature or known false positive"
+    },
+    "escalation_path": "T1 -> T2 (if exploitation possible) -> T3 (if compromise confirmed)",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Signature ID, captured payload, source/destination IP, ports, IPS action result",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0053",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Suspicious VPN Login",
+    "initial_assessment": "Check geolocation, login time, device. Check impossible travels. Verify MFA usage.",
+    "priority_matrix": {
+      "P1 - Critical": "Login from hostile country with suspicious post-login activity",
+      "P2 - High": "Impossible travel with successful login",
+      "P3 - Medium": "Unusual country but MFA validated",
+      "P4 - Low": "Failed attempt from suspicious IP"
+    },
+    "escalation_path": "T1 -> T2 (if suspicious post-login activity) -> T3 (if exfiltration)",
+    "response_time_sla": "P1:15min, P2:30min, P3:1h, P4:4h",
+    "documentation_required": "VPN logs, geolocation, user login history, post-login activities, MFA verification",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0054",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "DLP Alert",
+    "initial_assessment": "Identify sensitive data type detected. Check transfer destination. Determine if legitimate.",
+    "priority_matrix": {
+      "P1 - Critical": "Classified data transferred to unauthorized external destination",
+      "P2 - High": "Personal data (GDPR/PII) transferred out of scope",
+      "P3 - Medium": "Internal data to unclassified destination",
+      "P4 - Low": "Probable false positive on non-sensitive data"
+    },
+    "escalation_path": "T1 -> T2 (if sensitive data confirmed) -> DPO (if GDPR) -> CISO/Legal",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Data classification, volume transferred, source/destination, user, transfer channel, violated DLP policy",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0055",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "WAF Alert",
+    "initial_assessment": "Identify attack type (SQLi/XSS/RFI/RCE). Check if request blocked. Assess application criticality.",
+    "priority_matrix": {
+      "P1 - Critical": "Successful exploitation (HTTP 200 after payload)",
+      "P2 - High": "Blocked attack targeting known vulnerability",
+      "P3 - Medium": "Automated scan blocked by WAF",
+      "P4 - Low": "Malformed request without malicious intent"
+    },
+    "escalation_path": "T1 -> T2 (if exploitation possible) -> T3/DevSec (if vulnerability confirmed)",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Full request, payload, source IP, targeted application, response code, WAF rule triggered",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0056",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Vulnerability Scan Alert",
+    "initial_assessment": "Identify scan source (authorized internal or unauthorized external). Check targeted vulnerabilities.",
+    "priority_matrix": {
+      "P1 - Critical": "Targeted critical vulnerability scan from external source",
+      "P2 - High": "Unauthorized internal scan",
+      "P3 - Medium": "Generic external scan",
+      "P4 - Low": "Authorized scan or passive reconnaissance"
+    },
+    "escalation_path": "T1 -> T2 (if critical vulnerabilities targeted) -> T3 (if exploitation attempted)",
+    "response_time_sla": "P1:30min, P2:1h, P3:4h, P4:24h",
+    "documentation_required": "Source IP, targeted ports/services, identified vulnerabilities, scan result",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0057",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "UEBA - Anomalous Behavior Alert",
+    "initial_assessment": "Analyze user risk score. Identify anomalous behaviors. Check context.",
+    "priority_matrix": {
+      "P1 - Critical": "Maximum risk score with correlated anomalies",
+      "P2 - High": "Strongly anomalous behavior on privileged user",
+      "P3 - Medium": "Isolated anomaly on standard user",
+      "P4 - Low": "Slight deviation from usual behavior"
+    },
+    "escalation_path": "T1 -> T2 (if correlated with other alerts) -> T3/HR (if insider threat suspected)",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Risk score, anomaly details, behavioral history, user context, alert correlations",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0058",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Server Compromise Alert",
+    "initial_assessment": "Identify server and business criticality. Check IOCs. Assess potential impact.",
+    "priority_matrix": {
+      "P1 - Critical": "Critical production server with confirmed malicious activity",
+      "P2 - High": "Production server with suspicious indicators",
+      "P3 - Medium": "Dev/test server compromised",
+      "P4 - Low": "Unconfirmed suspicion on non-critical server"
+    },
+    "escalation_path": "T1 -> T2 (immediate for production) -> T3/CERT -> Crisis team",
+    "response_time_sla": "P1:10min, P2:15min, P3:1h, P4:4h",
+    "documentation_required": "Server inventory, hosted services, IOCs, system logs, backup status",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0059",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Data Breach Alert",
+    "initial_assessment": "Identify exposed data nature. Check leak source. Assess volume and sensitivity.",
+    "priority_matrix": {
+      "P1 - Critical": "PII or financial data publicly exposed",
+      "P2 - High": "Corporate credentials found on darkweb",
+      "P3 - Medium": "Non-sensitive internal data exposed",
+      "P4 - Low": "Public or obsolete information"
+    },
+    "escalation_path": "T1 -> T2 -> DPO (if personal data) -> CISO -> Management",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Leak source, data type and volume, estimated leak date, GDPR impact, remediation actions",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0060",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Network Configuration Change Alert",
+    "initial_assessment": "Identify modified device and change nature. Check change ticket.",
+    "priority_matrix": {
+      "P1 - Critical": "Unauthorized modification of critical firewall rule",
+      "P2 - High": "Configuration change outside maintenance window",
+      "P3 - Medium": "Authorized change with security impact",
+      "P4 - Low": "Cosmetic or non-impacting change"
+    },
+    "escalation_path": "T1 -> T2/Network -> T3 (if malicious change) -> CISO",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Before/after configuration, associated change ticket, user who made change, assessed impact",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0061",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Vulnerability Exploitation Alert",
+    "initial_assessment": "Identify targeted CVE and criticality. Check if system vulnerable. Determine if exploitation succeeded.",
+    "priority_matrix": {
+      "P1 - Critical": "Successful exploitation of critical CVE (CVSS >= 9)",
+      "P2 - High": "Attempt on vulnerable unpatched system",
+      "P3 - Medium": "Attempt on patched system",
+      "P4 - Low": "Generic vulnerability scan"
+    },
+    "escalation_path": "T1 -> T2 (if vulnerable) -> T3 (if exploited) -> CERT (if propagation)",
+    "response_time_sla": "P1:10min, P2:30min, P3:1h, P4:4h",
+    "documentation_required": "Identified CVE, payload used, targeted system, patching status, attempt result",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0062",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "C2 Communication Alert",
+    "initial_assessment": "Identify communication pattern. Check destination in threat intel. Analyze protocol.",
+    "priority_matrix": {
+      "P1 - Critical": "Confirmed C2 with command execution detected",
+      "P2 - High": "Regular beaconing to known C2",
+      "P3 - Medium": "Suspicious communication to uncategorized destination",
+      "P4 - Low": "Probable false positive (CDN, legitimate service)"
+    },
+    "escalation_path": "T1 -> T2 (immediate if C2 confirmed) -> T3/CERT -> Crisis team",
+    "response_time_sla": "P1:10min, P2:15min, P3:1h, P4:4h",
+    "documentation_required": "Network IOCs (IP/domain/JA3), beaconing pattern, source process, transferred data",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0063",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Ransomware Alert",
+    "initial_assessment": "Confirm encryption signs. Identify strain. Assess scope. Check backups.",
+    "priority_matrix": {
+      "P1 - Critical": "Active encryption on production systems",
+      "P2 - High": "Ransomware detected and contained on single endpoint",
+      "P3 - Medium": "Ransomware precursor indicators detected",
+      "P4 - Low": "False alarm or test ransomware"
+    },
+    "escalation_path": "Direct crisis team activation. Immediate T3/CERT. Notify regulators as needed.",
+    "response_time_sla": "P1:5min, P2:15min, P3:30min, P4:2h",
+    "documentation_required": "Identified strain, affected scope, backup status, attack timeline, ransom note",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0064",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "DDoS Alert",
+    "initial_assessment": "Confirm DDoS attack. Identify type. Assess service impact.",
+    "priority_matrix": {
+      "P1 - Critical": "Critical services unavailable",
+      "P2 - High": "Significant performance degradation",
+      "P3 - Medium": "Attack absorbed by protections",
+      "P4 - Low": "Legitimate traffic spike or minor attack"
+    },
+    "escalation_path": "T1 -> T2/Infra (if impact) -> ISP/Anti-DDoS -> Management",
+    "response_time_sla": "P1:5min, P2:15min, P3:30min, P4:2h",
+    "documentation_required": "Attack type, peak bandwidth, main source IPs, impacted services, mitigation measures applied",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0065",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Compromised Service Account Alert",
+    "initial_assessment": "Identify account and permissions. Check abnormal activity. Determine access scope.",
+    "priority_matrix": {
+      "P1 - Critical": "AD service account with Domain Admin rights",
+      "P2 - High": "Application service account with database access",
+      "P3 - Medium": "Service account with limited access",
+      "P4 - Low": "Unconfirmed suspicion"
+    },
+    "escalation_path": "T1 -> T2 (immediate) -> T3 (if elevated rights) -> CISO",
+    "response_time_sla": "P1:10min, P2:15min, P3:1h, P4:4h",
+    "documentation_required": "Identified account, permissions, abnormal activity, dependent applications",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0066",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "GPO Modification Alert",
+    "initial_assessment": "Identify modified GPO and changes. Check if modification authorized.",
+    "priority_matrix": {
+      "P1 - Critical": "GPO modified to disable security controls",
+      "P2 - High": "Unauthorized modification of production GPO",
+      "P3 - Medium": "Authorized change with potential security impact",
+      "P4 - Low": "Minor modification of non-critical GPO"
+    },
+    "escalation_path": "T1 -> T2/AD Team -> T3 (if malicious) -> CISO",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Modified GPO, changed settings, before/after values, user who made change, impacted OUs",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0067",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Cryptomining Alert",
+    "initial_assessment": "Identify machine with abnormal CPU. Check processes and connections. Determine vector.",
+    "priority_matrix": {
+      "P1 - Critical": "Cryptominer with RAT/backdoor on production server",
+      "P2 - High": "Cryptominer on production server",
+      "P3 - Medium": "Cryptominer on user workstation",
+      "P4 - Low": "Mining PUP on non-critical endpoint"
+    },
+    "escalation_path": "T1 -> T2 (if server or accompanied by malware) -> T3 (if vulnerability exploited)",
+    "response_time_sla": "P1:15min, P2:30min, P3:2h, P4:8h",
+    "documentation_required": "Mining process, contacted pool, infection vector, performance impact, binary hash",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0068",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Cloud Anomaly Alert",
+    "initial_assessment": "Identify impacted cloud resource. Check configuration changes. Assess exposure.",
+    "priority_matrix": {
+      "P1 - Critical": "Public S3 bucket/blob with sensitive data",
+      "P2 - High": "IAM role creation with excessive permissions",
+      "P3 - Medium": "Unauthorized security group modification",
+      "P4 - Low": "Minor configuration anomaly"
+    },
+    "escalation_path": "T1 -> T2/Cloud Team -> T3 (if data exposed) -> DPO/CISO",
+    "response_time_sla": "P1:15min, P2:30min, P3:1h, P4:4h",
+    "documentation_required": "Cloud resource, modification, exposure duration, impacted data, CloudTrail logs",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0069",
+    "language": "en"
+  },
+  {
+    "type": "triage",
+    "alert_category": "Unauthorized Physical Access Alert",
+    "initial_assessment": "Identify access zone and person. Check badge and authorizations. Coordinate physical security.",
+    "priority_matrix": {
+      "P1 - Critical": "Unauthorized access to datacenter/server room",
+      "P2 - High": "Unauthorized access to restricted zone",
+      "P3 - Medium": "Failed attempt at sensitive zone",
+      "P4 - Low": "Badge anomaly without successful access"
+    },
+    "escalation_path": "T1 -> Physical Security -> T2 (if IT impact) -> CISO/Management",
+    "response_time_sla": "P1:5min, P2:15min, P3:1h, P4:4h",
+    "documentation_required": "Badge used, access zone, time/duration, video surveillance, person details",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0070",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC1.1",
+    "control_name": "Control Environment",
+    "description": "Organization demonstrates commitment to integrity and ethical values.",
+    "implementation_guide": "Establish formal code of conduct. Train all employees annually. Implement violation reporting process. Integrate ethics in performance evaluations.",
+    "evidence_required": "Signed code of conduct, training attestations, ethics compliance reports, audit committee minutes",
+    "testing_frequency": "Annual",
+    "common_gaps": "Code not updated, training incomplete, no anonymous reporting channel",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0071",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC2.1",
+    "control_name": "Communication and Information",
+    "description": "Organization communicates security information to internal and external stakeholders.",
+    "implementation_guide": "Define security communication policy. Establish secure channels. Publish regular security bulletins. Maintain internal security portal.",
+    "evidence_required": "Communication policy, published bulletins, distribution evidence, acknowledgments",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "Irregular communication, no distribution tracking, outdated information",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0072",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC3.1",
+    "control_name": "Risk Assessment",
+    "description": "Organization identifies and assesses risks related to objectives.",
+    "implementation_guide": "Conduct annual risk assessment (ISO 27005/NIST RMF). Maintain risk register. Define risk acceptance thresholds. Reassess on significant changes.",
+    "evidence_required": "Risk register, risk analysis reports, risk matrix, management review minutes",
+    "testing_frequency": "Annual",
+    "common_gaps": "Incomplete risk analysis, outdated register, no formal acceptance criteria",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0073",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC4.1",
+    "control_name": "Monitoring Activities",
+    "description": "Organization monitors and evaluates internal control components.",
+    "implementation_guide": "Deploy SIEM with correlation. Implement 24/7 SOC. Conduct regular internal audits. Establish security KPIs and dashboards.",
+    "evidence_required": "SIEM reports, internal audit reports, security dashboards, control review minutes",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Insufficient SIEM coverage, unprocessed alerts, no SOC performance metrics",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0074",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC5.1",
+    "control_name": "Control Activities",
+    "description": "Organization selects and develops control activities to mitigate risks.",
+    "implementation_guide": "Map controls to identified risks. Implement preventive and detective controls. Automate where possible. Document control procedures.",
+    "evidence_required": "Controls/risks matrix, documented procedures, control execution evidence, test results",
+    "testing_frequency": "Semi-annual",
+    "common_gaps": "Controls not aligned to risks, lack of automation, insufficient documentation",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0075",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.1",
+    "control_name": "Logical Access Control",
+    "description": "Organization restricts logical access based on least privilege principle.",
+    "implementation_guide": "Implement MFA. Deploy PAM solution. Conduct quarterly access reviews. Apply RBAC on all systems.",
+    "evidence_required": "Access policy, MFA reports, quarterly access reviews, RBAC matrix, audit logs",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "MFA not deployed everywhere, incomplete reviews, orphan accounts, excessive permissions",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0076",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.2",
+    "control_name": "Identity Management",
+    "description": "Organization manages identity lifecycle (creation, modification, revocation).",
+    "implementation_guide": "Automate provisioning/deprovisioning via IAM. Integrate with HR for personnel changes. Validate privileged accounts. Regular account audits.",
+    "evidence_required": "IAM processes, automated provisioning evidence, account audit reports, deprovisioning SLA",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "Late deprovisioning on departures, unmanaged service accounts, no identity inventory",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0077",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.3",
+    "control_name": "Network Security",
+    "description": "Organization protects network communications and controls flows between trust zones.",
+    "implementation_guide": "Segment network by security zones. Deploy next-gen firewalls. Implement zero trust. Monitor traffic with NDR. Encrypt sensitive communications.",
+    "evidence_required": "Network architecture diagram, firewall rules, segmentation policy, scan reports",
+    "testing_frequency": "Semi-annual",
+    "common_gaps": "Insufficient segmentation, overly permissive firewall rules, no east-west monitoring",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0078",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.4",
+    "control_name": "Physical Security",
+    "description": "Organization controls physical access to facilities and information systems.",
+    "implementation_guide": "Implement badge access control. Deploy video surveillance. Maintain visitor log. Secure server rooms with restricted access.",
+    "evidence_required": "Physical security policy, access logs, visitor registry, video surveillance audit",
+    "testing_frequency": "Semi-annual",
+    "common_gaps": "Unsecured doors, unescorted visitors, access logs not reviewed",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0079",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.5",
+    "control_name": "Security Awareness and Training",
+    "description": "Organization trains and educates employees on information security.",
+    "implementation_guide": "Conduct mandatory annual training. Organize simulated phishing campaigns. Publish regular security alerts. Adapt training by risk profile.",
+    "evidence_required": "Training register, completion rates, phishing test results, awareness materials",
+    "testing_frequency": "Annual",
+    "common_gaps": "Low completion rates, generic training, no phishing tests, no results tracking",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0080",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.6",
+    "control_name": "Vulnerability Management",
+    "description": "Organization proactively identifies, assesses, and remediates vulnerabilities.",
+    "implementation_guide": "Monthly vulnerability scans. Define remediation SLAs by criticality. Implement patch management process. Annual pentests.",
+    "evidence_required": "Scan reports, remediation KPIs, patch management evidence, pentest reports",
+    "testing_frequency": "Monthly",
+    "common_gaps": "Incomplete scan coverage, SLAs not met, critical vulnerabilities unpatched",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0081",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.7",
+    "control_name": "Data Encryption",
+    "description": "Organization protects sensitive data at rest and in transit through encryption.",
+    "implementation_guide": "AES-256 at rest. TLS 1.2+ in transit. Manage keys via HSM/KMS. Inventory data requiring encryption.",
+    "evidence_required": "Encryption policy, encrypted data inventory, TLS certificates, key management procedures",
+    "testing_frequency": "Semi-annual",
+    "common_gaps": "Unencrypted sensitive data, expired certificates, manual key management, obsolete TLS",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0082",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC6.8",
+    "control_name": "Malware Protection",
+    "description": "Organization deploys mechanisms to prevent, detect, and respond to malware.",
+    "implementation_guide": "Deploy EDR on all endpoints. Configure automatic signature updates. Implement application whitelisting on critical servers. Regular phishing tests.",
+    "evidence_required": "EDR deployment rate, detection reports, phishing test results, anti-malware policy",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Uncovered endpoints, outdated signatures, no phishing tests, EDR in detect-only mode",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0083",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC7.1",
+    "control_name": "Security Incident Management",
+    "description": "Organization detects, responds to, and recovers from security incidents in a structured manner.",
+    "implementation_guide": "Define incident response plan (IRP). Form CSIRT team. Conduct tabletop exercises. Document and analyze each incident (post-mortem).",
+    "evidence_required": "IRP, incident reports, post-mortems, exercise evidence, metrics (MTTD/MTTR)",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "IRP not tested, post-mortems not conducted, response metrics not measured",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0084",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC7.2",
+    "control_name": "Security Monitoring",
+    "description": "Organization continuously monitors information system components for anomalies.",
+    "implementation_guide": "Deploy centralized SIEM. Define detection use cases aligned with MITRE ATT&CK. Implement real-time alerts. Measure MTTD and MTTR.",
+    "evidence_required": "SIEM architecture, use case catalog, alert SLAs, MITRE coverage reports",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Missing log sources, insufficient use cases, untriaged alerts, insufficient log retention",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0085",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC7.3",
+    "control_name": "Change Management",
+    "description": "Organization manages changes in a controlled manner to minimize risks.",
+    "implementation_guide": "Implement ITIL change management process. Require security validation for critical changes. Maintain CAB. Test in pre-production.",
+    "evidence_required": "Change management process, change tickets, CAB minutes, test evidence",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Undocumented emergency changes, no testing, no rollback plan, missing security validation",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0086",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC7.4",
+    "control_name": "Business Continuity and Recovery",
+    "description": "Organization maintains business continuity and disaster recovery plans.",
+    "implementation_guide": "Define BCP/DRP. Perform regular tested backups. Define RTO/RPO per service. Conduct annual recovery exercises.",
+    "evidence_required": "BCP/DRP documents, restoration test results, defined RTO/RPO, recovery exercise reports",
+    "testing_frequency": "Annual",
+    "common_gaps": "BCP/DRP not tested, unverified backups, undefined RTO/RPO, non-operational recovery site",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0087",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC8.1",
+    "control_name": "Development Security",
+    "description": "Organization integrates security into the software development lifecycle (SDLC).",
+    "implementation_guide": "Implement DevSecOps. Conduct security code reviews. Use SAST/DAST tools. Train developers on OWASP Top 10.",
+    "evidence_required": "Secure SDLC policy, SAST/DAST reports, developer training evidence, code review results",
+    "testing_frequency": "Continuous",
+    "common_gaps": "SAST/DAST not integrated in CI/CD, insufficient training, no threat modeling",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0088",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Security",
+    "control_id": "CC9.1",
+    "control_name": "Third-Party and Vendor Management",
+    "description": "Organization assesses and monitors third-party and vendor risks.",
+    "implementation_guide": "Assess vendor security before contracting. Include security clauses in contracts. Conduct vendor audits. Monitor third-party incidents.",
+    "evidence_required": "Vendor security assessments, contractual clauses, third-party audit reports, vendor registry",
+    "testing_frequency": "Annual",
+    "common_gaps": "Initial assessment only, no continuous monitoring, insufficient security clauses",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0089",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Availability",
+    "control_id": "A1.1",
+    "control_name": "Capacity and Performance",
+    "description": "Organization monitors and maintains system capacity and performance.",
+    "implementation_guide": "Deploy APM monitoring. Define alert thresholds. Plan capacity. Implement auto-scaling in cloud.",
+    "evidence_required": "Performance reports, capacity alerts, capacity plan, availability SLAs, uptime reports",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Insufficient monitoring, no capacity planning, undefined SLAs",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0090",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Availability",
+    "control_id": "A1.2",
+    "control_name": "Availability Management",
+    "description": "Organization ensures high availability of critical systems.",
+    "implementation_guide": "Implement redundancy (active-active or active-passive). Deploy load balancers. Configure automatic failover. Test failover regularly.",
+    "evidence_required": "HA architecture, failover test results, uptime reports, met SLAs",
+    "testing_frequency": "Semi-annual",
+    "common_gaps": "Partial redundancy, failover tests not performed, unidentified SPOFs",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0091",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Availability",
+    "control_id": "A1.3",
+    "control_name": "Backup and Restoration",
+    "description": "Organization maintains reliable backups and tests restoration.",
+    "implementation_guide": "Implement 3-2-1 rule (3 copies, 2 media, 1 offsite). Encrypt backups. Test restoration monthly. Protect against ransomware (immutability).",
+    "evidence_required": "Backup policy, backup reports, restoration test results, immutability evidence",
+    "testing_frequency": "Monthly",
+    "common_gaps": "Restoration not tested, unencrypted backups, no offsite copy, non-immutable backups",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0092",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Processing Integrity",
+    "control_id": "PI1.1",
+    "control_name": "Data Processing Integrity",
+    "description": "Organization ensures data processing is complete, accurate, and timely.",
+    "implementation_guide": "Implement input validation controls. Set up checksums and integrity checks. Log all data modifications. Perform regular reconciliations.",
+    "evidence_required": "Documented validation controls, reconciliation reports, modification audit logs, integrity check results",
+    "testing_frequency": "Monthly",
+    "common_gaps": "Insufficient input validation, reconciliations not performed, incomplete audit logs",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0093",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Processing Integrity",
+    "control_id": "PI1.2",
+    "control_name": "Data Quality Control",
+    "description": "Organization verifies quality and accuracy of processed data.",
+    "implementation_guide": "Define data quality rules. Automate quality checks. Implement data quality dashboards. Train data owners.",
+    "evidence_required": "Data quality rules, quality reports, error correction evidence, owner training",
+    "testing_frequency": "Monthly",
+    "common_gaps": "Undefined quality rules, manual checks, no data owners assigned",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0094",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Confidentiality",
+    "control_id": "C1.1",
+    "control_name": "Data Classification",
+    "description": "Organization classifies information by sensitivity and applies appropriate controls.",
+    "implementation_guide": "Define classification scheme (Public/Internal/Confidential/Secret). Label data. Train employees. Automate classification with DLP.",
+    "evidence_required": "Classification policy, labeling evidence, employee training, DLP configuration",
+    "testing_frequency": "Annual",
+    "common_gaps": "Inconsistent classification, unlabeled data, insufficient training, DLP not deployed",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0095",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Confidentiality",
+    "control_id": "C1.2",
+    "control_name": "Confidential Data Protection",
+    "description": "Organization protects confidential data from unauthorized access.",
+    "implementation_guide": "Encrypt confidential data at rest and in transit. Apply need-to-know. Deploy DLP. Control removable media. Secure dev environments.",
+    "evidence_required": "Data protection policy, encryption configuration, DLP rules, removable media controls",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "Production data in dev environments, partial encryption, DLP bypassed",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0096",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Confidentiality",
+    "control_id": "C1.3",
+    "control_name": "Secure Data Destruction",
+    "description": "Organization securely destroys data when no longer needed.",
+    "implementation_guide": "Define retention periods per data type. Implement secure destruction (NIST 800-88). Physically destroy end-of-life media. Certify destruction.",
+    "evidence_required": "Retention policy, destruction certificates, wiping procedures, destroyed media inventory",
+    "testing_frequency": "Annual",
+    "common_gaps": "Retention periods not followed, uncertified destruction, uninventoried media",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0097",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Privacy",
+    "control_id": "P1.1",
+    "control_name": "Privacy Notice",
+    "description": "Organization provides privacy notice to data subjects per GDPR/regulations.",
+    "implementation_guide": "Draft clear privacy policy. Publish on website and forms. Update on processing changes. Obtain consent when required.",
+    "evidence_required": "Published privacy policy, update evidence, consent registry, cookie notices",
+    "testing_frequency": "Annual",
+    "common_gaps": "Policy not updated, consent not obtained, no consent registry",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0098",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Privacy",
+    "control_id": "P2.1",
+    "control_name": "Choice and Consent",
+    "description": "Organization obtains consent for data collection and processing.",
+    "implementation_guide": "Implement GDPR-compliant consent mechanisms. Allow consent withdrawal. Document legal bases. Deploy CMP.",
+    "evidence_required": "Processing registry (GDPR Art. 30), consent evidence, legal bases documented",
+    "testing_frequency": "Quarterly",
+    "common_gaps": "Non-granular consent, difficult withdrawal, undocumented legal bases",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0099",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Privacy",
+    "control_id": "P3.1",
+    "control_name": "Data Minimization",
+    "description": "Organization collects only data necessary for processing purpose.",
+    "implementation_guide": "Audit collected data per processing purpose. Delete unnecessary data. Apply pseudonymization. Review collection forms.",
+    "evidence_required": "Data audit, minimization evidence, pseudonymization policy, revised forms",
+    "testing_frequency": "Annual",
+    "common_gaps": "Excessive data collected, pseudonymization not applied, forms not revised",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0100",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Privacy",
+    "control_id": "P4.1",
+    "control_name": "Data Subject Rights",
+    "description": "Organization enables exercise of data subject rights (access, rectification, erasure, portability).",
+    "implementation_guide": "Establish DSAR management process. Meet legal deadlines (30 days GDPR). Automate where possible. Train teams.",
+    "evidence_required": "DSAR process documented, processed requests registry, deadline compliance evidence",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Deadlines not met, manual process, no registry, insufficient training",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0101",
+    "language": "en"
+  },
+  {
+    "type": "soc2_control",
+    "trust_criteria": "Privacy",
+    "control_id": "P5.1",
+    "control_name": "Data Breach Notification",
+    "description": "Organization notifies data breaches per GDPR/regulations.",
+    "implementation_guide": "Define notification process (72h regulatory deadline). Train teams on detection. Prepare notification templates. Document all breaches.",
+    "evidence_required": "Notification process, breach registry, regulatory notification evidence, communication templates",
+    "testing_frequency": "Continuous",
+    "common_gaps": "Late notification, incomplete registry, no templates, insufficient training",
+    "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "id": "SOC-EN-0102",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SIEM",
+    "name": "Splunk Enterprise Security",
+    "vendor": "Splunk (Cisco)",
+    "description": "Market-leading SIEM platform with advanced log collection, correlation, and analysis capabilities.",
+    "features": [
+      "Powerful SPL search",
+      "Real-time correlation",
+      "Customizable dashboards",
+      "Extensive app marketplace",
+      "Machine learning (MLTK)",
+      "Integrated threat intelligence"
+    ],
+    "pricing_model": "License by ingested data volume (GB/day)",
+    "strengths": [
+      "Very flexible SPL language",
+      "Rich app ecosystem",
+      "Horizontal scalability",
+      "Active community"
+    ],
+    "weaknesses": [
+      "High cost at scale",
+      "SPL learning curve",
+      "Significant hardware resources"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0103",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SIEM",
+    "name": "Microsoft Sentinel",
+    "vendor": "Microsoft",
+    "description": "Cloud-native SIEM integrated with Azure and M365 ecosystem with built-in SOAR capabilities.",
+    "features": [
+      "Native M365/Azure integration",
+      "KQL (Kusto Query Language)",
+      "Logic Apps playbooks",
+      "Built-in UEBA",
+      "Fusion ML engine",
+      "Native connectors"
+    ],
+    "pricing_model": "Pay-as-you-go by ingested GB/day with commitment tiers",
+    "strengths": [
+      "Seamless Microsoft integration",
+      "No infrastructure to manage",
+      "Built-in SOAR",
+      "Competitive cost for Microsoft environments"
+    ],
+    "weaknesses": [
+      "Less flexible for non-Microsoft sources",
+      "Azure dependency",
+      "Potential query latency"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0104",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SIEM",
+    "name": "IBM QRadar",
+    "vendor": "IBM",
+    "description": "SIEM with advanced threat detection and network behavior analysis capabilities.",
+    "features": [
+      "Integrated network flow analysis",
+      "Offense management",
+      "QRadar Advisor with Watson",
+      "Reference sets",
+      "App Exchange"
+    ],
+    "pricing_model": "License per EPS (Events Per Second)",
+    "strengths": [
+      "Integrated network detection",
+      "Good offense management",
+      "Watson AI"
+    ],
+    "weaknesses": [
+      "Aging interface",
+      "Administration complexity",
+      "High EPS license costs"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0105",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SIEM",
+    "name": "Elastic Security",
+    "vendor": "Elastic",
+    "description": "Open-source SIEM based on Elastic Stack with detection and response capabilities.",
+    "features": [
+      "Open source (Elastic license)",
+      "MITRE-aligned detection rules",
+      "Integrated endpoint protection",
+      "Timeline investigation",
+      "Built-in Osquery"
+    ],
+    "pricing_model": "Free open source or commercial per-node license",
+    "strengths": [
+      "Low entry cost",
+      "Open-source flexibility",
+      "Native scalability"
+    ],
+    "weaknesses": [
+      "Paid commercial support",
+      "Tuning complexity",
+      "Fewer native connectors"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0106",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "EDR",
+    "name": "CrowdStrike Falcon",
+    "vendor": "CrowdStrike",
+    "description": "Leading cloud-native EDR/XDR platform with advanced detection and response.",
+    "features": [
+      "Lightweight cloud-native agent",
+      "Integrated threat intelligence",
+      "Threat hunting",
+      "OverWatch MDR service",
+      "Identity protection",
+      "Cloud workload protection"
+    ],
+    "pricing_model": "Per endpoint/year with tiers (Pro/Enterprise/Elite/Complete)",
+    "strengths": [
+      "Lightweight agent",
+      "Advanced ML detection",
+      "Quality threat intel",
+      "Integrated MDR"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Cloud dependency",
+      "CQL learning curve"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0107",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "EDR",
+    "name": "Microsoft Defender for Endpoint",
+    "vendor": "Microsoft",
+    "description": "EDR solution integrated with Microsoft ecosystem with automated response capabilities.",
+    "features": [
+      "Native Windows integration",
+      "Auto-investigation",
+      "Threat & Vulnerability Management",
+      "Attack surface reduction",
+      "Sentinel integration"
+    ],
+    "pricing_model": "Included in M365 E5 or standalone per endpoint",
+    "strengths": [
+      "Native Microsoft integration",
+      "Good value (M365 E5)",
+      "Auto-remediation",
+      "No additional Windows agent"
+    ],
+    "weaknesses": [
+      "Less performant on macOS/Linux",
+      "Microsoft ecosystem dependency"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0108",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "EDR",
+    "name": "SentinelOne Singularity",
+    "vendor": "SentinelOne",
+    "description": "Autonomous XDR platform with automated prevention, detection, and response.",
+    "features": [
+      "Storyline auto-correlation",
+      "Ransomware rollback",
+      "RemoteShell",
+      "Cloud workload protection",
+      "Identity detection"
+    ],
+    "pricing_model": "Per endpoint/year with tiers (Core/Control/Complete)",
+    "strengths": [
+      "Automatic rollback",
+      "Autonomous AI",
+      "Contextual Storyline",
+      "Strong multi-OS support"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Fewer native integrations",
+      "Possible false positives in autonomous mode"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0109",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SOAR",
+    "name": "Palo Alto XSOAR (Cortex)",
+    "vendor": "Palo Alto Networks",
+    "description": "Leading SOAR platform with orchestration, automation, and case management.",
+    "features": [
+      "Playbook marketplace",
+      "Collaborative war room",
+      "700+ integrations",
+      "Machine learning",
+      "Case management",
+      "Threat intel management"
+    ],
+    "pricing_model": "Per analyst/year or per automation action",
+    "strengths": [
+      "Rich marketplace",
+      "Visual playbooks",
+      "Extensive integrations"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Implementation complexity",
+      "Learning curve"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0110",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "SOAR",
+    "name": "Splunk SOAR (Phantom)",
+    "vendor": "Splunk (Cisco)",
+    "description": "SOAR platform integrated with Splunk for incident response automation.",
+    "features": [
+      "Native Splunk integration",
+      "Visual playbook editor",
+      "300+ app integrations",
+      "Case management",
+      "Community playbooks"
+    ],
+    "pricing_model": "Per action or included in Splunk Premium Security",
+    "strengths": [
+      "Seamless Splunk integration",
+      "Intuitive playbook editor",
+      "Active community"
+    ],
+    "weaknesses": [
+      "Best with Splunk",
+      "Additional cost",
+      "Fewer integrations than XSOAR"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0111",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "NDR",
+    "name": "Darktrace",
+    "vendor": "Darktrace",
+    "description": "AI-based NDR solution using unsupervised machine learning for network anomaly detection.",
+    "features": [
+      "Self-learning AI",
+      "Signatureless detection",
+      "Autonomous Response (Antigena)",
+      "3D network visualization",
+      "Cloud coverage"
+    ],
+    "pricing_model": "Per monitored devices/year",
+    "strengths": [
+      "Unique unsupervised AI",
+      "Unknown threat detection",
+      "Intuitive visualization"
+    ],
+    "weaknesses": [
+      "Very high cost",
+      "False positives during learning",
+      "Black box AI"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0112",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "NDR",
+    "name": "Vectra AI",
+    "vendor": "Vectra AI",
+    "description": "NDR platform using AI to detect attack behaviors in network and cloud traffic.",
+    "features": [
+      "AI-driven detections",
+      "Threat scoring",
+      "Account scoring",
+      "Cloud detection (M365/AWS)",
+      "SIEM/SOAR integration"
+    ],
+    "pricing_model": "Per monitored IP/year",
+    "strengths": [
+      "Precise behavioral detection",
+      "Contextual scoring",
+      "Cloud coverage"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Network mirroring bandwidth required"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0113",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "TIP",
+    "name": "MISP",
+    "vendor": "CIRCL (Open Source)",
+    "description": "Open-source platform for sharing IOCs and threat intelligence.",
+    "features": [
+      "Open source",
+      "Community IOC sharing",
+      "Taxonomies and galaxies",
+      "REST API",
+      "Multiple feeds",
+      "Event correlation"
+    ],
+    "pricing_model": "Free (open source)",
+    "strengths": [
+      "Free",
+      "Active community",
+      "STIX/TAXII standard",
+      "Customizable"
+    ],
+    "weaknesses": [
+      "Dated UI",
+      "Learning curve",
+      "Manual maintenance"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0114",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "TIP",
+    "name": "ThreatConnect",
+    "vendor": "ThreatConnect",
+    "description": "Threat intelligence platform with integrated orchestration and automation.",
+    "features": [
+      "Intelligence-driven",
+      "Automation playbooks",
+      "CAL analytics",
+      "Apps marketplace",
+      "Risk quantification"
+    ],
+    "pricing_model": "Per user/year with tiers",
+    "strengths": [
+      "Risk-based approach",
+      "Integrated playbooks",
+      "Advanced analytics"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Complexity for small teams"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0115",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "Vulnerability Scanner",
+    "name": "Tenable Nessus/Tenable.io",
+    "vendor": "Tenable",
+    "description": "Leading vulnerability scanning solution with extensive plugin database.",
+    "features": [
+      "80,000+ plugins",
+      "Network and web scanning",
+      "Agent-based and agentless",
+      "Compliance audit",
+      "Cloud scanning",
+      "Complete API"
+    ],
+    "pricing_model": "Per asset or scannable IP/year",
+    "strengths": [
+      "Largest plugin database",
+      "Result accuracy",
+      "Compliance coverage"
+    ],
+    "weaknesses": [
+      "License cost",
+      "Resource-intensive scans"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0116",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "Forensic",
+    "name": "Velociraptor",
+    "vendor": "Rapid7 (Open Source)",
+    "description": "Open-source forensic and incident response tool for large-scale artifact collection.",
+    "features": [
+      "Open source",
+      "VQL (Velociraptor Query Language)",
+      "Remote artifact collection",
+      "Large-scale hunting",
+      "Continuous monitoring",
+      "REST API"
+    ],
+    "pricing_model": "Free (open source)",
+    "strengths": [
+      "Free and powerful",
+      "Flexible VQL",
+      "Fast deployment"
+    ],
+    "weaknesses": [
+      "VQL learning curve",
+      "Improvable interface"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0117",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "PAM",
+    "name": "CyberArk Privileged Access Manager",
+    "vendor": "CyberArk",
+    "description": "Leading PAM solution for securing privileged accounts.",
+    "features": [
+      "Digital vault",
+      "Session recording",
+      "Automatic password rotation",
+      "Just-in-time access",
+      "Threat analytics"
+    ],
+    "pricing_model": "Per managed account/year",
+    "strengths": [
+      "PAM market leader",
+      "Complete features",
+      "Extensive integrations",
+      "SOC 2/ISO 27001 compliance"
+    ],
+    "weaknesses": [
+      "Very high cost",
+      "Implementation complexity"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0118",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "CASB",
+    "name": "Netskope",
+    "vendor": "Netskope",
+    "description": "Leading CASB/SSE platform for cloud security and SaaS data protection.",
+    "features": [
+      "Inline & API protection",
+      "Cloud DLP",
+      "UEBA",
+      "Zero Trust Network Access",
+      "Cloud Firewall",
+      "SaaS security posture"
+    ],
+    "pricing_model": "Per user/year with modules",
+    "strengths": [
+      "Broad cloud visibility",
+      "Performant DLP",
+      "Inline architecture"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Configuration complexity"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0119",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "WAF",
+    "name": "Cloudflare WAF",
+    "vendor": "Cloudflare",
+    "description": "Globally distributed cloud WAF with integrated DDoS protection and CDN.",
+    "features": [
+      "Cloud WAF",
+      "DDoS protection",
+      "Global CDN",
+      "Bot management",
+      "Rate limiting",
+      "API shield"
+    ],
+    "pricing_model": "Per site/year with tiers (Pro/Business/Enterprise)",
+    "strengths": [
+      "Global performance",
+      "Easy deployment",
+      "Included DDoS protection",
+      "Competitive cost"
+    ],
+    "weaknesses": [
+      "Limited advanced configuration",
+      "Logs limited without Enterprise"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0120",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "Email Security",
+    "name": "Proofpoint Email Protection",
+    "vendor": "Proofpoint",
+    "description": "Leading email security solution for phishing, BEC, and advanced threat protection.",
+    "features": [
+      "Advanced anti-phishing",
+      "BEC protection",
+      "URL defense",
+      "Attachment sandboxing",
+      "DMARC authentication",
+      "Threat intelligence"
+    ],
+    "pricing_model": "Per user/year",
+    "strengths": [
+      "Excellent phishing detection",
+      "Email-specific threat intel",
+      "Effective sandboxing"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Complex configuration"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0121",
+    "language": "en"
+  },
+  {
+    "type": "tool",
+    "category": "CSPM",
+    "name": "Wiz",
+    "vendor": "Wiz",
+    "description": "Agentless CSPM/CNAPP platform for multi-cloud security.",
+    "features": [
+      "Agentless scanning",
+      "Multi-cloud (AWS/Azure/GCP)",
+      "Graph-based visualization",
+      "Vulnerability management",
+      "IaC scanning",
+      "Runtime protection"
+    ],
+    "pricing_model": "Per cloud workload/year",
+    "strengths": [
+      "Fast agentless deployment",
+      "Intuitive graph visualization",
+      "Multi-cloud coverage",
+      "Risk correlation"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Runtime features still maturing"
+    ],
+    "source_url": "https://www.gartner.com/",
+    "id": "SOC-EN-0122",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC Operations",
+    "question": "What is the difference between a SOC Tier 1, Tier 2, and Tier 3?",
+    "answer": "SOC Tier 1 (Triage) performs initial alert triage, verifies false positives, and escalates. Tier 2 (Investigation) conducts deep analysis of escalated incidents, correlates events, and recommends actions. Tier 3 (Expert/Hunting) leads complex investigations, proactive threat hunting, and develops new detection rules. Each tier requires increasing security analysis skills.",
+    "difficulty": "beginner",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0123",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC Operations",
+    "question": "How to calculate SOC MTTD and MTTR?",
+    "answer": "MTTD (Mean Time To Detect) = Sum(Detection_Date - Start_Date) / Number_of_Incidents. MTTR (Mean Time To Respond) = Sum(Resolution_Date - Detection_Date) / Number_of_Incidents. Typical targets: MTTD < 1h, MTTR < 4h for critical incidents.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0124",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SIEM",
+    "question": "How to optimize Splunk SIEM performance?",
+    "answer": "1) Use summary indexes for recurring searches. 2) Optimize SPL queries (avoid wildcards, use tstats, filter early). 3) Accelerate data models. 4) Configure storage tiering (hot/warm/cold/frozen). 5) Properly size indexers and search heads. 6) Use saved searches and scheduled reports. 7) Implement CIM (Common Information Model) for data normalization.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0125",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SIEM",
+    "question": "How to write a KQL query in Microsoft Sentinel to detect suspicious logins?",
+    "answer": "Example KQL: SigninLogs | where ResultType == 0 | where IPAddress !startswith \"10.\" and IPAddress !startswith \"192.168.\" | summarize ConnectionCount = count(), DistinctLocations = dcount(Location) by UserPrincipalName, bin(TimeGenerated, 1h) | where ConnectionCount > 10 or DistinctLocations > 3 | sort by ConnectionCount desc. This identifies users with abnormal successful logins from external IPs or multiple locations within 1 hour.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0126",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Incident Response",
+    "question": "What are the 6 phases of incident response per NIST SP 800-61?",
+    "answer": "The 6 phases are: 1) Preparation - Establish response capabilities (team, tools, procedures). 2) Detection/Identification - Detect and validate incidents. 3) Containment - Limit incident impact (short and long term). 4) Eradication - Remove the root cause. 5) Recovery - Restore systems to normal state. 6) Lessons Learned - Analyze incident and improve processes. Each phase must be documented.",
+    "difficulty": "beginner",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0127",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Incident Response",
+    "question": "How to handle a ransomware incident step by step?",
+    "answer": "1) IMMEDIATE ISOLATION: Disconnect affected systems from network. Do not power off (preserve memory). 2) ASSESSMENT: Identify strain (ID Ransomware), encryption scope, and backup status. 3) NOTIFICATION: Alert management, CERT, potentially regulators. 4) INVESTIGATION: Identify patient zero, entry vector, timeline. 5) CONTAINMENT: Block C2, disable compromised accounts, reset KRBTGT. 6) RECOVERY: Restore from verified backups. 7) POST-INCIDENT: Strengthen defenses, train staff, file law enforcement report.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0128",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC 2",
+    "question": "What is the difference between SOC 2 Type I and Type II?",
+    "answer": "SOC 2 Type I evaluates control design at a point in time (snapshot). It verifies controls are properly designed to meet trust criteria. SOC 2 Type II evaluates operational effectiveness over a period (typically 6-12 months). It verifies controls work correctly over time. Type II is more rigorous and valued as it demonstrates controls are not only well-designed but operationally effective.",
+    "difficulty": "beginner",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0129",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC 2",
+    "question": "What are the 5 Trust Service Criteria of SOC 2?",
+    "answer": "The 5 criteria are: 1) Security (mandatory) - Protection against unauthorized access (physical and logical). 2) Availability - Systems available per commitments. 3) Processing Integrity - Data processing is complete, accurate, and authorized. 4) Confidentiality - Information designated as confidential is protected. 5) Privacy - Personal data collected, used, and retained per commitments. Only Security is mandatory; others are selected per needs.",
+    "difficulty": "beginner",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0130",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC 2",
+    "question": "How to effectively prepare for a SOC 2 Type II audit?",
+    "answer": "1) GAP ANALYSIS against Trust Service Criteria. 2) DOCUMENTATION of all policies, procedures, and controls. 3) IMPLEMENTATION of gap fixes (minimum 3 months before audit period). 4) EVIDENCE COLLECTION automation (Vanta, Drata, Secureframe). 5) INTERNAL TESTING of controls. 6) TEAM TRAINING on control processes. 7) AUDIT observation period typically 6-12 months. Budget: $30-100K depending on complexity.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0131",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Threat Intelligence",
+    "question": "How to integrate MITRE ATT&CK framework in a SOC?",
+    "answer": "1) MAPPING: Map existing detection rules to ATT&CK techniques to identify gaps. 2) PRIORITIZATION: Focus on techniques most used by threat actors targeting your sector. 3) DETECTION: Develop SIEM use cases per priority technique. 4) HUNTING: Use ATT&CK as a framework for threat hunting missions. 5) ASSESSMENT: Measure coverage with ATT&CK Navigator (heatmap). 6) REPORTING: Use ATT&CK taxonomy in incident reports. 7) IMPROVEMENT: Iterate by enriching detection coverage.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0132",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Threat Intelligence",
+    "question": "What is the Cyber Kill Chain and how to use it in a SOC?",
+    "answer": "The Cyber Kill Chain (Lockheed Martin) describes 7 phases of a cyberattack: 1) Reconnaissance - Attacker gathers info. 2) Weaponization - Payload creation. 3) Delivery - Delivery mechanism (email/web/USB). 4) Exploitation - Vulnerability execution. 5) Installation - Persistence on system. 6) Command & Control - C2 communication. 7) Actions on Objectives - Exfiltration/destruction. Each phase offers a detection opportunity. Goal is to detect and block as early as possible.",
+    "difficulty": "beginner",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0133",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Forensic",
+    "question": "What are the steps of memory forensic analysis?",
+    "answer": "1) ACQUISITION: Capture RAM with WinPmem, FTK Imager, or DumpIt. Never power off before capture. 2) PRESERVATION: Hash the memory image for integrity. 3) ANALYSIS with Volatility: a) Identify OS profile (imageinfo). b) List processes (pslist/pstree/psscan). c) Analyze network connections (netscan). d) Examine loaded DLLs (dlllist). e) Search for injected code (malfind). f) Extract credentials (hashdump/mimikatz plugin). 4) CORRELATION: Cross-reference with other artifacts (disk/network).",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0134",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Detection Engineering",
+    "question": "How to create a Sigma rule and convert it for different SIEMs?",
+    "answer": "Sigma is a generic detection rule format. Structure: title, status, description, logsource (product/service), detection (selection/condition), level, tags (MITRE). Example: title: Suspicious PowerShell Encoded Command / logsource: product: windows, service: security / detection: selection: EventID: 4688, CommandLine|contains: -enc / condition: selection. Conversion: Use sigma-cli or pySigma. Commands: sigma convert -t splunk rule.yml (for Splunk), sigma convert -t microsoft365defender rule.yml (for KQL). Sigma enables maintaining a SIEM-independent rule base.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0135",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Cloud Security",
+    "question": "What are the main cloud security threats and how to monitor them?",
+    "answer": "Main threats: 1) Misconfiguration (public S3/security groups) - Monitor with CSPM (Wiz/Prisma Cloud). 2) Identity compromise (excessive IAM) - Monitor CloudTrail/Activity Log. 3) Data exposure - Deploy cloud DLP and CASB. 4) Cryptojacking - Monitor abnormal CPU/GPU usage. 5) Supply chain (compromised container images) - Scan with Trivy/Snyk. 6) API abuse - Protect with API gateway and WAF. 7) Cloud-to-cloud lateral movement - Monitor inter-service connections. Tools: CloudTrail, GuardDuty (AWS), Defender for Cloud (Azure), Security Command Center (GCP).",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0136",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC Operations",
+    "question": "How to build an effective threat hunting program?",
+    "answer": "1) FOUNDATIONS: Ensure sufficient visibility (logs/EDR/NDR). 2) HYPOTHESES: Formulate hypotheses based on threat intel (e.g., \"An attacker uses DNS tunneling for exfiltration\"). 3) METHODOLOGY: Use PEAK (Prepare/Execute/Act/Knowledge) or TaHiTI framework. 4) DATA: Leverage SIEM/EDR/NDR/proxy data. 5) TECHNIQUES: Stacking analysis, clustering, long-tail analysis, frequency analysis. 6) TOOLS: Jupyter Notebooks, SIEM queries, Velociraptor, YARA. 7) REPORTING: Document each hunt (hypothesis/methodology/results/new detections). 8) FEEDBACK LOOP: Transform results into new detection rules.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0137",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Compliance",
+    "question": "How does the SOC contribute to GDPR compliance?",
+    "answer": "The SOC contributes to GDPR through: 1) DETECTION of personal data breaches (Art. 33) via SIEM and DLP monitoring. 2) NOTIFICATION within 72h to supervisory authority and data subjects if high risk (Art. 34). 3) DOCUMENTATION of all incidents involving personal data in breach registry (Art. 33.5). 4) TECHNICAL MEASURES for protection (Art. 32): encryption, pseudonymization, monitoring. 5) IMPACT ASSESSMENT (DPIA) collaboration with DPO for new processing. 6) EVIDENCE for supervisory authorities during inspections. The SOC must have a dedicated GDPR incident process with DPO escalation.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0138",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Network Security",
+    "question": "How to detect and analyze C2 traffic on a network?",
+    "answer": "Detection methods: 1) BEACONING: Analyze regular connection intervals (jitter analysis) with statistical tools. 2) DNS: Detect DNS tunneling (long queries, high entropy, abnormal volume). 3) JA3/JA3S: Fingerprint TLS clients to identify known C2 frameworks (Cobalt Strike JA3). 4) CERTIFICATE: Analyze self-signed or suspicious SSL certificates. 5) USER-AGENT: Detect unusual or inconsistent user-agents. 6) PROTOCOL: Identify non-standard protocols on standard ports (HTTP on 443 with non-TLS traffic). Tools: Zeek, Suricata, NDR (Darktrace/Vectra), RITA (Real Intelligence Threat Analytics).",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0139",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC Operations",
+    "question": "What are essential KPIs for measuring SOC effectiveness?",
+    "answer": "Essential KPIs: 1) MTTD (Mean Time To Detect) - Target < 1h. 2) MTTR (Mean Time To Respond) - Target < 4h (critical). 3) False positive rate - Target < 30%. 4) Alert volume per analyst - Max 20-25 alerts/day. 5) MITRE ATT&CK coverage - Target > 60% priority techniques. 6) T1 resolution rate - Target > 70%. 7) Incidents by type and severity. 8) SLA compliance - Target > 95%. 9) Hunting hours per month. 10) New detection rules created. Track in dashboard and review monthly.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0140",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC 2",
+    "question": "What tools can automate SOC 2 compliance?",
+    "answer": "SOC 2 automation tools: 1) VANTA - Continuous compliance monitoring, automatic evidence collection, native cloud integrations. 2) DRATA - Evidence collection automation, control monitoring, audit management. 3) SECUREFRAME - Compliance platform with pre-built playbooks and continuous monitoring. 4) SPRINTO - Automation for startups, fast to deploy. Common features: continuous control monitoring, automatic evidence collection, auditor relationship management, readiness dashboards. Budget: $10-50K/year depending on size.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0141",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Detection Engineering",
+    "question": "How to reduce false positives in a SIEM?",
+    "answer": "Strategies: 1) BASELINING: Establish normal behavior baselines before enabling rules. 2) ITERATIVE TUNING: Refine thresholds and exclusions over 2-4 weeks. 3) ENRICHMENT: Add context (threat intel, asset criticality, user context). 4) WHITELISTING: Create precise whitelists (by user/IP/process). 5) CORRELATION: Combine multiple weak signals into strong alert. 6) RISK-BASED ALERTING: Assign risk scores vs binary alerts (Splunk RBA approach). 7) FEEDBACK LOOP: Analyst-to-detection-engineer feedback process. 8) AUTOMATION: Automate triage of known false positives via SOAR.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0142",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC Operations",
+    "question": "How to build a SOC from scratch for an SMB?",
+    "answer": "Phase 1 (Month 1-3): Deploy SIEM (free Elastic Security or Sentinel if Microsoft). Collect critical logs (AD/firewall/email/endpoints). Define 10-15 priority use cases. Phase 2 (Month 3-6): Hire or train 2-3 analysts. Establish triage and escalation procedures. Integrate EDR (Defender for Endpoint if M365 E5). Phase 3 (Month 6-12): Add SOAR for automation. Start threat hunting. Measure KPIs. Approximate SMB budget: SIEM $20-50K, EDR $15-30K, Personnel $150-250K (3 analysts). Total first year: $200-350K.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0143",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Forensic",
+    "question": "What artifacts to collect during a Windows investigation?",
+    "answer": "Essential artifacts: 1) MEMORY: RAM dump (WinPmem), active processes. 2) REGISTRY: NTUSER.DAT, SAM, SYSTEM, SOFTWARE, SECURITY. 3) EVENT LOGS: Security.evtx, System.evtx, PowerShell, Sysmon. 4) SYSTEM FILES: $MFT, $UsnJrnl, Prefetch, Amcache, ShimCache. 5) PERSISTENCE: Startup folders, scheduled tasks, services, Run keys. 6) NETWORK: Active connections (netstat), DNS cache, ARP cache. 7) BROWSER: History, cache, cookies, downloads. 8) TIMELINE: Create super-timeline with Plaso/log2timeline. Recommended tools: KAPE for automated collection, Velociraptor for remote collection, Autopsy/X-Ways for analysis.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0144",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Cloud Security",
+    "question": "How to secure an AWS environment following SOC best practices?",
+    "answer": "1) IDENTITY: Enable MFA on all accounts, use AWS SSO, apply IAM least privilege, never use root account. 2) LOGGING: Enable CloudTrail in all regions, enable VPC Flow Logs, centralize logs in dedicated security account. 3) DETECTION: Enable GuardDuty, deploy Security Hub, configure Config Rules. 4) NETWORK: Use restrictive Security Groups, enable AWS WAF, segment with VPCs. 5) DATA: Encrypt with KMS, block public S3 access, enable versioning. 6) SOC MONITORING: Integrate GuardDuty and CloudTrail into SIEM, create cloud-specific use cases, monitor sensitive API calls.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0145",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "SOC 2",
+    "question": "How to manage exceptions and deviations from SOC 2 controls?",
+    "answer": "Exception management process: 1) REQUEST: Exception must be formally requested with business justification. 2) ASSESSMENT: Risk analysis by CISO or security committee. 3) APPROVAL: Validation by appropriate management level (based on risk). 4) DOCUMENTATION: Record in dedicated register with description, justification, residual risk, compensating controls, duration, owner. 5) COMPENSATING CONTROLS: Define and implement alternative controls. 6) REVIEW: Review exceptions quarterly. 7) EXPIRATION: Each exception has an expiration date and must be renewed. SOC 2 auditor will evaluate exception management during audit.",
+    "difficulty": "intermediate",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0146",
+    "language": "en"
+  },
+  {
+    "type": "qa",
+    "category": "Network Security",
+    "question": "What is Zero Trust and how to implement it progressively?",
+    "answer": "Zero Trust is a security model based on \"never trust, always verify\". Progressive implementation: Phase 1 Identity: Deploy MFA everywhere, implement SSO, apply conditional access. Phase 2 Devices: Deploy EDR, verify endpoint compliance before access, implement NAC. Phase 3 Network: Micro-segment network, implement ZTNA (replace VPN), encrypt east-west traffic. Phase 4 Applications: Implement CASB, secure APIs, deploy WAF. Phase 5 Data: Classify data, deploy DLP, encrypt sensitive data. Frameworks: NIST SP 800-207, Forrester ZTX, Google BeyondCorp.",
+    "difficulty": "advanced",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "id": "SOC-EN-0147",
+    "language": "en"
+  }
+]

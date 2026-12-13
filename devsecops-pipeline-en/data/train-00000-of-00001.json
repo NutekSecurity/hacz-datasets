@@ -1,0 +1,3676 @@
+[
+  {
+    "id": "devsecops-en-0001",
+    "type": "practice",
+    "practice_name": "Shift-Left Security",
+    "description": "Integrate security from the earliest stages of the software development lifecycle, rather than treating it as an afterthought at the end of the process.",
+    "implementation_guide": "1. Train developers in secure coding best practices. 2. Integrate SAST tools into the IDE. 3. Conduct security-focused code reviews. 4. Automate security tests in the CI pipeline.",
+    "maturity_level": "Foundational",
+    "benefits": [
+      "Reduced cost of remediation",
+      "Early vulnerability detection",
+      "Shared security culture"
+    ],
+    "challenges": [
+      "Resistance to change",
+      "Initial training investment",
+      "Perceived development slowdown"
+    ],
+    "tools": [
+      "SonarQube",
+      "Semgrep",
+      "Snyk",
+      "GitHub Advanced Security"
+    ],
+    "metrics": [
+      "Number of vulnerabilities detected in development phase",
+      "Mean time to remediation",
+      "False positive rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0002",
+    "type": "practice",
+    "practice_name": "Security Champions",
+    "description": "Designate security-savvy developers within each team to promote best practices and serve as liaisons with the security team.",
+    "implementation_guide": "1. Identify volunteers in each team. 2. Provide in-depth application security training. 3. Organize monthly meetings between champions. 4. Define clear responsibilities (security code review, alert triage).",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Security culture dissemination",
+      "Reduced security team burden",
+      "Better tool adoption"
+    ],
+    "challenges": [
+      "Maintaining motivation",
+      "Insufficient dedicated time",
+      "Staff turnover"
+    ],
+    "tools": [
+      "Slack/Teams for communication",
+      "OWASP Security Champion Guide",
+      "Training platforms (HackTheBox, TryHackMe)"
+    ],
+    "metrics": [
+      "Number of active champions",
+      "Number of security reviews conducted",
+      "Security maturity score per team"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0003",
+    "type": "practice",
+    "practice_name": "Threat Modeling in CI/CD",
+    "description": "Automate threat modeling by integrating risk analyses directly into the continuous integration pipeline.",
+    "implementation_guide": "1. Use tools like Threagile or OWASP Threat Dragon. 2. Define threat models as code. 3. Trigger analysis on each architectural change. 4. Block deployment if new untreated threats are identified.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Proactive risk identification",
+      "Automatic documentation",
+      "Security decision traceability"
+    ],
+    "challenges": [
+      "Implementation complexity",
+      "Requires modeling expertise",
+      "Model maintenance"
+    ],
+    "tools": [
+      "Threagile",
+      "OWASP Threat Dragon",
+      "Microsoft Threat Modeling Tool",
+      "IriusRisk"
+    ],
+    "metrics": [
+      "Number of threats identified per sprint",
+      "Coverage of modeled components",
+      "Threat resolution time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0004",
+    "type": "practice",
+    "practice_name": "Security Gates",
+    "description": "Define mandatory checkpoints in the CI/CD pipeline that block progression if security criteria are not met.",
+    "implementation_guide": "1. Define security thresholds (e.g., zero critical vulnerabilities). 2. Configure gates in the CI/CD pipeline. 3. Implement documented exceptions. 4. Periodically review thresholds.",
+    "maturity_level": "Foundational",
+    "benefits": [
+      "Prevents deployment of vulnerable code",
+      "Standardized criteria",
+      "Automated compliance"
+    ],
+    "challenges": [
+      "Exception management",
+      "Speed/security balance",
+      "Appropriate threshold definition"
+    ],
+    "tools": [
+      "SonarQube Quality Gates",
+      "GitLab Security Policies",
+      "OPA (Open Policy Agent)"
+    ],
+    "metrics": [
+      "Gate block rate",
+      "Average resolution time to unblock",
+      "Number of exceptions granted"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0005",
+    "type": "practice",
+    "practice_name": "Automated Compliance",
+    "description": "Automate regulatory compliance verification (GDPR, PCI-DSS, SOC2, ISO 27001) in the CI/CD pipeline.",
+    "implementation_guide": "1. Translate regulatory requirements into technical policies. 2. Use tools like OPA or Chef InSpec. 3. Integrate controls into the pipeline. 4. Generate automatic compliance reports.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Reduced audit cost",
+      "Continuous compliance",
+      "Automatic documentation"
+    ],
+    "challenges": [
+      "Regulatory complexity",
+      "Policy updates",
+      "Requirements interpretation"
+    ],
+    "tools": [
+      "OPA/Rego",
+      "Chef InSpec",
+      "AWS Config Rules",
+      "Azure Policy"
+    ],
+    "metrics": [
+      "Compliance rate",
+      "Number of non-conformities detected",
+      "Remediation time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0006",
+    "type": "practice",
+    "practice_name": "Infrastructure as Code Security",
+    "description": "Analyze and secure Infrastructure as Code files (Terraform, CloudFormation, Ansible) to detect misconfigurations before deployment.",
+    "implementation_guide": "1. Scan IaC files with dedicated tools. 2. Define security policies for infrastructure. 3. Integrate scans into pull requests. 4. Block non-compliant deployments.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Prevention of cloud misconfigurations",
+      "Pre-deployment detection",
+      "Secure reproducibility"
+    ],
+    "challenges": [
+      "False positives",
+      "Rule coverage",
+      "Multi-cloud complexity"
+    ],
+    "tools": [
+      "Checkov",
+      "tfsec",
+      "KICS",
+      "Terrascan",
+      "Bridgecrew"
+    ],
+    "metrics": [
+      "Number of misconfigurations detected",
+      "Coverage of scanned resources",
+      "Remediation rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0007",
+    "type": "practice",
+    "practice_name": "Container Security",
+    "description": "Secure the entire container lifecycle: image building, registry, orchestration, and runtime.",
+    "implementation_guide": "1. Scan base images and dependencies. 2. Use minimal images (distroless, Alpine). 3. Sign images with Cosign/Notary. 4. Implement admission policies in Kubernetes.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Reduced attack surface",
+      "Known vulnerability detection",
+      "Image compliance"
+    ],
+    "challenges": [
+      "Volume of images to scan",
+      "Update management",
+      "Scan performance"
+    ],
+    "tools": [
+      "Trivy",
+      "Grype",
+      "Snyk Container",
+      "Anchore",
+      "Cosign"
+    ],
+    "metrics": [
+      "Number of vulnerabilities per image",
+      "Average base image age",
+      "Signed image rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0008",
+    "type": "practice",
+    "practice_name": "Secret Management",
+    "description": "Centralize and secure secret management (API keys, passwords, certificates) by eliminating hardcoded secrets in source code.",
+    "implementation_guide": "1. Audit existing code for hardcoded secrets. 2. Deploy a vault solution (Vault). 3. Configure dynamic secret injection. 4. Set up automatic rotation.",
+    "maturity_level": "Foundational",
+    "benefits": [
+      "Elimination of hardcoded secrets",
+      "Automatic rotation",
+      "Audit and traceability"
+    ],
+    "challenges": [
+      "Migration of existing secrets",
+      "Vault high availability",
+      "Access management"
+    ],
+    "tools": [
+      "HashiCorp Vault",
+      "AWS Secrets Manager",
+      "Azure Key Vault",
+      "CyberArk",
+      "Doppler"
+    ],
+    "metrics": [
+      "Number of hardcoded secrets detected",
+      "Secret rotation rate",
+      "Coverage of integrated applications"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0009",
+    "type": "practice",
+    "practice_name": "Dependency Management",
+    "description": "Monitor and manage third-party dependencies to identify known vulnerabilities and license risks.",
+    "implementation_guide": "1. Inventory all dependencies (SBOM). 2. Automatically scan for vulnerabilities. 3. Configure alerts for new CVEs. 4. Define an update policy.",
+    "maturity_level": "Foundational",
+    "benefits": [
+      "Dependency visibility",
+      "Reduction of known vulnerabilities",
+      "License compliance"
+    ],
+    "challenges": [
+      "Volume of transitive dependencies",
+      "Update compatibility",
+      "False positives"
+    ],
+    "tools": [
+      "Snyk",
+      "Dependabot",
+      "OWASP Dependency-Check",
+      "Renovate",
+      "Mend (WhiteSource)"
+    ],
+    "metrics": [
+      "Number of vulnerable dependencies",
+      "Average update time",
+      "SBOM coverage"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0010",
+    "type": "practice",
+    "practice_name": "Security Testing Automation",
+    "description": "Automate all security testing (SAST, DAST, SCA, IAST) in the CI/CD pipeline for continuous coverage.",
+    "implementation_guide": "1. Define the testing strategy (which tests at which stage). 2. Configure tools in the pipeline. 3. Correlate results to reduce duplicates. 4. Integrate with the ticketing system.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Continuous security coverage",
+      "Reduced testing time",
+      "Systematic detection"
+    ],
+    "challenges": [
+      "Tool orchestration",
+      "Results management",
+      "Pipeline execution time"
+    ],
+    "tools": [
+      "DefectDojo",
+      "OWASP ZAP",
+      "SonarQube",
+      "Semgrep",
+      "Nuclei"
+    ],
+    "metrics": [
+      "Security test coverage",
+      "Pipeline execution time",
+      "Number of vulnerabilities per release"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0011",
+    "type": "practice",
+    "practice_name": "Software Bill of Materials (SBOM)",
+    "description": "Generate and maintain a complete inventory of all software components, dependencies, and associated metadata for each application.",
+    "implementation_guide": "1. Choose a standard format (SPDX, CycloneDX). 2. Automate generation in the pipeline. 3. Store and version SBOMs. 4. Correlate with vulnerability databases.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Supply chain transparency",
+      "Rapid CVE response",
+      "Regulatory compliance"
+    ],
+    "challenges": [
+      "Inventory completeness",
+      "Transitive dependencies",
+      "Format standardization"
+    ],
+    "tools": [
+      "Syft",
+      "CycloneDX CLI",
+      "SPDX Tools",
+      "Tern",
+      "SBOM Operator"
+    ],
+    "metrics": [
+      "SBOM coverage per application",
+      "SBOM freshness",
+      "CVE correlation time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0012",
+    "type": "practice",
+    "practice_name": "DevSecOps Metrics & KPIs",
+    "description": "Define and track key performance indicators to measure the maturity and effectiveness of the DevSecOps program.",
+    "implementation_guide": "1. Define KPIs aligned with business objectives. 2. Automate metrics collection. 3. Create dashboards. 4. Review trends monthly.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Security posture visibility",
+      "Investment justification",
+      "Continuous improvement"
+    ],
+    "challenges": [
+      "Choosing the right indicators",
+      "Automated collection",
+      "Data interpretation"
+    ],
+    "tools": [
+      "Grafana",
+      "DefectDojo",
+      "Prometheus",
+      "ELK Stack",
+      "OWASP DSOMM"
+    ],
+    "metrics": [
+      "MTTR (Mean Time To Remediate)",
+      "Vulnerability density",
+      "Scan coverage",
+      "DSOMM maturity score"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0013",
+    "type": "practice",
+    "practice_name": "Secure Code Review",
+    "description": "Conduct systematic security-focused code reviews, combining automated analysis and manual peer review.",
+    "implementation_guide": "1. Define a security review checklist. 2. Configure automated rules in pull requests. 3. Train developers on common vulnerabilities (OWASP Top 10). 4. Require Security Champion approval.",
+    "maturity_level": "Foundational",
+    "benefits": [
+      "Logic vulnerability detection",
+      "Knowledge sharing",
+      "Code quality improvement"
+    ],
+    "challenges": [
+      "Review time",
+      "Required skills",
+      "Consistency between reviewers"
+    ],
+    "tools": [
+      "GitHub Code Review",
+      "GitLab Merge Request Approvals",
+      "Semgrep",
+      "CodeQL"
+    ],
+    "metrics": [
+      "Review coverage rate",
+      "Number of vulnerabilities found in review",
+      "Average review time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0014",
+    "type": "practice",
+    "practice_name": "Security as Code",
+    "description": "Define security policies, controls, and configurations as versioned and testable code.",
+    "implementation_guide": "1. Express policies in OPA/Rego or Sentinel. 2. Version policies in Git. 3. Test policies with test cases. 4. Apply automatically via the pipeline.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Control reproducibility",
+      "Versioning and auditability",
+      "Policy testing"
+    ],
+    "challenges": [
+      "Policy language learning curve",
+      "Edge case coverage",
+      "Modification governance"
+    ],
+    "tools": [
+      "OPA (Open Policy Agent)",
+      "HashiCorp Sentinel",
+      "Kyverno",
+      "Conftest"
+    ],
+    "metrics": [
+      "Number of codified policies",
+      "Control coverage",
+      "Compliance rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0015",
+    "type": "practice",
+    "practice_name": "Incident Response Automation",
+    "description": "Automate detection, triage, and response to security incidents in DevOps environments.",
+    "implementation_guide": "1. Define automated response playbooks. 2. Integrate SIEM/SOAR tools. 3. Configure contextualized alerts. 4. Practice regular simulation exercises.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Reduced response time",
+      "Action consistency",
+      "Complete traceability"
+    ],
+    "challenges": [
+      "Playbook complexity",
+      "False positives",
+      "Tool integration"
+    ],
+    "tools": [
+      "PagerDuty",
+      "Splunk SOAR",
+      "TheHive",
+      "Cortex XSOAR",
+      "AWS Security Hub"
+    ],
+    "metrics": [
+      "MTTD (Mean Time To Detect)",
+      "MTTR (Mean Time To Respond)",
+      "Number of automated incidents"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0016",
+    "type": "practice",
+    "practice_name": "Zero Trust Architecture",
+    "description": "Apply Zero Trust principles in the DevSecOps pipeline: never trust, always verify, enforce least privilege.",
+    "implementation_guide": "1. Implement mutual authentication (mTLS) between services. 2. Apply least privilege for pipelines. 3. Segment networks and environments. 4. Verify each request independently.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Reduced attack surface",
+      "Protection against lateral movement",
+      "Enhanced compliance"
+    ],
+    "challenges": [
+      "Implementation complexity",
+      "Performance impact",
+      "Identity management"
+    ],
+    "tools": [
+      "Istio",
+      "Linkerd",
+      "HashiCorp Consul",
+      "SPIFFE/SPIRE",
+      "Cilium"
+    ],
+    "metrics": [
+      "Encrypted communications rate",
+      "mTLS coverage",
+      "Number of policy violations"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0017",
+    "type": "practice",
+    "practice_name": "Vulnerability Management Program",
+    "description": "Establish a structured vulnerability management program covering detection, prioritization, remediation, and tracking.",
+    "implementation_guide": "1. Centralize results from all scanners. 2. Prioritize with CVSS, EPSS, and business context. 3. Define remediation SLAs by severity. 4. Track trends and report.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Consolidated risk view",
+      "Effective prioritization",
+      "Structured tracking"
+    ],
+    "challenges": [
+      "Vulnerability volume",
+      "Result correlation",
+      "SLA compliance"
+    ],
+    "tools": [
+      "DefectDojo",
+      "Faraday",
+      "ArcherySec",
+      "Nucleus",
+      "Vulcan Cyber"
+    ],
+    "metrics": [
+      "Open vulnerabilities by severity",
+      "MTTR by severity",
+      "SLA compliance rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0018",
+    "type": "practice",
+    "practice_name": "API Security",
+    "description": "Secure APIs throughout their lifecycle: design, development, testing, and production monitoring.",
+    "implementation_guide": "1. Adopt an OpenAPI specification and validate schemas. 2. Implement authentication and authorization (OAuth2, JWT). 3. Scan APIs with specialized DAST tools. 4. Monitor API traffic in production.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Exposed data protection",
+      "Abuse prevention",
+      "Compliance"
+    ],
+    "challenges": [
+      "Shadow API discovery",
+      "Version management",
+      "Control performance"
+    ],
+    "tools": [
+      "42Crunch",
+      "APIsec",
+      "OWASP ZAP API Scan",
+      "Postman Security",
+      "Salt Security"
+    ],
+    "metrics": [
+      "Documented API coverage",
+      "Number of API vulnerabilities",
+      "Endpoint authentication rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0019",
+    "type": "practice",
+    "practice_name": "Cloud Security Posture Management (CSPM)",
+    "description": "Continuously monitor cloud resource configuration to detect security drifts and non-compliance.",
+    "implementation_guide": "1. Deploy a CSPM tool across all cloud accounts. 2. Define benchmarks (CIS, NIST). 3. Automate remediation of critical deviations. 4. Integrate with the IaC pipeline.",
+    "maturity_level": "Intermediate",
+    "benefits": [
+      "Multi-cloud visibility",
+      "Continuous drift detection",
+      "Automated compliance"
+    ],
+    "challenges": [
+      "Resource volume",
+      "Multi-cloud",
+      "Exception management"
+    ],
+    "tools": [
+      "Prisma Cloud",
+      "AWS Security Hub",
+      "Azure Defender for Cloud",
+      "Wiz",
+      "Orca Security"
+    ],
+    "metrics": [
+      "Security posture score",
+      "Number of misconfigurations",
+      "Average remediation time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0020",
+    "type": "practice",
+    "practice_name": "Supply Chain Security",
+    "description": "Protect the software supply chain against attacks targeting dependencies, build tools, and artifacts.",
+    "implementation_guide": "1. Verify dependency integrity (signatures, checksums). 2. Use private registries with approval policies. 3. Implement SLSA (Supply-chain Levels for Software Artifacts). 4. Sign build artifacts.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Supply chain attack protection",
+      "Artifact traceability",
+      "Build trust"
+    ],
+    "challenges": [
+      "Chain complexity",
+      "Performance",
+      "Standard adoption"
+    ],
+    "tools": [
+      "Sigstore/Cosign",
+      "in-toto",
+      "SLSA Framework",
+      "Dependabot",
+      "Socket.dev"
+    ],
+    "metrics": [
+      "SLSA level achieved",
+      "Signed artifact rate",
+      "Dependency verification coverage"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0021",
+    "type": "practice",
+    "practice_name": "Runtime Application Self-Protection (RASP)",
+    "description": "Integrate security agents directly into applications to detect and block attacks in real-time at runtime.",
+    "implementation_guide": "1. Evaluate RASP solutions compatible with your stack. 2. Deploy in observation mode first. 3. Configure blocking rules. 4. Monitor performance and alerts.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Real-time protection",
+      "Rich application context",
+      "Defense in depth"
+    ],
+    "challenges": [
+      "Performance impact",
+      "Compatibility",
+      "False positives in production"
+    ],
+    "tools": [
+      "Contrast Security",
+      "Sqreen (Datadog)",
+      "OpenRASP",
+      "Imperva RASP",
+      "Signal Sciences"
+    ],
+    "metrics": [
+      "Number of blocked attacks",
+      "Latency impact",
+      "False positive rate"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0022",
+    "type": "practice",
+    "practice_name": "Security Chaos Engineering",
+    "description": "Apply Chaos Engineering principles to test the resilience of security controls and incident response.",
+    "implementation_guide": "1. Define security hypotheses to test. 2. Design controlled experiments (fault injection, attack simulation). 3. Execute in controlled environment then production. 4. Analyze results and improve.",
+    "maturity_level": "Advanced",
+    "benefits": [
+      "Control validation",
+      "Resilience improvement",
+      "Hidden weakness identification"
+    ],
+    "challenges": [
+      "Production risk",
+      "Requires high maturity",
+      "Experiment complexity"
+    ],
+    "tools": [
+      "Gremlin",
+      "Chaos Monkey",
+      "Litmus",
+      "kube-monkey",
+      "Chaos Toolkit"
+    ],
+    "metrics": [
+      "Number of experiments conducted",
+      "Control failure rate",
+      "Anomaly detection time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0023",
+    "type": "sast_tool",
+    "name": "SonarQube",
+    "vendor": "SonarSource",
+    "description": "Code quality and security analysis platform with multi-language support and native CI/CD integration.",
+    "supported_languages": [
+      "Java",
+      "C#",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Go",
+      "PHP",
+      "C/C++",
+      "Kotlin",
+      "Ruby"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Bitbucket Pipelines"
+    ],
+    "pricing_model": "Community Edition free, Developer/Enterprise/Data Center paid",
+    "false_positive_rate": "Moderate (10-20%)",
+    "strengths": [
+      "Rich plugin ecosystem",
+      "Comprehensive dashboard",
+      "Configurable Quality Gates",
+      "Large community"
+    ],
+    "weaknesses": [
+      "Limited security analysis in free version",
+      "High memory consumption",
+      "Complex initial configuration"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0024",
+    "type": "sast_tool",
+    "name": "Semgrep",
+    "vendor": "Semgrep Inc. (r2c)",
+    "description": "Lightweight pattern-based static analysis tool enabling easily writable custom rules to detect vulnerabilities and anti-patterns.",
+    "supported_languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Java",
+      "Go",
+      "Ruby",
+      "PHP",
+      "C",
+      "Kotlin",
+      "Rust",
+      "Scala"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI",
+      "Bitbucket Pipelines"
+    ],
+    "pricing_model": "OSS free, Semgrep Cloud (Team/Enterprise) paid",
+    "false_positive_rate": "Low (5-10%)",
+    "strengths": [
+      "Intuitive custom rules",
+      "Very fast",
+      "Low false positive rate",
+      "Community rule registry"
+    ],
+    "weaknesses": [
+      "Limited inter-procedural analysis in OSS version",
+      "Less depth than commercial tools",
+      "Variable framework coverage"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0025",
+    "type": "sast_tool",
+    "name": "Checkmarx SAST",
+    "vendor": "Checkmarx",
+    "description": "Enterprise SAST solution with deep data flow analysis and support for numerous languages and frameworks.",
+    "supported_languages": [
+      "Java",
+      "C#",
+      ".NET",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "PHP",
+      "Ruby",
+      "Go",
+      "C/C++",
+      "Kotlin",
+      "Swift",
+      "Scala",
+      "Groovy"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Bamboo",
+      "TeamCity"
+    ],
+    "pricing_model": "Enterprise license (per developer or per scan)",
+    "false_positive_rate": "Moderate to high (15-30%)",
+    "strengths": [
+      "Deep data flow analysis",
+      "Wide language coverage",
+      "Customizable queries (CxQL)",
+      "Enterprise support"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Long scan times",
+      "Significant false positive rate",
+      "Learning curve"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0026",
+    "type": "sast_tool",
+    "name": "Fortify Static Code Analyzer",
+    "vendor": "Micro Focus (OpenText)",
+    "description": "Enterprise SAST tool with an exhaustive rule base and advanced analysis capabilities for critical applications.",
+    "supported_languages": [
+      "Java",
+      "C#",
+      ".NET",
+      "C/C++",
+      "JavaScript",
+      "Python",
+      "PHP",
+      "Ruby",
+      "Go",
+      "Swift",
+      "Kotlin",
+      "ABAP",
+      "COBOL"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "Azure DevOps",
+      "Bamboo"
+    ],
+    "pricing_model": "Enterprise license",
+    "false_positive_rate": "Moderate (15-25%)",
+    "strengths": [
+      "Very comprehensive rule base",
+      "Deep analysis",
+      "Certified by many standards",
+      "COBOL/ABAP support"
+    ],
+    "weaknesses": [
+      "Very expensive",
+      "Slow on large projects",
+      "Dated user interface",
+      "Complex deployment"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0027",
+    "type": "sast_tool",
+    "name": "CodeQL",
+    "vendor": "GitHub (Microsoft)",
+    "description": "Semantic analysis engine that treats code as queryable data, enabling complex security queries.",
+    "supported_languages": [
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C/C++",
+      "C#",
+      "Go",
+      "Ruby",
+      "Swift",
+      "Kotlin"
+    ],
+    "ci_integration": [
+      "GitHub Actions (native)",
+      "Jenkins",
+      "GitLab CI (via CLI)"
+    ],
+    "pricing_model": "Free for public repos, included in GitHub Advanced Security for private repos",
+    "false_positive_rate": "Low (5-15%)",
+    "strengths": [
+      "Deep semantic analysis",
+      "Powerful customizable queries",
+      "Native GitHub integration",
+      "Active community"
+    ],
+    "weaknesses": [
+      "Primarily tied to GitHub ecosystem",
+      "Database build time",
+      "QL language learning curve"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0028",
+    "type": "sast_tool",
+    "name": "Snyk Code",
+    "vendor": "Snyk",
+    "description": "AI/ML-powered real-time SAST that analyzes code during development with fix suggestions.",
+    "supported_languages": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Java",
+      "C#",
+      "Go",
+      "PHP",
+      "Ruby",
+      "Kotlin",
+      "Swift",
+      "C/C++"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Bitbucket Pipelines",
+      "Azure DevOps",
+      "CircleCI"
+    ],
+    "pricing_model": "Free (limited), Team, Business, Enterprise",
+    "false_positive_rate": "Low (5-10%)",
+    "strengths": [
+      "Real-time IDE analysis",
+      "AI-powered fix suggestions",
+      "Low false positive rate",
+      "Smooth developer integration"
+    ],
+    "weaknesses": [
+      "Less analysis depth than Checkmarx/Fortify",
+      "Advanced features are paid",
+      "Dependent on Snyk cloud"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0029",
+    "type": "sast_tool",
+    "name": "Bandit",
+    "vendor": "PyCQA (Open Source)",
+    "description": "Python-dedicated security analysis tool designed to find common security issues in Python code.",
+    "supported_languages": [
+      "Python"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "pre-commit hooks"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Moderate (15-20%)",
+    "strengths": [
+      "Python specialized",
+      "Lightweight and fast",
+      "Easy to integrate",
+      "Extensible plugins"
+    ],
+    "weaknesses": [
+      "Python only",
+      "Shallow analysis (AST)",
+      "No data flow analysis",
+      "False positives on safe code"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0030",
+    "type": "sast_tool",
+    "name": "Brakeman",
+    "vendor": "Open Source (Justin Collins)",
+    "description": "Static security scanner specialized for Ruby on Rails applications, detecting framework-specific vulnerabilities.",
+    "supported_languages": [
+      "Ruby (Rails)"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI"
+    ],
+    "pricing_model": "Free and open source (Brakeman Pro paid)",
+    "false_positive_rate": "Moderate (10-20%)",
+    "strengths": [
+      "Deep Rails expertise",
+      "Fast",
+      "Detects Rails-specific vulnerabilities",
+      "No compilation needed"
+    ],
+    "weaknesses": [
+      "Ruby on Rails only",
+      "Does not cover external gems",
+      "Irregular updates"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0031",
+    "type": "sast_tool",
+    "name": "SpotBugs (with Find Security Bugs)",
+    "vendor": "Open Source",
+    "description": "Java bytecode analyzer detecting bugs and security vulnerabilities, successor to FindBugs.",
+    "supported_languages": [
+      "Java",
+      "Kotlin",
+      "Groovy",
+      "Scala (JVM)"
+    ],
+    "ci_integration": [
+      "Maven",
+      "Gradle",
+      "Jenkins",
+      "GitHub Actions",
+      "GitLab CI"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Moderate (15-25%)",
+    "strengths": [
+      "Bytecode analysis (no source code needed)",
+      "Rich Find Security Bugs plugin",
+      "Native Maven/Gradle integration"
+    ],
+    "weaknesses": [
+      "JVM only",
+      "Basic user interface",
+      "Some outdated rules",
+      "No cross-module analysis"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0032",
+    "type": "sast_tool",
+    "name": "PMD",
+    "vendor": "Open Source",
+    "description": "Multi-language source code analyzer detecting programming errors, dead code, sub-optimal expressions, and security issues.",
+    "supported_languages": [
+      "Java",
+      "JavaScript",
+      "Apex",
+      "PLSQL",
+      "XML",
+      "Velocity",
+      "Scala"
+    ],
+    "ci_integration": [
+      "Maven",
+      "Gradle",
+      "Jenkins",
+      "GitHub Actions",
+      "GitLab CI"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Moderate (10-20%)",
+    "strengths": [
+      "Multi-language",
+      "Customizable rules in XPath/Java",
+      "Lightweight",
+      "IDE integration"
+    ],
+    "weaknesses": [
+      "Limited security analysis",
+      "No data flow analysis",
+      "Sometimes superficial rules"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0033",
+    "type": "sast_tool",
+    "name": "Gosec",
+    "vendor": "Open Source (Securego)",
+    "description": "Go-dedicated static security analyzer inspecting the AST to detect common security issues.",
+    "supported_languages": [
+      "Go"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "pre-commit"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Moderate (10-15%)",
+    "strengths": [
+      "Go specialized",
+      "Fast",
+      "Easy to configure",
+      "Relevant rules"
+    ],
+    "weaknesses": [
+      "Go only",
+      "Limited coverage",
+      "No cross-package analysis"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0034",
+    "type": "sast_tool",
+    "name": "ESLint Security Plugin",
+    "vendor": "Open Source",
+    "description": "Security plugin for ESLint detecting dangerous code patterns in JavaScript and TypeScript.",
+    "supported_languages": [
+      "JavaScript",
+      "TypeScript"
+    ],
+    "ci_integration": [
+      "All CI supporting Node.js",
+      "pre-commit hooks"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Low (5-10%)",
+    "strengths": [
+      "Native ESLint integration",
+      "Real-time IDE feedback",
+      "Customizable rules"
+    ],
+    "weaknesses": [
+      "Limited security coverage",
+      "JS/TS only",
+      "Shallow analysis"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0035",
+    "type": "sast_tool",
+    "name": "Flawfinder",
+    "vendor": "Open Source (David Wheeler)",
+    "description": "C/C++ static analysis tool searching for potentially dangerous function calls.",
+    "supported_languages": [
+      "C",
+      "C++"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "High (30-50%)",
+    "strengths": [
+      "C/C++ specialized",
+      "Very fast",
+      "Simple to use",
+      "Detects classic dangerous functions"
+    ],
+    "weaknesses": [
+      "High false positive rate",
+      "Lexical analysis only",
+      "No data flow understanding"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0036",
+    "type": "sast_tool",
+    "name": "Klocwork",
+    "vendor": "Perforce",
+    "description": "Enterprise SAST tool for C, C++, C#, and Java with incremental analysis and IDE integration.",
+    "supported_languages": [
+      "C",
+      "C++",
+      "C#",
+      "Java",
+      "JavaScript",
+      "Python"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "Azure DevOps"
+    ],
+    "pricing_model": "Enterprise license",
+    "false_positive_rate": "Low to moderate (10-15%)",
+    "strengths": [
+      "Fast incremental analysis",
+      "Good for embedded systems",
+      "Low false positive rate",
+      "Security certifications"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Primarily C/C++",
+      "Closed ecosystem"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0037",
+    "type": "sast_tool",
+    "name": "Coverity",
+    "vendor": "Synopsys",
+    "description": "Enterprise SAST solution known for deep analysis of C/C++ and Java with a very low false positive rate.",
+    "supported_languages": [
+      "C",
+      "C++",
+      "Java",
+      "C#",
+      "JavaScript",
+      "Python",
+      "Ruby",
+      "Go"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps"
+    ],
+    "pricing_model": "Enterprise license",
+    "false_positive_rate": "Very low (5-10%)",
+    "strengths": [
+      "Very deep analysis",
+      "Low false positive rate",
+      "Excellent for C/C++",
+      "Inter-procedural analysis"
+    ],
+    "weaknesses": [
+      "Very expensive",
+      "Long analysis time",
+      "Complex configuration"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0038",
+    "type": "sast_tool",
+    "name": "Bearer",
+    "vendor": "Bearer (Open Source)",
+    "description": "Open source SAST tool focused on data privacy and GDPR/CCPA compliance in source code.",
+    "supported_languages": [
+      "JavaScript",
+      "TypeScript",
+      "Ruby",
+      "Java",
+      "Go",
+      "PHP"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins"
+    ],
+    "pricing_model": "Free and open source",
+    "false_positive_rate": "Low (5-10%)",
+    "strengths": [
+      "Personal data and privacy focus",
+      "Sensitive data flow detection",
+      "OWASP Top 10 rules",
+      "Compliance reports"
+    ],
+    "weaknesses": [
+      "Relatively young project",
+      "Limited language coverage",
+      "Growing community"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0039",
+    "type": "dast_tool",
+    "name": "OWASP ZAP",
+    "vendor": "OWASP (Open Source)",
+    "description": "Open source web security intercepting proxy and scanner, one of the most widely used DAST tools worldwide.",
+    "scan_types": [
+      "Spider/Crawler",
+      "Active Scan",
+      "Passive Scan",
+      "API Scan",
+      "AJAX Spider"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Azure DevOps"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "Script-based",
+      "Token-based",
+      "OAuth"
+    ],
+    "strengths": [
+      "Free and open source",
+      "Highly extensible (add-ons)",
+      "Complete REST API",
+      "Large community"
+    ],
+    "weaknesses": [
+      "Dated user interface",
+      "Complex authentication configuration",
+      "Slow scans on large applications"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0040",
+    "type": "dast_tool",
+    "name": "Burp Suite Enterprise",
+    "vendor": "PortSwigger",
+    "description": "Enterprise version of the renowned Burp Suite, designed for automated scanning at scale with CI/CD integration.",
+    "scan_types": [
+      "Active Scan",
+      "Passive Scan",
+      "API Scan",
+      "Intelligent Crawl"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "TeamCity"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "SSO",
+      "OAuth2",
+      "API Keys",
+      "Custom scripts"
+    ],
+    "strengths": [
+      "Very reliable scan engine",
+      "Low false positive rate",
+      "Detailed reports",
+      "Excellent technical support"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Per-site/application license",
+      "Significant server resources required"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0041",
+    "type": "dast_tool",
+    "name": "Nuclei",
+    "vendor": "ProjectDiscovery (Open Source)",
+    "description": "Fast and customizable vulnerability scanner based on YAML templates, ideal for DevSecOps automation.",
+    "scan_types": [
+      "Template-based Scan",
+      "CVE Detection",
+      "Misconfiguration",
+      "Exposed panels",
+      "Default credentials"
+    ],
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Header-based",
+      "Cookie-based",
+      "Basic Auth"
+    ],
+    "strengths": [
+      "Very fast",
+      "Rich community templates",
+      "Easily extensible",
+      "Lightweight"
+    ],
+    "weaknesses": [
+      "Requires templates for each test",
+      "No automatic crawling",
+      "Expertise needed for custom templates"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0042",
+    "type": "dast_tool",
+    "name": "Nikto",
+    "vendor": "Open Source (CIRT)",
+    "description": "Classic open source web scanner detecting dangerous configurations, default files, and known web server vulnerabilities.",
+    "scan_types": [
+      "Server misconfiguration",
+      "Default files",
+      "Outdated software",
+      "Known vulnerabilities"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "Custom scripts"
+    ],
+    "api_support": false,
+    "authentication_support": [
+      "Basic Auth",
+      "Cookie-based"
+    ],
+    "strengths": [
+      "Simple to use",
+      "Exhaustive signature database",
+      "Fast for surface scans"
+    ],
+    "weaknesses": [
+      "Noisy (easily detected)",
+      "No deep crawling",
+      "Frequent false positives",
+      "No API"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0043",
+    "type": "dast_tool",
+    "name": "Acunetix",
+    "vendor": "Invicti (formerly Acunetix)",
+    "description": "Automated web vulnerability scanner with an advanced crawling engine and precise vulnerability detection.",
+    "scan_types": [
+      "Full Scan",
+      "Quick Scan",
+      "API Scan",
+      "JavaScript analysis",
+      "Integrated IAST (AcuSensor)"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Jira"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "OAuth2",
+      "SSO",
+      "Multi-step login",
+      "Custom scripts"
+    ],
+    "strengths": [
+      "Very performant crawling engine",
+      "DeepScan for SPAs",
+      "Integrated IAST",
+      "Good accuracy"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Variable scan time",
+      "Initial configuration for complex authentication"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0044",
+    "type": "dast_tool",
+    "name": "Netsparker (Invicti)",
+    "vendor": "Invicti",
+    "description": "Enterprise DAST scanner with Proof-Based Scanning technology that automatically confirms found vulnerabilities.",
+    "scan_types": [
+      "Full Scan",
+      "API Scan",
+      "Proof-Based Scanning",
+      "JavaScript analysis"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "TeamCity"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "OAuth2",
+      "SSO",
+      "NTLM",
+      "Kerberos",
+      "Custom scripts"
+    ],
+    "strengths": [
+      "Proof-Based Scanning (automatic confirmation)",
+      "Very low false positive rate",
+      "Scalable",
+      "Multi-site"
+    ],
+    "weaknesses": [
+      "Very expensive",
+      "Configuration complexity",
+      "Significant resources required"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0045",
+    "type": "dast_tool",
+    "name": "Arachni",
+    "vendor": "Open Source (Tasos Laskos)",
+    "description": "Modular, high-performance web security scanner framework written in Ruby.",
+    "scan_types": [
+      "Active Scan",
+      "Passive Scan",
+      "Audit",
+      "Recon"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI (via CLI/API)"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "Cookie-based",
+      "Custom headers"
+    ],
+    "strengths": [
+      "Modular and extensible",
+      "High performance",
+      "REST API",
+      "Multiple report formats"
+    ],
+    "weaknesses": [
+      "Poorly maintained project",
+      "Limited documentation",
+      "Small community"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0046",
+    "type": "dast_tool",
+    "name": "Wapiti",
+    "vendor": "Open Source",
+    "description": "Open source web vulnerability scanner performing black-box tests to detect the most common flaws.",
+    "scan_types": [
+      "SQL Injection",
+      "XSS",
+      "XXE",
+      "SSRF",
+      "Command injection",
+      "File inclusion"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "Custom scripts"
+    ],
+    "api_support": false,
+    "authentication_support": [
+      "Form-based",
+      "Cookie-based",
+      "Basic Auth"
+    ],
+    "strengths": [
+      "Free",
+      "Good coverage of common vulnerabilities",
+      "Lightweight",
+      "Active open source project"
+    ],
+    "weaknesses": [
+      "Command line interface only",
+      "No REST API",
+      "Limited crawling"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0047",
+    "type": "dast_tool",
+    "name": "HCL AppScan",
+    "vendor": "HCL Technologies",
+    "description": "Enterprise application security testing suite including DAST, SAST, and IAST with centralized management.",
+    "scan_types": [
+      "Full DAST Scan",
+      "API Scan",
+      "Mobile Scan",
+      "IAST"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "Azure DevOps",
+      "Bamboo"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "SSO",
+      "OAuth2",
+      "Custom scripts"
+    ],
+    "strengths": [
+      "Complete suite (DAST+SAST+IAST)",
+      "Centralized management",
+      "Compliance reports",
+      "Enterprise support"
+    ],
+    "weaknesses": [
+      "Very high cost",
+      "Complex deployment",
+      "Dated interface"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0048",
+    "type": "dast_tool",
+    "name": "Qualys WAS",
+    "vendor": "Qualys",
+    "description": "Cloud-based web vulnerability scanning service integrated into the Qualys risk management platform.",
+    "scan_types": [
+      "Full Scan",
+      "API Scan",
+      "Progressive Scan",
+      "Malware detection"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "Qualys REST API"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "OAuth2",
+      "Custom headers",
+      "Selenium-based"
+    ],
+    "strengths": [
+      "Integrated cloud platform",
+      "Correlation with vulnerability management",
+      "Scalable",
+      "Compliance reports"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Dependent on Qualys cloud",
+      "Limited customization"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0049",
+    "type": "dast_tool",
+    "name": "Rapid7 InsightAppSec",
+    "vendor": "Rapid7",
+    "description": "Cloud DAST solution with intelligent crawling and integration into the Rapid7 Insight ecosystem.",
+    "scan_types": [
+      "Full Scan",
+      "API Scan",
+      "Intelligent Crawl",
+      "Attack replay"
+    ],
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "REST API"
+    ],
+    "api_support": true,
+    "authentication_support": [
+      "Form-based",
+      "OAuth2",
+      "SSO",
+      "Macro-based"
+    ],
+    "strengths": [
+      "Rapid7 ecosystem integration",
+      "Modern interface",
+      "Attack Replay for validation",
+      "Cloud native"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Average scan speed",
+      "Limited scan customization"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0050",
+    "type": "sca_tool",
+    "name": "Snyk Open Source",
+    "vendor": "Snyk",
+    "description": "Leading SCA solution offering vulnerability detection in open source dependencies with automated fix suggestions.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go modules",
+      "Composer",
+      "RubyGems",
+      "CocoaPods",
+      "Cargo"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "Snyk Vulnerability Database (proprietary + NVD)",
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Azure DevOps",
+      "Bitbucket Pipelines",
+      "CircleCI"
+    ],
+    "strengths": [
+      "Very comprehensive vulnerability database",
+      "Automatic fix suggestions",
+      "IDE integration",
+      "Continuous monitoring"
+    ],
+    "weaknesses": [
+      "Free tier limitations",
+      "Dependent on Snyk cloud",
+      "Increasing cost with project count"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0051",
+    "type": "sca_tool",
+    "name": "Dependabot",
+    "vendor": "GitHub (Microsoft)",
+    "description": "GitHub-integrated tool that automatically monitors dependencies and creates update pull requests.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go modules",
+      "Composer",
+      "RubyGems",
+      "Cargo",
+      "Docker"
+    ],
+    "license_detection": false,
+    "vulnerability_db": "GitHub Advisory Database + NVD",
+    "ci_integration": [
+      "GitHub (native)"
+    ],
+    "strengths": [
+      "Free and GitHub-integrated",
+      "Automatic pull requests",
+      "Simple YAML configuration",
+      "Update grouping"
+    ],
+    "weaknesses": [
+      "GitHub only",
+      "No license detection",
+      "Direct dependencies analysis by default"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0052",
+    "type": "sca_tool",
+    "name": "OWASP Dependency-Check",
+    "vendor": "OWASP (Open Source)",
+    "description": "Open source SCA tool identifying dependencies with known vulnerabilities by correlating with the NVD database.",
+    "package_managers_supported": [
+      "Maven",
+      "Gradle",
+      ".NET",
+      "npm",
+      "pip",
+      "Ruby Bundler",
+      "Go modules"
+    ],
+    "license_detection": false,
+    "vulnerability_db": "NVD (National Vulnerability Database)",
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Maven/Gradle plugins"
+    ],
+    "strengths": [
+      "Free and open source",
+      "Wide coverage",
+      "Maven/Gradle plugins",
+      "No cloud dependency"
+    ],
+    "weaknesses": [
+      "Higher false positive rate",
+      "Slow (NVD download)",
+      "Basic report interface"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0053",
+    "type": "sca_tool",
+    "name": "Mend (formerly WhiteSource)",
+    "vendor": "Mend",
+    "description": "Enterprise SCA platform offering vulnerability detection, license compliance, and automated remediation.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      ".NET",
+      "Go",
+      "PHP Composer",
+      "Ruby",
+      "Rust",
+      "Scala"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "Mend Vulnerability Database (proprietary + NVD + multiple sources)",
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Bitbucket",
+      "CircleCI"
+    ],
+    "strengths": [
+      "Very large database",
+      "Advanced license detection",
+      "Automatic remediation",
+      "Granular security policies"
+    ],
+    "weaknesses": [
+      "High cost",
+      "Configuration complexity",
+      "Sometimes slow interface"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0054",
+    "type": "sca_tool",
+    "name": "Black Duck",
+    "vendor": "Synopsys",
+    "description": "Enterprise SCA solution renowned for deep open source component analysis, license detection, and compliance.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go",
+      "Composer",
+      "RubyGems",
+      "Cargo",
+      "CocoaPods",
+      "Swift PM"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "Black Duck KnowledgeBase (proprietary)",
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Bamboo"
+    ],
+    "strengths": [
+      "Largest KnowledgeBase",
+      "Binary code analysis",
+      "Very precise license detection",
+      "Regulatory compliance"
+    ],
+    "weaknesses": [
+      "Very expensive",
+      "Complex deployment",
+      "Significant scan time"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0055",
+    "type": "sca_tool",
+    "name": "Grype",
+    "vendor": "Anchore (Open Source)",
+    "description": "Lightweight and fast vulnerability scanner for container images and file systems.",
+    "package_managers_supported": [
+      "Alpine APK",
+      "Debian dpkg",
+      "RPM",
+      "npm",
+      "pip",
+      "Maven",
+      "Go modules",
+      "Ruby",
+      "Rust"
+    ],
+    "license_detection": false,
+    "vulnerability_db": "Grype DB (aggregated NVD, GitHub Advisories, etc.)",
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI"
+    ],
+    "strengths": [
+      "Very fast",
+      "Lightweight",
+      "Ideal for containers",
+      "Open source"
+    ],
+    "weaknesses": [
+      "Fewer features than paid solutions",
+      "No license detection",
+      "No automatic remediation"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0056",
+    "type": "sca_tool",
+    "name": "Trivy",
+    "vendor": "Aqua Security (Open Source)",
+    "description": "Comprehensive security scanner for containers, file systems, Git repos, and cloud configurations, including SCA detection.",
+    "package_managers_supported": [
+      "Alpine APK",
+      "Debian dpkg",
+      "RPM",
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "Go modules",
+      "Composer",
+      "RubyGems",
+      "Cargo",
+      "NuGet"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "Trivy DB (NVD, GitHub Advisories, Red Hat, Ubuntu, Alpine, etc.)",
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI",
+      "AWS CodePipeline"
+    ],
+    "strengths": [
+      "All-in-one scanner (vulns, secrets, IaC, licenses)",
+      "Very fast",
+      "No server required",
+      "Wide coverage"
+    ],
+    "weaknesses": [
+      "Less in-depth analysis than dedicated solutions",
+      "Basic reports",
+      "No automatic remediation"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0057",
+    "type": "sca_tool",
+    "name": "Renovate",
+    "vendor": "Mend (Open Source)",
+    "description": "Multi-platform automatic dependency update tool with advanced grouping and scheduling strategies.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go",
+      "Composer",
+      "RubyGems",
+      "Docker",
+      "Helm",
+      "Terraform"
+    ],
+    "license_detection": false,
+    "vulnerability_db": "Uses platform advisories (GitHub, GitLab)",
+    "ci_integration": [
+      "GitHub",
+      "GitLab",
+      "Bitbucket",
+      "Azure DevOps",
+      "Gitea"
+    ],
+    "strengths": [
+      "Multi-platform",
+      "Highly configurable",
+      "Intelligent update grouping",
+      "Auto-merge capable"
+    ],
+    "weaknesses": [
+      "No dedicated vulnerability scanning",
+      "Complex configuration",
+      "No license detection"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0058",
+    "type": "sca_tool",
+    "name": "FOSSA",
+    "vendor": "FOSSA",
+    "description": "Open source license compliance management and software composition analysis platform.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go",
+      "Composer",
+      "RubyGems",
+      "Cargo",
+      "CocoaPods"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "NVD + proprietary sources",
+    "ci_integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Bitbucket Pipelines",
+      "CircleCI"
+    ],
+    "strengths": [
+      "License detection excellence",
+      "Automatic attribution",
+      "Compliance reports",
+      "Integrated SBOM"
+    ],
+    "weaknesses": [
+      "Primary focus on licenses",
+      "Basic vulnerability detection",
+      "High cost"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0059",
+    "type": "sca_tool",
+    "name": "Socket",
+    "vendor": "Socket.dev",
+    "description": "Next-generation SCA solution detecting supply chain attacks by analyzing package behavior (network, files, install scripts).",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Go modules"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "Socket analysis (behavioral) + NVD",
+    "ci_integration": [
+      "GitHub (native App)",
+      "GitLab CI",
+      "npm CLI"
+    ],
+    "strengths": [
+      "Supply chain attack detection",
+      "Behavioral analysis",
+      "Proactive alerts",
+      "Innovative approach"
+    ],
+    "weaknesses": [
+      "Limited language coverage",
+      "Recent project",
+      "Possible behavioral false positives"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0060",
+    "type": "sca_tool",
+    "name": "JFrog Xray",
+    "vendor": "JFrog",
+    "description": "SCA solution integrated with JFrog Artifactory for binary artifact analysis and vulnerability detection across the supply chain.",
+    "package_managers_supported": [
+      "npm",
+      "pip",
+      "Maven",
+      "Gradle",
+      "NuGet",
+      "Go",
+      "Docker",
+      "RPM",
+      "Debian",
+      "Helm"
+    ],
+    "license_detection": true,
+    "vulnerability_db": "JFrog Security Research + NVD + VulnDB",
+    "ci_integration": [
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "Azure DevOps",
+      "JFrog Pipelines"
+    ],
+    "strengths": [
+      "Native Artifactory integration",
+      "Deep binary analysis",
+      "Security policies",
+      "Impact graph"
+    ],
+    "weaknesses": [
+      "Requires JFrog Artifactory",
+      "High cost",
+      "JFrog ecosystem complexity"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0061",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "SAST Pipeline with Semgrep",
+    "description": "GitHub Actions pipeline integrating Semgrep static analysis on each pull request with blocking on critical vulnerabilities.",
+    "stages": [
+      "checkout",
+      "semgrep-scan",
+      "upload-results",
+      "quality-gate"
+    ],
+    "yaml_example": "name: SAST Semgrep\non:\n  pull_request:\n    branches: [main]\njobs:\n  semgrep:\n    runs-on: ubuntu-latest\n    container:\n      image: semgrep/semgrep\n    steps:\n      - uses: actions/checkout@v4\n      - run: semgrep scan --config auto --json -o results.json\n      - uses: actions/upload-artifact@v4\n        with:\n          name: semgrep-results\n          path: results.json\n      - run: semgrep scan --config auto --error --severity ERROR",
+    "security_gates": [
+      "Zero ERROR severity vulnerabilities"
+    ],
+    "tools_integrated": [
+      "Semgrep"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0062",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "SCA Pipeline with Snyk",
+    "description": "GitHub Actions pipeline for software composition analysis with Snyk, checking dependencies on each push.",
+    "stages": [
+      "checkout",
+      "setup-node",
+      "install-deps",
+      "snyk-test",
+      "snyk-monitor"
+    ],
+    "yaml_example": "name: SCA Snyk\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  snyk:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n      - run: npm ci\n      - uses: snyk/actions/node@master\n        env:\n          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}\n        with:\n          args: --severity-threshold=high",
+    "security_gates": [
+      "No high or critical vulnerability in dependencies"
+    ],
+    "tools_integrated": [
+      "Snyk"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0063",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "DAST Pipeline with OWASP ZAP",
+    "description": "GitHub Actions pipeline running a full DAST scan with OWASP ZAP against the application deployed in staging.",
+    "stages": [
+      "deploy-staging",
+      "zap-baseline-scan",
+      "zap-full-scan",
+      "upload-report"
+    ],
+    "yaml_example": "name: DAST ZAP\non:\n  workflow_run:\n    workflows: ['Deploy Staging']\n    types: [completed]\njobs:\n  zap-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: zaproxy/action-full-scan@v0.10.0\n        with:\n          target: 'https://staging.example.com'\n          rules_file_name: '.zap-rules.tsv'\n          fail_action: true\n          allow_issue_writing: false\n      - uses: actions/upload-artifact@v4\n        with:\n          name: zap-report\n          path: report_html.html",
+    "security_gates": [
+      "No HIGH or CRITICAL alert in ZAP report"
+    ],
+    "tools_integrated": [
+      "OWASP ZAP"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0064",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "Full DevSecOps Pipeline",
+    "description": "Complete DevSecOps pipeline integrating SAST, SCA, secret scanning, container scanning, and DAST in a GitHub Actions workflow.",
+    "stages": [
+      "checkout",
+      "secret-scanning",
+      "sast",
+      "sca",
+      "build",
+      "container-scan",
+      "deploy-staging",
+      "dast",
+      "quality-gate"
+    ],
+    "yaml_example": "name: DevSecOps Pipeline\non:\n  push:\n    branches: [main]\njobs:\n  secrets:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: trufflesecurity/trufflehog@main\n        with:\n          extra_args: --only-verified\n  sast:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: returntocorp/semgrep-action@v1\n  sca:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: snyk/actions/node@master\n        env:\n          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}\n  container-scan:\n    needs: [sast, sca, secrets]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: 'myapp:${{ github.sha }}'",
+    "security_gates": [
+      "SAST: zero critical vulnerabilities",
+      "SCA: zero high/critical vulnerabilities",
+      "Secrets: zero secrets detected",
+      "Container: zero critical CVEs"
+    ],
+    "tools_integrated": [
+      "Semgrep",
+      "Snyk",
+      "TruffleHog",
+      "Trivy",
+      "OWASP ZAP"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0065",
+    "type": "pipeline_template",
+    "ci_platform": "GitLab CI",
+    "pipeline_name": "GitLab Native SAST Pipeline",
+    "description": "GitLab CI pipeline using built-in SAST templates for automated multi-language static analysis.",
+    "stages": [
+      "test",
+      "sast",
+      "deploy"
+    ],
+    "yaml_example": "include:\n  - template: Security/SAST.gitlab-ci.yml\n\nstages:\n  - test\n  - sast\n  - deploy\n\nvariables:\n  SAST_EXCLUDED_ANALYZERS: ''\n  SAST_EXCLUDED_PATHS: 'tests/, docs/'\n  SEARCH_MAX_DEPTH: 10\n\nsast:\n  stage: sast\n  variables:\n    SAST_BANDIT_EXCLUDED_PATHS: 'tests/'\n  rules:\n    - if: $CI_MERGE_REQUEST_IID\n    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH",
+    "security_gates": [
+      "Vulnerabilities visible in GitLab Security Dashboard"
+    ],
+    "tools_integrated": [
+      "GitLab SAST (Semgrep, SpotBugs, Bandit, etc.)"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0066",
+    "type": "pipeline_template",
+    "ci_platform": "GitLab CI",
+    "pipeline_name": "Full GitLab DevSecOps Pipeline",
+    "description": "Complete DevSecOps pipeline leveraging all GitLab built-in security scanners: SAST, DAST, SCA, Container Scanning, and Secret Detection.",
+    "stages": [
+      "build",
+      "test",
+      "sast",
+      "dependency-scanning",
+      "container-scanning",
+      "secret-detection",
+      "dast",
+      "deploy"
+    ],
+    "yaml_example": "include:\n  - template: Security/SAST.gitlab-ci.yml\n  - template: Security/Dependency-Scanning.gitlab-ci.yml\n  - template: Security/Container-Scanning.gitlab-ci.yml\n  - template: Security/Secret-Detection.gitlab-ci.yml\n  - template: Security/DAST.gitlab-ci.yml\n\nstages:\n  - build\n  - test\n  - sast\n  - dependency-scanning\n  - container-scanning\n  - secret-detection\n  - dast\n  - deploy\n\nvariables:\n  CS_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\n  DAST_WEBSITE: https://staging.example.com\n\nbuild:\n  stage: build\n  script:\n    - docker build -t $CS_IMAGE .\n    - docker push $CS_IMAGE",
+    "security_gates": [
+      "Security approval required via GitLab Security Policies",
+      "Merge request blocking for critical vulnerabilities"
+    ],
+    "tools_integrated": [
+      "GitLab SAST",
+      "GitLab Dependency Scanning",
+      "GitLab Container Scanning",
+      "GitLab Secret Detection",
+      "GitLab DAST"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0067",
+    "type": "pipeline_template",
+    "ci_platform": "GitLab CI",
+    "pipeline_name": "IaC Security Pipeline with Checkov",
+    "description": "GitLab CI pipeline for Infrastructure as Code security analysis (Terraform, CloudFormation) with Checkov.",
+    "stages": [
+      "validate",
+      "security-scan",
+      "plan",
+      "apply"
+    ],
+    "yaml_example": "stages:\n  - validate\n  - security-scan\n  - plan\n  - apply\n\ncheckov:\n  stage: security-scan\n  image:\n    name: bridgecrew/checkov:latest\n    entrypoint: ['']  \n  script:\n    - checkov -d . --output cli --output junitxml --output-file-path console,results.xml\n    - checkov -d . --check CKV_AWS_1,CKV_AWS_2 --hard-fail-on HIGH,CRITICAL\n  artifacts:\n    reports:\n      junit: results.xml\n  rules:\n    - if: $CI_MERGE_REQUEST_IID\n      changes:\n        - '**/*.tf'\n        - '**/*.yml'",
+    "security_gates": [
+      "No HIGH or CRITICAL misconfiguration in IaC files"
+    ],
+    "tools_integrated": [
+      "Checkov",
+      "Terraform"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0068",
+    "type": "pipeline_template",
+    "ci_platform": "Jenkins",
+    "pipeline_name": "DevSecOps Jenkinsfile",
+    "description": "Declarative Jenkins pipeline integrating SAST, SCA, and container scanning with security gates between each stage.",
+    "stages": [
+      "Checkout",
+      "SAST",
+      "SCA",
+      "Build",
+      "Container Scan",
+      "Deploy",
+      "DAST"
+    ],
+    "yaml_example": "pipeline {\n  agent any\n  environment {\n    SNYK_TOKEN = credentials('snyk-token')\n  }\n  stages {\n    stage('Checkout') {\n      steps { checkout scm }\n    }\n    stage('SAST') {\n      steps {\n        sh 'semgrep scan --config auto --json -o semgrep.json'\n      }\n      post {\n        always {\n          archiveArtifacts artifacts: 'semgrep.json'\n        }\n      }\n    }\n    stage('SCA') {\n      steps {\n        sh 'snyk test --severity-threshold=high'\n      }\n    }\n    stage('Build') {\n      steps {\n        sh 'docker build -t myapp:${BUILD_NUMBER} .'\n      }\n    }\n    stage('Container Scan') {\n      steps {\n        sh 'trivy image --exit-code 1 --severity CRITICAL myapp:${BUILD_NUMBER}'\n      }\n    }\n    stage('Deploy Staging') {\n      steps {\n        sh 'kubectl apply -f k8s/staging/'\n      }\n    }\n    stage('DAST') {\n      steps {\n        sh 'zap-cli quick-scan -s xss,sqli https://staging.example.com'\n      }\n    }\n  }\n}",
+    "security_gates": [
+      "SAST: pipeline fails on critical vulnerabilities",
+      "SCA: HIGH severity threshold",
+      "Container: exit code 1 on CRITICAL CVE",
+      "DAST: fail on XSS or SQLi"
+    ],
+    "tools_integrated": [
+      "Semgrep",
+      "Snyk",
+      "Trivy",
+      "OWASP ZAP"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0069",
+    "type": "pipeline_template",
+    "ci_platform": "Jenkins",
+    "pipeline_name": "Jenkins SonarQube Quality Gate",
+    "description": "Jenkins pipeline integrating SonarQube with Quality Gate to block deployment if quality and security thresholds are not met.",
+    "stages": [
+      "Checkout",
+      "Build",
+      "SonarQube Analysis",
+      "Quality Gate",
+      "Deploy"
+    ],
+    "yaml_example": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps {\n        sh 'mvn clean package -DskipTests'\n      }\n    }\n    stage('SonarQube Analysis') {\n      steps {\n        withSonarQubeEnv('SonarQube') {\n          sh 'mvn sonar:sonar'\n        }\n      }\n    }\n    stage('Quality Gate') {\n      steps {\n        timeout(time: 5, unit: 'MINUTES') {\n          waitForQualityGate abortPipeline: true\n        }\n      }\n    }\n    stage('Deploy') {\n      when {\n        branch 'main'\n      }\n      steps {\n        sh 'kubectl apply -f k8s/'\n      }\n    }\n  }\n}",
+    "security_gates": [
+      "SonarQube Quality Gate (vulnerabilities, bugs, coverage, duplication)"
+    ],
+    "tools_integrated": [
+      "SonarQube",
+      "Maven"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0070",
+    "type": "pipeline_template",
+    "ci_platform": "Azure DevOps",
+    "pipeline_name": "Azure DevOps Security Pipeline",
+    "description": "Azure DevOps YAML pipeline integrating Microsoft and third-party security tests for comprehensive coverage.",
+    "stages": [
+      "Build",
+      "SecurityScan",
+      "ContainerScan",
+      "Deploy",
+      "DAST"
+    ],
+    "yaml_example": "trigger:\n  branches:\n    include:\n      - main\n\npool:\n  vmImage: 'ubuntu-latest'\n\nstages:\n- stage: Build\n  jobs:\n  - job: BuildApp\n    steps:\n    - task: DotNetCoreCLI@2\n      inputs:\n        command: 'build'\n\n- stage: SecurityScan\n  jobs:\n  - job: SAST\n    steps:\n    - task: SonarQubePrepare@5\n      inputs:\n        SonarQube: 'SonarQube-Connection'\n        scannerMode: 'MSBuild'\n    - task: DotNetCoreCLI@2\n      inputs:\n        command: 'build'\n    - task: SonarQubeAnalyze@5\n    - task: SonarQubePublish@5\n  - job: SCA\n    steps:\n    - script: snyk test --severity-threshold=high\n      env:\n        SNYK_TOKEN: $(SNYK_TOKEN)\n\n- stage: ContainerScan\n  jobs:\n  - job: Trivy\n    steps:\n    - script: |\n        trivy image --exit-code 1 --severity CRITICAL $(imageTag)",
+    "security_gates": [
+      "SonarQube Quality Gate",
+      "Snyk HIGH threshold",
+      "Trivy CRITICAL exit code"
+    ],
+    "tools_integrated": [
+      "SonarQube",
+      "Snyk",
+      "Trivy"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0071",
+    "type": "pipeline_template",
+    "ci_platform": "Azure DevOps",
+    "pipeline_name": "Azure DevOps Microsoft Defender for DevOps",
+    "description": "Azure DevOps pipeline integrating Microsoft Defender for DevOps for unified security analysis.",
+    "stages": [
+      "Build",
+      "MicrosoftSecurityDevOps",
+      "Deploy"
+    ],
+    "yaml_example": "trigger:\n  branches:\n    include:\n      - main\n\npool:\n  vmImage: 'ubuntu-latest'\n\nsteps:\n- task: MicrosoftSecurityDevOps@1\n  displayName: 'Microsoft Security DevOps'\n  inputs:\n    categories: 'IaC,secrets,code'\n    tools: 'templateanalyzer,credscan,eslint,terrascan'\n- task: PublishSecurityAnalysisLogs@3\n  displayName: 'Publish Security Analysis Logs'",
+    "security_gates": [
+      "Microsoft Defender for Cloud alerts"
+    ],
+    "tools_integrated": [
+      "Microsoft Security DevOps",
+      "Template Analyzer",
+      "CredScan",
+      "ESLint",
+      "Terrascan"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0072",
+    "type": "pipeline_template",
+    "ci_platform": "CircleCI",
+    "pipeline_name": "CircleCI DevSecOps Pipeline",
+    "description": "CircleCI pipeline with security orbs to integrate SAST, SCA, and container scanning.",
+    "stages": [
+      "checkout",
+      "sast",
+      "sca",
+      "build",
+      "container-scan",
+      "deploy"
+    ],
+    "yaml_example": "version: 2.1\n\norbs:\n  snyk: snyk/snyk@2.0\n\njobs:\n  sast:\n    docker:\n      - image: semgrep/semgrep\n    steps:\n      - checkout\n      - run: semgrep scan --config auto --error --severity ERROR\n  sca:\n    docker:\n      - image: cimg/node:20.0\n    steps:\n      - checkout\n      - run: npm ci\n      - snyk/scan:\n          severity-threshold: high\n  container-scan:\n    docker:\n      - image: cimg/base:current\n    steps:\n      - setup_remote_docker\n      - run: |\n          docker build -t myapp:${CIRCLE_SHA1} .\n          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh\n          ./bin/trivy image --exit-code 1 --severity CRITICAL myapp:${CIRCLE_SHA1}\n\nworkflows:\n  devsecops:\n    jobs:\n      - sast\n      - sca\n      - container-scan:\n          requires: [sast, sca]",
+    "security_gates": [
+      "Semgrep: ERROR severity",
+      "Snyk: HIGH threshold",
+      "Trivy: CRITICAL exit code"
+    ],
+    "tools_integrated": [
+      "Semgrep",
+      "Snyk",
+      "Trivy"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0073",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "Secret Scanning Pipeline with TruffleHog",
+    "description": "GitHub Actions pipeline dedicated to detecting secrets in source code and Git history.",
+    "stages": [
+      "checkout",
+      "trufflehog-scan",
+      "report"
+    ],
+    "yaml_example": "name: Secret Scanning\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  trufflehog:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - uses: trufflesecurity/trufflehog@main\n        with:\n          extra_args: --only-verified --results=verified\n      - name: Check for secrets\n        run: |\n          if [ -s trufflehog-results.json ]; then\n            echo 'Secrets detected! Failing pipeline.'\n            exit 1\n          fi",
+    "security_gates": [
+      "Zero verified secrets detected in code or history"
+    ],
+    "tools_integrated": [
+      "TruffleHog"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0074",
+    "type": "pipeline_template",
+    "ci_platform": "GitHub Actions",
+    "pipeline_name": "Container Scanning Pipeline with Trivy",
+    "description": "GitHub Actions pipeline for Docker image security scanning with Trivy, including vulnerability, secret, and misconfiguration scans.",
+    "stages": [
+      "build-image",
+      "trivy-scan",
+      "upload-sarif",
+      "quality-gate"
+    ],
+    "yaml_example": "name: Container Security\non:\n  push:\n    branches: [main]\n    paths:\n      - 'Dockerfile'\n      - 'docker-compose.yml'\n\njobs:\n  container-scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: docker build -t myapp:${{ github.sha }} .\n      - uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: 'myapp:${{ github.sha }}'\n          format: 'sarif'\n          output: 'trivy-results.sarif'\n          severity: 'CRITICAL,HIGH'\n      - uses: github/codeql-action/upload-sarif@v3\n        with:\n          sarif_file: 'trivy-results.sarif'\n      - uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: 'myapp:${{ github.sha }}'\n          exit-code: '1'\n          severity: 'CRITICAL'",
+    "security_gates": [
+      "Zero CRITICAL CVE in Docker image"
+    ],
+    "tools_integrated": [
+      "Trivy",
+      "GitHub Code Scanning (SARIF)"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0075",
+    "type": "pipeline_template",
+    "ci_platform": "GitLab CI",
+    "pipeline_name": "Artifact Signing Pipeline with Cosign",
+    "description": "GitLab CI pipeline for signing and verifying container images with Sigstore Cosign.",
+    "stages": [
+      "build",
+      "sign",
+      "verify",
+      "deploy"
+    ],
+    "yaml_example": "stages:\n  - build\n  - sign\n  - verify\n  - deploy\n\nbuild-image:\n  stage: build\n  image: docker:latest\n  services:\n    - docker:dind\n  script:\n    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .\n    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\n\nsign-image:\n  stage: sign\n  image: bitnami/cosign:latest\n  script:\n    - cosign sign --key env://COSIGN_PRIVATE_KEY $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\n  variables:\n    COSIGN_PRIVATE_KEY: $COSIGN_KEY\n\nverify-image:\n  stage: verify\n  image: bitnami/cosign:latest\n  script:\n    - cosign verify --key env://COSIGN_PUBLIC_KEY $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\n  variables:\n    COSIGN_PUBLIC_KEY: $COSIGN_PUB",
+    "security_gates": [
+      "Image must be signed and verifiable before deployment"
+    ],
+    "tools_integrated": [
+      "Cosign (Sigstore)",
+      "Docker"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0076",
+    "type": "pipeline_template",
+    "ci_platform": "Jenkins",
+    "pipeline_name": "Jenkins OWASP Dependency-Check Pipeline",
+    "description": "Jenkins pipeline using OWASP Dependency-Check for SCA analysis with HTML report publishing.",
+    "stages": [
+      "Checkout",
+      "Build",
+      "Dependency-Check",
+      "Report",
+      "Quality Gate"
+    ],
+    "yaml_example": "pipeline {\n  agent any\n  tools {\n    maven 'Maven-3.9'\n    'dependency-check' 'DC-latest'\n  }\n  stages {\n    stage('Build') {\n      steps {\n        sh 'mvn clean package -DskipTests'\n      }\n    }\n    stage('Dependency Check') {\n      steps {\n        dependencyCheck additionalArguments: '''\n          --scan ./\n          --format HTML\n          --format JSON\n          --prettyPrint\n          --failOnCVSS 7\n        ''', odcInstallation: 'DC-latest'\n      }\n    }\n    stage('Report') {\n      steps {\n        dependencyCheckPublisher pattern: 'dependency-check-report.json'\n      }\n    }\n  }\n  post {\n    always {\n      archiveArtifacts artifacts: 'dependency-check-report.*'\n    }\n  }\n}",
+    "security_gates": [
+      "Fail if CVSS >= 7 (high and critical vulnerabilities)"
+    ],
+    "tools_integrated": [
+      "OWASP Dependency-Check",
+      "Maven"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0077",
+    "type": "container_security",
+    "category": "Image Scanning",
+    "name": "Docker Image Vulnerability Scanning",
+    "description": "Analyze container images to detect known vulnerabilities (CVEs) in OS packages and application dependencies.",
+    "implementation": "Integrate Trivy or Grype into the CI/CD pipeline to scan every image before pushing to the registry. Configure severity thresholds to block vulnerable images.",
+    "tools": [
+      "Trivy",
+      "Grype",
+      "Snyk Container",
+      "Anchore",
+      "Clair"
+    ],
+    "best_practices": [
+      "Scan at every build and regularly scan registry images",
+      "Use minimal base images",
+      "Update base images regularly",
+      "Define blocking policies by severity"
+    ],
+    "common_misconfigurations": [
+      "Images never rescanned after initial build",
+      "Use of non-deterministic 'latest' tags",
+      "Overly permissive severity thresholds"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0078",
+    "type": "container_security",
+    "category": "Image Scanning",
+    "name": "Minimal and Hardened Base Images",
+    "description": "Use minimal base images (distroless, Alpine, scratch) to reduce container attack surface.",
+    "implementation": "Replace full base images (ubuntu, debian) with minimal alternatives. Use multi-stage builds to separate compilation from execution.",
+    "tools": [
+      "Docker multi-stage builds",
+      "Google Distroless",
+      "Chainguard Images",
+      "Alpine Linux"
+    ],
+    "best_practices": [
+      "Prefer distroless images for production",
+      "Use multi-stage builds systematically",
+      "Audit base images regularly",
+      "Avoid installing unnecessary packages"
+    ],
+    "common_misconfigurations": [
+      "Full base images with shells and debug tools in production",
+      "Development packages installed in final image",
+      "No multi-stage build"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0079",
+    "type": "container_security",
+    "category": "Image Scanning",
+    "name": "Image Signing and Verification",
+    "description": "Cryptographically sign container images to guarantee their integrity and provenance before deployment.",
+    "implementation": "Use Cosign (Sigstore) to sign images after build. Configure an admission controller in Kubernetes to verify signatures before deployment.",
+    "tools": [
+      "Cosign (Sigstore)",
+      "Notary v2",
+      "Connaisseur",
+      "Kyverno (signature verification)"
+    ],
+    "best_practices": [
+      "Sign all images in the CI/CD pipeline",
+      "Store signing keys in a vault",
+      "Verify signatures before every deployment",
+      "Use Rekor transparency for auditability"
+    ],
+    "common_misconfigurations": [
+      "Unsigned images deployed to production",
+      "Signing keys stored in plaintext",
+      "No signature verification at admission"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0080",
+    "type": "container_security",
+    "category": "Runtime Protection",
+    "name": "Container Runtime Protection",
+    "description": "Monitor container behavior in production to detect and block suspicious or malicious activities.",
+    "implementation": "Deploy a runtime security agent (Falco, Sysdig) on every Kubernetes node. Define detection rules based on syscalls, network, and filesystem activity.",
+    "tools": [
+      "Falco",
+      "Sysdig Secure",
+      "Aqua Runtime Protection",
+      "NeuVector",
+      "Tracee"
+    ],
+    "best_practices": [
+      "Define normal behavior profiles per application",
+      "Alert and block shell executions in containers",
+      "Monitor access to sensitive files",
+      "Detect abnormal network communications"
+    ],
+    "common_misconfigurations": [
+      "No runtime monitoring in production",
+      "Overly permissive detection rules",
+      "Unmonitored alerts"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0081",
+    "type": "container_security",
+    "category": "Runtime Protection",
+    "name": "Seccomp and AppArmor Profiles",
+    "description": "Restrict system calls (syscalls) available to containers through Seccomp and AppArmor profiles.",
+    "implementation": "Generate custom Seccomp profiles for each application. Apply profiles via Kubernetes pod annotations or Docker configuration.",
+    "tools": [
+      "seccomp",
+      "AppArmor",
+      "SELinux",
+      "oci-seccomp-bpf-hook",
+      "Inspektor Gadget"
+    ],
+    "best_practices": [
+      "Use at minimum the default Docker/containerd Seccomp profile",
+      "Generate custom profiles per application",
+      "Test profiles in staging",
+      "Block dangerous syscalls (ptrace, mount, etc.)"
+    ],
+    "common_misconfigurations": [
+      "Containers running without Seccomp profile (Unconfined)",
+      "Overly permissive profile equivalent to unconfined",
+      "No profile testing before production"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0082",
+    "type": "container_security",
+    "category": "Admission Controllers",
+    "name": "Kubernetes Admission Controllers",
+    "description": "Implement admission controllers to validate and mutate Kubernetes resources before creation, enforcing security policies.",
+    "implementation": "Deploy OPA/Gatekeeper or Kyverno as admission controller. Define policies forbidding privileged containers, requiring resource limits, etc.",
+    "tools": [
+      "OPA/Gatekeeper",
+      "Kyverno",
+      "Kubewarden",
+      "Polaris",
+      "Datree"
+    ],
+    "best_practices": [
+      "Forbid privileged containers",
+      "Require CPU/memory resource limits",
+      "Forbid root execution",
+      "Require images from approved registries"
+    ],
+    "common_misconfigurations": [
+      "No admission controller deployed",
+      "Policies in audit mode only without enforcement",
+      "Overly broad exceptions"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0083",
+    "type": "container_security",
+    "category": "Admission Controllers",
+    "name": "Pod Security Standards (PSS)",
+    "description": "Apply Kubernetes Pod Security Standards (Privileged, Baseline, Restricted) to define pod security levels.",
+    "implementation": "Configure Pod Security Admission labels on Kubernetes namespaces. Apply 'restricted' level for production workloads.",
+    "tools": [
+      "Pod Security Admission (native K8s)",
+      "Kyverno",
+      "OPA/Gatekeeper"
+    ],
+    "best_practices": [
+      "Apply 'restricted' level in production",
+      "Use 'baseline' for development environments",
+      "Audit non-compliant namespaces",
+      "Gradually migrate from warn to enforce mode"
+    ],
+    "common_misconfigurations": [
+      "Namespaces without PSS labels",
+      "Using 'privileged' level in production",
+      "Audit mode without enforcement"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0084",
+    "type": "container_security",
+    "category": "Network Policies",
+    "name": "Kubernetes Network Policies",
+    "description": "Implement Kubernetes Network Policies to control network traffic between pods, applying network least privilege.",
+    "implementation": "Create NetworkPolicies per namespace and per application. Start with a deny-all policy then explicitly allow necessary communications.",
+    "tools": [
+      "Calico",
+      "Cilium",
+      "Weave Net",
+      "Antrea",
+      "Network Policy Editor"
+    ],
+    "best_practices": [
+      "Apply a default deny-all policy",
+      "Only allow necessary communications",
+      "Separate namespaces by environment",
+      "Test network policies before application"
+    ],
+    "common_misconfigurations": [
+      "No Network Policy (all traffic allowed)",
+      "Overly permissive policies",
+      "Forgotten egress traffic",
+      "CNI not supporting Network Policies"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0085",
+    "type": "container_security",
+    "category": "Network Policies",
+    "name": "Service Mesh for Security",
+    "description": "Use a service mesh to implement mTLS encryption between services, fine-grained authorization, and traffic observability.",
+    "implementation": "Deploy Istio or Linkerd in the cluster. Enable strict mTLS between all services. Configure AuthorizationPolicies for access control.",
+    "tools": [
+      "Istio",
+      "Linkerd",
+      "Consul Connect",
+      "Cilium Service Mesh"
+    ],
+    "best_practices": [
+      "Enable strict mTLS (not permissive)",
+      "Define AuthorizationPolicies per service",
+      "Monitor unencrypted traffic",
+      "Configure timeouts and circuit breakers"
+    ],
+    "common_misconfigurations": [
+      "mTLS in permissive mode in production",
+      "No AuthorizationPolicy (everything allowed)",
+      "Expired certificates",
+      "Overly broad mTLS exclusions"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0086",
+    "type": "container_security",
+    "category": "Pod Security",
+    "name": "Pod Security Contexts",
+    "description": "Configure Kubernetes pod and container Security Contexts to restrict privileges and capabilities.",
+    "implementation": "Define runAsNonRoot, readOnlyRootFilesystem, allowPrivilegeEscalation: false, and dropAllCapabilities in pod specs.",
+    "tools": [
+      "Kubernetes Security Context",
+      "Kyverno",
+      "OPA/Gatekeeper",
+      "Polaris"
+    ],
+    "best_practices": [
+      "Always run as non-root",
+      "Mount filesystem as read-only",
+      "Disable privilege escalation",
+      "Drop all unnecessary Linux capabilities"
+    ],
+    "common_misconfigurations": [
+      "Containers running as root",
+      "allowPrivilegeEscalation not set (defaults to true)",
+      "Read-write filesystem",
+      "Excessive Linux capabilities"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0087",
+    "type": "container_security",
+    "category": "Pod Security",
+    "name": "Secrets Management in Kubernetes",
+    "description": "Secure secret management in Kubernetes beyond native Secrets, using encryption solutions and external vaults.",
+    "implementation": "Integrate HashiCorp Vault with secret injection via sidecar or CSI driver. Enable encryption at rest for Kubernetes Secrets.",
+    "tools": [
+      "HashiCorp Vault (CSI Provider)",
+      "External Secrets Operator",
+      "Sealed Secrets",
+      "SOPS",
+      "AWS Secrets Manager CSI"
+    ],
+    "best_practices": [
+      "Never store secrets in plaintext in manifests",
+      "Use an external vault (Vault)",
+      "Enable encryption at rest in etcd",
+      "Automatic secret rotation"
+    ],
+    "common_misconfigurations": [
+      "Plaintext secrets in versioned YAML manifests",
+      "No encryption at rest in etcd",
+      "Overly permissive RBAC for secret access",
+      "No secret rotation"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0088",
+    "type": "container_security",
+    "category": "Registry Security",
+    "name": "Container Registry Security",
+    "description": "Secure container image registries with access control, integrated vulnerability scanning, and image policies.",
+    "implementation": "Deploy a private registry (Harbor) with integrated scanning. Configure RBAC access policies and mandatory scanning before pull.",
+    "tools": [
+      "Harbor",
+      "Docker Content Trust",
+      "AWS ECR",
+      "Google Artifact Registry",
+      "Azure Container Registry"
+    ],
+    "best_practices": [
+      "Use a private registry with authentication",
+      "Scan images on push and periodically",
+      "Implement retention policies",
+      "Enable tag immutability"
+    ],
+    "common_misconfigurations": [
+      "Public or unauthenticated registry",
+      "Unscanned images in registry",
+      "Mutable tags (overwrite possible)",
+      "No retention policy"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0089",
+    "type": "container_security",
+    "category": "Runtime Protection",
+    "name": "Intrusion Detection with Falco",
+    "description": "Deploy Falco as an intrusion detection system for containers and Kubernetes, monitoring syscalls in real-time.",
+    "implementation": "Install Falco via Helm in the Kubernetes cluster. Configure custom detection rules and alerts to SIEM/Slack.",
+    "tools": [
+      "Falco",
+      "Falcosidekick",
+      "Falco Talon"
+    ],
+    "best_practices": [
+      "Deploy on all cluster nodes",
+      "Customize rules to reduce false positives",
+      "Integrate with SIEM for correlation",
+      "Test rules with attack simulations"
+    ],
+    "common_misconfigurations": [
+      "Falco not deployed on all nodes",
+      "Default rules not adapted to environment",
+      "Alerts not routed to monitoring team"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0090",
+    "type": "container_security",
+    "category": "Image Scanning",
+    "name": "Dockerfile Misconfiguration Scanning",
+    "description": "Analyze Dockerfiles to detect security bad practices before image construction.",
+    "implementation": "Integrate Hadolint or Dockle into the CI/CD pipeline and pre-commit hooks to validate Dockerfiles.",
+    "tools": [
+      "Hadolint",
+      "Dockle",
+      "Trivy (config mode)",
+      "Checkov"
+    ],
+    "best_practices": [
+      "Scan Dockerfiles at every commit",
+      "Forbid USER root in Dockerfiles",
+      "Check COPY vs ADD usage",
+      "Require pinned versions for base images"
+    ],
+    "common_misconfigurations": [
+      "FROM latest without pinned version",
+      "Running as root",
+      "Secrets copied into image",
+      "Unnecessary packages installed"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0091",
+    "type": "container_security",
+    "category": "Network Policies",
+    "name": "Network Segmentation with Cilium",
+    "description": "Use Cilium as Kubernetes CNI to implement advanced eBPF-based network segmentation with L3/L4/L7 policies.",
+    "implementation": "Deploy Cilium as cluster CNI. Define CiliumNetworkPolicies with L7 rules (HTTP, gRPC, Kafka) and DNS-based rules.",
+    "tools": [
+      "Cilium",
+      "Hubble (observability)",
+      "Cilium Network Policy Editor"
+    ],
+    "best_practices": [
+      "Use L7 policies for internal APIs",
+      "Enable Hubble observability",
+      "Implement transparent encryption (WireGuard)",
+      "Use Cilium identities rather than IPs"
+    ],
+    "common_misconfigurations": [
+      "L3/L4-only policies without L7",
+      "No network observability deployed",
+      "Inter-node encryption disabled"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0092",
+    "type": "container_security",
+    "category": "Admission Controllers",
+    "name": "Security Policies with Kyverno",
+    "description": "Use Kyverno as a Kubernetes-native policy engine to declaratively validate, mutate, and generate resources.",
+    "implementation": "Install Kyverno via Helm. Create ClusterPolicies to enforce security standards (non-root, read-only FS, required labels, etc.).",
+    "tools": [
+      "Kyverno",
+      "Kyverno CLI",
+      "Policy Reporter"
+    ],
+    "best_practices": [
+      "Start in audit mode before enforce",
+      "Use pre-built Kyverno policies",
+      "Test policies with kyverno-cli",
+      "Monitor violations with Policy Reporter"
+    ],
+    "common_misconfigurations": [
+      "Policies in permanent audit mode without enforcement",
+      "Overly broad exceptions with exclude",
+      "No violation monitoring"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0093",
+    "type": "secret_management",
+    "name": "HashiCorp Vault",
+    "vendor": "HashiCorp",
+    "description": "The most widely used secret management and data protection solution, offering encryption, access management, and dynamic secret rotation.",
+    "features": [
+      "Dynamic secret engines (databases, cloud)",
+      "Encryption as a service (Transit)",
+      "PKI and certificate management",
+      "Multi-method authentication (LDAP, OIDC, K8s)",
+      "Complete audit logging",
+      "High availability (Raft/Consul)"
+    ],
+    "integration": [
+      "Kubernetes (sidecar, CSI)",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "GitLab CI",
+      "GitHub Actions",
+      "AWS/Azure/GCP"
+    ],
+    "pricing_model": "Open Source (free), HCP Vault (managed cloud), Enterprise (paid)",
+    "strengths": [
+      "Very flexible and extensible",
+      "Dynamic secrets",
+      "Large integration ecosystem",
+      "Very active community"
+    ],
+    "weaknesses": [
+      "Operational complexity",
+      "Requires expertise for deployment",
+      "Constraining unseal process",
+      "Enterprise version cost"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0094",
+    "type": "secret_management",
+    "name": "AWS Secrets Manager",
+    "vendor": "Amazon Web Services",
+    "description": "AWS managed service for storing, rotating, and managing application secrets with native AWS service integration.",
+    "features": [
+      "Automatic secret rotation",
+      "Native RDS, Redshift, DocumentDB integration",
+      "Encryption via AWS KMS",
+      "Cross-account sharing",
+      "Secret versioning",
+      "Multi-language API and SDK"
+    ],
+    "integration": [
+      "AWS Lambda",
+      "AWS ECS/EKS",
+      "AWS CloudFormation",
+      "Terraform",
+      "Jenkins",
+      "GitHub Actions"
+    ],
+    "pricing_model": "Pay-per-use (per secret per month + per API call)",
+    "strengths": [
+      "Fully managed",
+      "Native AWS integration",
+      "Automatic rotation for AWS services",
+      "Guaranteed high availability"
+    ],
+    "weaknesses": [
+      "AWS lock-in",
+      "Increasing cost with volume",
+      "Limited rotation for non-AWS services",
+      "Cross-region latency"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0095",
+    "type": "secret_management",
+    "name": "Azure Key Vault",
+    "vendor": "Microsoft Azure",
+    "description": "Azure managed service for managing cryptographic keys, secrets, and certificates with HSM modules.",
+    "features": [
+      "Key management (RSA, EC)",
+      "Secret storage",
+      "Certificate management (auto-renewal)",
+      "Managed HSM (FIPS 140-2 Level 3)",
+      "Soft-delete and purge protection",
+      "Azure AD integration"
+    ],
+    "integration": [
+      "Azure DevOps",
+      "Azure Kubernetes Service",
+      "Azure Functions",
+      "Terraform",
+      "Jenkins",
+      "GitHub Actions"
+    ],
+    "pricing_model": "Pay-per-use (per operation + per key/certificate)",
+    "strengths": [
+      "Native Azure integration",
+      "Managed HSM",
+      "Complete certificate management",
+      "Azure AD for access control"
+    ],
+    "weaknesses": [
+      "Azure lock-in",
+      "Rate limiting (throttling)",
+      "Sometimes confusing interface",
+      "Learning curve"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0096",
+    "type": "secret_management",
+    "name": "CyberArk Conjur",
+    "vendor": "CyberArk",
+    "description": "Specialized DevOps/cloud secret management solution offering machine identity-based authentication and fine-grained access policies.",
+    "features": [
+      "Machine identity authentication",
+      "Declarative access policies",
+      "Secret rotation",
+      "Native Kubernetes integration",
+      "Complete audit",
+      "REST API"
+    ],
+    "integration": [
+      "Kubernetes",
+      "Ansible",
+      "Terraform",
+      "Jenkins",
+      "GitLab CI",
+      "OpenShift"
+    ],
+    "pricing_model": "Open Source (Conjur OSS), Enterprise (paid)",
+    "strengths": [
+      "Enterprise security focus",
+      "Machine identities",
+      "Granular access policies",
+      "CyberArk PAM integration"
+    ],
+    "weaknesses": [
+      "Complex deployment",
+      "High cost (Enterprise)",
+      "Limited OSS documentation",
+      "Smaller community than Vault"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0097",
+    "type": "secret_management",
+    "name": "Doppler",
+    "vendor": "Doppler",
+    "description": "Cloud platform for secret and environment variable management, designed to simplify developer workflows.",
+    "features": [
+      "Intuitive user interface",
+      "Secret versioning",
+      "Secret references between projects",
+      "IDE integration",
+      "Secret rotation",
+      "Audit logging"
+    ],
+    "integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Kubernetes",
+      "Vercel",
+      "Netlify",
+      "Docker",
+      "Terraform"
+    ],
+    "pricing_model": "Free (Community), Team, Business, Enterprise",
+    "strengths": [
+      "Excellent developer experience",
+      "Simple to configure",
+      "Powerful CLI",
+      "Multi-environment synchronization"
+    ],
+    "weaknesses": [
+      "Dependent on Doppler cloud",
+      "Fewer advanced features than Vault",
+      "No self-hosting",
+      "Cost for large teams"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0098",
+    "type": "secret_management",
+    "name": "SOPS (Secrets OPerationS)",
+    "vendor": "CNCF (Open Source, originally Mozilla)",
+    "description": "Open source tool for encrypting secret files (YAML, JSON, ENV) compatible with AWS KMS, GCP KMS, Azure Key Vault, and PGP.",
+    "features": [
+      "Selective encryption (keys in clear, values encrypted)",
+      "Multi-KMS support",
+      "Git integration",
+      "YAML, JSON, ENV, INI formats",
+      "Key rotation",
+      "Key groups with threshold"
+    ],
+    "integration": [
+      "Terraform",
+      "Helm",
+      "Kubernetes (Flux, ArgoCD)",
+      "GitOps workflows",
+      "CI/CD via CLI"
+    ],
+    "pricing_model": "Free and open source",
+    "strengths": [
+      "Readable selective encryption",
+      "Multi-provider KMS",
+      "Ideal for GitOps",
+      "Simple and lightweight"
+    ],
+    "weaknesses": [
+      "No dynamic rotation",
+      "Manual KMS access management",
+      "No web interface",
+      "Initial setup learning curve"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0099",
+    "type": "secret_management",
+    "name": "git-secrets",
+    "vendor": "AWS Labs (Open Source)",
+    "description": "Git hook preventing commits containing secrets (AWS keys, passwords) in Git repositories.",
+    "features": [
+      "Pre-commit hook",
+      "Git history scanning",
+      "Customizable patterns",
+      "AWS key detection",
+      "Native Git integration"
+    ],
+    "integration": [
+      "Git (native hooks)",
+      "CI/CD (validation scan)"
+    ],
+    "pricing_model": "Free and open source",
+    "strengths": [
+      "Prevention at the source",
+      "Lightweight",
+      "Easy to install",
+      "Pre-configured AWS patterns"
+    ],
+    "weaknesses": [
+      "Limited default patterns",
+      "Bypassable by disabling hooks",
+      "Git only",
+      "No dashboard"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0100",
+    "type": "secret_management",
+    "name": "TruffleHog",
+    "vendor": "Truffle Security (Open Source)",
+    "description": "Secret detection tool for source code, Git history, and cloud services, using active verification of found secrets.",
+    "features": [
+      "Full Git history scanning",
+      "Active secret verification (--only-verified)",
+      "Multi-source support (Git, S3, GCS, etc.)",
+      "800+ secret type detectors",
+      "CI/CD mode",
+      "REST API"
+    ],
+    "integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "CircleCI",
+      "Pre-commit hooks"
+    ],
+    "pricing_model": "Open Source (free), Enterprise (paid)",
+    "strengths": [
+      "Active secret verification",
+      "Very wide detector coverage",
+      "Multi-source",
+      "Active and well-maintained"
+    ],
+    "weaknesses": [
+      "Long history scans",
+      "Possible false positives without verification",
+      "Resource consumption for large repos"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0101",
+    "type": "secret_management",
+    "name": "External Secrets Operator",
+    "vendor": "CNCF (Open Source)",
+    "description": "Kubernetes operator synchronizing secrets from external vaults to native Kubernetes Secrets.",
+    "features": [
+      "Automatic synchronization",
+      "Multi-provider support (Vault, AWS, Azure, GCP, Doppler)",
+      "Automatic refresh",
+      "Secret templates",
+      "Push secrets (to provider)",
+      "ClusterSecretStore"
+    ],
+    "integration": [
+      "HashiCorp Vault",
+      "AWS Secrets Manager",
+      "Azure Key Vault",
+      "GCP Secret Manager",
+      "Doppler",
+      "1Password",
+      "CyberArk"
+    ],
+    "pricing_model": "Free and open source",
+    "strengths": [
+      "Multi-provider",
+      "Kubernetes native",
+      "Automatic synchronization",
+      "Active CNCF community"
+    ],
+    "weaknesses": [
+      "Operator dependency",
+      "Secrets in plaintext in etcd (like native K8s Secrets)",
+      "Per-provider configuration"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0102",
+    "type": "secret_management",
+    "name": "1Password Connect",
+    "vendor": "1Password",
+    "description": "Solution enabling the use of 1Password as a secret source for applications and CI/CD pipelines.",
+    "features": [
+      "REST API",
+      "Kubernetes operator",
+      "CI/CD CLI",
+      "Terraform integration",
+      "Audit logging",
+      "Granular access control"
+    ],
+    "integration": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "Kubernetes",
+      "Terraform",
+      "Ansible"
+    ],
+    "pricing_model": "Business, Enterprise (included in 1Password subscription)",
+    "strengths": [
+      "Familiar interface for developers",
+      "Smooth developer integration",
+      "Proven 1Password security"
+    ],
+    "weaknesses": [
+      "Fewer features than Vault",
+      "Dependent on 1Password",
+      "No native dynamic rotation"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0103",
+    "type": "secret_management",
+    "name": "Sealed Secrets",
+    "vendor": "Bitnami (Open Source)",
+    "description": "Kubernetes Secrets encryption solution allowing encrypted secrets to be safely stored in Git.",
+    "features": [
+      "Asymmetric encryption",
+      "Safe Git storage",
+      "Decryption only within the cluster",
+      "Controller key rotation",
+      "Scoped secrets (namespace, cluster)"
+    ],
+    "integration": [
+      "Kubernetes",
+      "GitOps (Flux, ArgoCD)",
+      "Helm"
+    ],
+    "pricing_model": "Free and open source",
+    "strengths": [
+      "Ideal for GitOps",
+      "Simple to use",
+      "Client-side encryption",
+      "No external server needed"
+    ],
+    "weaknesses": [
+      "Kubernetes specific",
+      "Complex key rotation",
+      "No integration with external vaults"
+    ],
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0104",
+    "type": "qa",
+    "category": "Fundamentals",
+    "question": "What is DevSecOps and how does it differ from traditional DevOps?",
+    "answer": "DevSecOps is an approach that integrates security at every stage of the software development lifecycle (SDLC), unlike traditional DevOps where security is often treated at the end of the process. DevSecOps follows the 'Shift Left' principle, moving security controls as early as possible in the pipeline. This includes automating security tests (SAST, DAST, SCA), training developers in security, and integrating security tools into CI/CD. The goal is to make security a shared responsibility between developers, operations, and security teams.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0105",
+    "type": "qa",
+    "category": "Fundamentals",
+    "question": "What are the main phases of a DevSecOps pipeline?",
+    "answer": "A comprehensive DevSecOps pipeline typically includes the following phases: 1) Planning (threat modeling, security requirements), 2) Development (IDE security plugins, pre-commit hooks, secure coding), 3) Build (SAST, SCA, secret scanning), 4) Test (DAST, IAST, fuzzing), 5) Release (container scanning, signing, compliance checks), 6) Deployment (IaC scanning, admission controllers, configuration validation), 7) Operation (runtime protection, monitoring, logging), 8) Monitoring (vulnerability management, incident response, feedback loop). Each phase includes automated security controls and quality gates.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0106",
+    "type": "qa",
+    "category": "Fundamentals",
+    "question": "What is the Shift-Left principle in security?",
+    "answer": "The Shift-Left principle involves moving security activities as early as possible in the software development lifecycle. Instead of discovering vulnerabilities late in the cycle (testing or production), they are detected during the coding phase. This dramatically reduces remediation costs (a vulnerability costs 30x more to fix in production than in development). In practice, this means: security plugins in the IDE, pre-commit hooks, automated SAST scans on pull requests, training developers in secure coding, and security-focused code reviews.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0107",
+    "type": "qa",
+    "category": "SAST",
+    "question": "What is the difference between SAST and DAST?",
+    "answer": "SAST (Static Application Security Testing) analyzes source code or bytecode without executing the application (white-box testing). It detects vulnerabilities like SQL injections, XSS, and poor coding practices directly in the code. DAST (Dynamic Application Security Testing) tests the running application (black-box testing), simulating real attacks against the web interface or APIs. SAST is faster and can be integrated early in the pipeline but produces more false positives. DAST finds configuration and runtime vulnerabilities that SAST cannot detect but requires a deployed application. Both are complementary in a DevSecOps pipeline.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0108",
+    "type": "qa",
+    "category": "SAST",
+    "question": "How to reduce false positives in SAST tools?",
+    "answer": "To reduce SAST false positives: 1) Configure relevant rules for your technology stack and disable non-applicable ones. 2) Use tools with data flow analysis (taint analysis) rather than simple patterns. 3) Create documented suppressions for confirmed false positives. 4) Adjust confidence thresholds. 5) Use custom scan profiles per project. 6) Combine multiple tools (one tool can confirm what another flags). 7) Train developers in result triage. 8) Use modern tools with ML for noise reduction (e.g., Snyk Code, Semgrep Pro). An acceptable false positive rate is generally below 20%.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0109",
+    "type": "qa",
+    "category": "DAST",
+    "question": "How to integrate a DAST scan into a CI/CD pipeline without slowing deployment?",
+    "answer": "Strategies to integrate DAST efficiently: 1) Use fast baseline scans (5-10 min) in the CI pipeline and full scans outside (nightly). 2) Scan a subset of the application on pull requests. 3) Run DAST scans in parallel with other stages. 4) Use adapted scan profiles (fast vs full). 5) Configure alert thresholds to block only on critical vulnerabilities. 6) Cache crawling results between scans. 7) Use tools like Nuclei with targeted templates for ultra-fast scans. 8) Implement IAST (Interactive AST) which tests during functional tests without additional scanning.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0110",
+    "type": "qa",
+    "category": "SCA",
+    "question": "What is an SBOM and why is it important for DevSecOps?",
+    "answer": "An SBOM (Software Bill of Materials) is a complete and formal inventory of all software components, libraries, frameworks, and dependencies used in an application. It is important for: 1) Rapid vulnerability response (e.g., Log4Shell - immediately knowing which applications are affected). 2) Regulatory compliance (US Executive Order, NIS2 in Europe). 3) License risk management. 4) Supply chain transparency. Standard formats are SPDX and CycloneDX. Tools like Syft, Trivy, and CycloneDX CLI automatically generate SBOMs in the CI/CD pipeline.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0111",
+    "type": "qa",
+    "category": "SCA",
+    "question": "How to effectively manage vulnerabilities in transitive dependencies?",
+    "answer": "Transitive dependencies (dependencies of your dependencies) often represent 80% of SCA vulnerabilities. Management strategies: 1) Generate a complete dependency tree (npm list --all, mvn dependency:tree). 2) Use SCA tools that analyze transitive dependencies (Snyk, Mend). 3) Update regularly with automated tools (Dependabot, Renovate). 4) Apply overrides/resolutions to force versions (npm overrides, Maven dependencyManagement). 5) Evaluate actual exploitability (is the vulnerability reachable in your code?). 6) Use reachability analysis tools to prioritize.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0112",
+    "type": "qa",
+    "category": "Containers",
+    "question": "What are the essential best practices for securing Docker images?",
+    "answer": "Docker image best practices: 1) Use minimal base images (distroless, Alpine, scratch). 2) Multi-stage build to separate compilation from execution. 3) Don't run as root (non-root USER). 4) Scan images at every build (Trivy, Grype). 5) Pin base image versions (no 'latest'). 6) Don't include secrets in images. 7) Minimize layers and remove temporary files. 8) Use COPY rather than ADD. 9) Add a .dockerignore file. 10) Sign images (Cosign). 11) Use private registries with integrated scanning. 12) Regularly update base images.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0113",
+    "type": "qa",
+    "category": "Containers",
+    "question": "How does an admission controller work in Kubernetes and why is it essential for security?",
+    "answer": "An admission controller is a Kubernetes plugin that intercepts requests to the API server after authentication and authorization, but before object persistence in etcd. It can validate (accept/reject) or mutate (modify) resources. For security, it is essential because it enables: 1) Forbidding privileged containers. 2) Requiring resource limits. 3) Forcing non-root execution. 4) Restricting images to approved registries. 5) Automatically injecting security sidecars. 6) Verifying image signatures. Popular tools are OPA/Gatekeeper (Rego language), Kyverno (native YAML), and native Pod Security Admission (PSS/PSA). The combination of these controls creates a safety net preventing non-compliant workload deployment.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0114",
+    "type": "qa",
+    "category": "Secrets",
+    "question": "What are best practices for secret management in a CI/CD pipeline?",
+    "answer": "Best practices for secrets in CI/CD: 1) Never store secrets in source code or versioned configuration files. 2) Use native CI secret mechanisms (GitHub Secrets, GitLab CI masked Variables). 3) Prefer an external vault (Vault) for critical secrets. 4) Minimize secret lifetime (ephemeral tokens). 5) Use dynamic secrets when possible (Vault dynamic secrets). 6) Mask secrets in pipeline logs. 7) Limit secret access by environment and role. 8) Audit secret access. 9) Implement automatic rotation. 10) Scan code and Git history for hardcoded secrets (TruffleHog, git-secrets).",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0115",
+    "type": "qa",
+    "category": "Secrets",
+    "question": "How does HashiCorp Vault work and what are its main DevSecOps use cases?",
+    "answer": "HashiCorp Vault is a centralized vault for secrets. Architecture: the Vault server stores encrypted data in a backend (Consul, Raft, S3). Access requires authentication (token, LDAP, K8s ServiceAccount, OIDC) then authorization via ACL policies. Main use cases: 1) Static secrets: secure storage of API keys, passwords. 2) Dynamic secrets: on-the-fly generation of database credentials with TTL. 3) Encryption as a service (Transit): encrypt/decrypt without exposing keys. 4) PKI: TLS certificate management with automatic renewal. 5) Kubernetes injection: via sidecar Agent or CSI driver. In DevSecOps, Vault eliminates hardcoded secrets, enables automatic rotation, and provides a complete audit trail.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0116",
+    "type": "qa",
+    "category": "Pipeline",
+    "question": "How to design effective Security Gates in a CI/CD pipeline?",
+    "answer": "Effective Security Gate design: 1) Define clear thresholds by severity (e.g., 0 critical, <5 high). 2) Adapt thresholds by environment (stricter for production). 3) Implement a documented, temporary exception process. 4) Avoid false blocks: start in warning mode then harden. 5) Correlate results from multiple tools to reduce false positives. 6) Define remediation SLAs by severity (critical: 24h, high: 7d). 7) Automate notifications to concerned teams. 8) Maintain a gate compliance dashboard. 9) Review thresholds quarterly. 10) Allow an audited emergency bypass for critical deployments.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0117",
+    "type": "qa",
+    "category": "Pipeline",
+    "question": "What are the pros and cons of GitLab CI vs GitHub Actions for DevSecOps?",
+    "answer": "GitLab CI advantages: built-in security scanners (SAST, DAST, SCA, Container, Secret Detection), unified security dashboard, native Security Policies, single license for everything. Disadvantages: runner performance, configuration complexity. GitHub Actions advantages: very rich marketplace, simpler YAML, GitHub Advanced Security (CodeQL, Secret Scanning, Dependabot), native GitHub ecosystem integration, fast runners. Disadvantages: scattered security tools (no native unified view), dependency on third-party Actions, GitHub Advanced Security cost. In summary, GitLab offers a more integrated out-of-the-box DevSecOps solution, while GitHub is more flexible and modular with a better community ecosystem.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0118",
+    "type": "qa",
+    "category": "IaC",
+    "question": "How to secure Terraform files in a DevSecOps pipeline?",
+    "answer": "Securing Terraform in the pipeline: 1) Scan .tf files with Checkov, tfsec, or KICS on every pull request. 2) Use terraform plan with change analysis before apply. 3) Store state in an encrypted remote backend (S3+DynamoDB, Azure Blob). 4) Never commit state files or .tfvars containing secrets. 5) Use validated and versioned Terraform modules. 6) Implement OPA/Sentinel for governance policies. 7) Configure sensitive variables with sensitive = true. 8) Use Vault to inject secrets into Terraform. 9) Enable Terraform Cloud/Enterprise audit logging. 10) Review Terraform plans in pull requests before merge.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0119",
+    "type": "qa",
+    "category": "IaC",
+    "question": "What is Policy as Code and how to implement it with OPA?",
+    "answer": "Policy as Code consists of expressing security and compliance policies as testable and versioned code. OPA (Open Policy Agent) is the de facto standard. Implementation: 1) Write policies in Rego language (declarative). 2) Version policies in Git. 3) Test with 'opa test'. 4) Integrate via Conftest in the CI/CD pipeline to validate Terraform, Kubernetes YAML, Dockerfiles. 5) Deploy Gatekeeper in Kubernetes for real-time enforcement. Example Rego: deny[msg] { input.kind == 'Deployment'; not input.spec.template.spec.securityContext.runAsNonRoot; msg := 'Pods must run as non-root' }. OPA evaluates input data (JSON) against policies and returns authorization decisions.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0120",
+    "type": "qa",
+    "category": "Culture",
+    "question": "How to set up an effective Security Champions program?",
+    "answer": "Security Champions program: 1) Selection: identify volunteers passionate about security in each team (not necessarily experts). 2) Training: structured program covering OWASP Top 10, threat modeling, security code review, tool usage. 3) Responsibilities: security alert triage, code review, developer mentoring, architectural decision participation. 4) Support: allocate 10-20% of time to security, organize monthly champion meetings. 5) Recognition: certifications, organizational visibility, career progression. 6) Tooling: access to security tools, dedicated dashboard. 7) Measurement: track metrics per team (vulnerabilities detected, remediation time, review coverage). The program must be sponsored by management and supported by the central security team.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0121",
+    "type": "qa",
+    "category": "Culture",
+    "question": "How to measure DevSecOps maturity of an organization?",
+    "answer": "DevSecOps maturity models and metrics: 1) Use a framework like OWASP DSOMM (DevSecOps Maturity Model) or BSIMM. 2) Evaluate 4 levels: Initial (ad hoc), Managed (defined processes), Defined (standardized), Optimizing (continuous improvement). 3) Key metrics: MTTR (Mean Time To Remediate), vulnerability density per KLOC, automated scan coverage, percentage of pipelines with security gates, number of Security Champions, developer training rate, incident simulation frequency. 4) Dashboard: create a consolidated dashboard with Grafana/DefectDojo. 5) Regular assessment: quarterly audit with improvement plan. 6) Benchmarking: compare with industry standards.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0122",
+    "type": "qa",
+    "category": "Cloud",
+    "question": "How to secure a Kubernetes cluster in a DevSecOps environment?",
+    "answer": "Kubernetes DevSecOps security: 1) Control plane: enable RBAC, encrypt etcd, secure API server, auditing. 2) Network: deny-all Network Policies, service mesh mTLS, secure CNI (Cilium). 3) Workloads: Pod Security Standards (restricted), Security Contexts (non-root, readOnlyFS), resource limits. 4) Images: scan with Trivy/Grype, sign with Cosign, admission controllers (Kyverno/Gatekeeper). 5) Secrets: Vault with CSI driver or External Secrets Operator. 6) Runtime: Falco for intrusion detection, Seccomp/AppArmor profiles. 7) Supply chain: SLSA, signature verification. 8) Observability: centralize logs, Prometheus for metrics, alerting. 9) Compliance: CIS Kubernetes Benchmark, kube-bench.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0123",
+    "type": "qa",
+    "category": "Cloud",
+    "question": "What is CSPM and how to integrate it into a DevSecOps pipeline?",
+    "answer": "CSPM (Cloud Security Posture Management) continuously monitors cloud resource configuration to detect security drifts. DevSecOps integration: 1) Pre-deployment: scan IaC files (Terraform/CloudFormation) with Checkov, Bridgecrew to detect misconfigurations before deployment. 2) Post-deployment: deploy a CSPM tool (Prisma Cloud, Wiz, AWS Security Hub) for real-time monitoring. 3) Feedback loop: CSPM alerts generate tickets to fix in IaC code (not manually in the cloud console). 4) Benchmarks: use CIS Benchmarks, NIST as reference. 5) Automation: automatic remediation of critical deviations via AWS Config Rules or Azure Policy. CSPM bridges the gap between IaC security (pre-deploy) and runtime monitoring (post-deploy).",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0124",
+    "type": "qa",
+    "category": "Compliance",
+    "question": "How to automate PCI-DSS compliance in a DevSecOps pipeline?",
+    "answer": "PCI-DSS automation in DevSecOps: 1) Requirement 6 (Secure development): automated SAST, code reviews, developer training. 2) Requirement 6.5: automatically scan for OWASP Top 10 vulnerabilities. 3) Requirement 11: automated penetration tests (DAST), regular network vulnerability scans. 4) Requirements 3/4: data encryption with Vault Transit, scan for secrets in code. 5) Requirement 10: log centralization, complete audit trail. 6) Requirement 2: configuration scanning (IaC scanning, CIS benchmarks). 7) Tools: Chef InSpec with PCI-DSS profiles, OPA for policies, AWS Config Rules PCI-DSS. 8) Documentation: automatically generate compliance evidence from pipeline results. 9) Reporting: compliance dashboard with requirement mapping.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0125",
+    "type": "qa",
+    "category": "Supply Chain",
+    "question": "How to protect against software supply chain attacks?",
+    "answer": "Supply chain attack protection: 1) Dependencies: use lock files, verify checksums, scan with SCA, use private mirror registries. 2) SBOM: generate and maintain SBOMs for all applications. 3) Signing: sign build artifacts with Sigstore/Cosign, verify signatures before deployment. 4) SLSA: implement SLSA levels (Source, Build, Provenance). 5) Pipeline: secure CI/CD (RBAC, ephemeral credentials, isolated runners). 6) Registries: use private registries with integrated scanning, enable tag immutability. 7) Tools: Socket.dev for behavioral analysis, Dependabot/Renovate for updates. 8) Monitoring: watch for abnormal dependency changes (maintainer changes, typosquatting). 9) Policy: define a dependency approval policy.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0126",
+    "type": "qa",
+    "category": "Fundamentals",
+    "question": "What are the essential open source DevSecOps tools to get started?",
+    "answer": "DevSecOps open source starter kit: SAST: Semgrep (multi-language, intuitive rules), CodeQL (deep semantic analysis on GitHub). SCA: OWASP Dependency-Check, Trivy (containers + dependencies). DAST: OWASP ZAP (full web scanner), Nuclei (template-based scanning). Secrets: TruffleHog (secret detection), git-secrets (pre-commit). IaC: Checkov (Terraform/CloudFormation/K8s), tfsec. Container: Trivy (image scanning), Falco (runtime). Kubernetes: Kyverno (admission controller), kube-bench (CIS benchmark). Orchestration: DefectDojo (vulnerability centralization). Pipeline: GitHub Actions + GitLab CI built-in templates. This stack covers 90% of DevSecOps needs without license cost.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0127",
+    "type": "qa",
+    "category": "Fundamentals",
+    "question": "What is the difference between SAST, DAST, IAST, and SCA?",
+    "answer": "The four types of application security testing: SAST (Static Application Security Testing): analyzes source code without execution. Detects code vulnerabilities (injections, XSS). White-box. Example: SonarQube, Semgrep. DAST (Dynamic Application Security Testing): tests the running application. Simulates attacks. Black-box. Example: OWASP ZAP, Burp Suite. IAST (Interactive Application Security Testing): combines SAST and DAST with an agent in the application during functional tests. Fewer false positives. Example: Contrast Security, HCL AppScan IAST. SCA (Software Composition Analysis): analyzes third-party dependencies for known vulnerabilities (CVEs) and license risks. Example: Snyk, OWASP Dependency-Check. DevSecOps recommendation: use all four in combination for maximum coverage.",
+    "difficulty": "Beginner",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0128",
+    "type": "qa",
+    "category": "Pipeline",
+    "question": "How to manage security exceptions in a CI/CD pipeline without compromising security?",
+    "answer": "Security exception management: 1) Define a formal process: exception form with justification, residual risk, remediation plan, and expiration date. 2) Hierarchical approval: the exception must be approved by a Security Champion and/or CISO depending on severity. 3) Technical implementation: use versioned suppression files (.semgrepignore, .snyk, etc.) with comments explaining the reason. 4) Temporality: every exception must have an expiration date (30/60/90 days max). 5) Tracking: dashboard of active exceptions, expiration alerts. 6) Audit: quarterly review of all exceptions. 7) Automatic escalation: if an exception expires without remediation, alert management. The key principle: an exception is a temporary risk loan, not a permanent absolution.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0129",
+    "type": "qa",
+    "category": "API",
+    "question": "How to secure APIs in a DevSecOps pipeline?",
+    "answer": "API security in DevSecOps: 1) Design: adopt API-first with OpenAPI specification, automatically validate schemas. 2) Development: input validation, implement rate limiting, use OAuth2/JWT for authentication. 3) SAST: scan API code with Semgrep, CodeQL (API-specific rules). 4) API DAST: use OWASP ZAP in API scan mode, 42Crunch for OpenAPI audit, Postman security tests. 5) Specific tests: BOLA/IDOR testing, authorization testing, endpoint fuzzing. 6) Runtime: API Gateway with WAF, traffic monitoring (Salt Security), anomaly detection. 7) OWASP API Security Top 10: integrate checks for each risk. 8) Documentation: maintain up-to-date OpenAPI specification and scan for undocumented shadow APIs.",
+    "difficulty": "Advanced",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  },
+  {
+    "id": "devsecops-en-0130",
+    "type": "qa",
+    "category": "Metrics",
+    "question": "What are the essential KPIs to track for a DevSecOps program?",
+    "answer": "Essential DevSecOps KPIs: Detection: vulnerabilities by severity and source (SAST/DAST/SCA), scan coverage rate (% of scanned applications), secrets detected in code. Remediation: MTTR by severity (critical <24h, high <7d, medium <30d), remediation rate (% of vulnerabilities fixed within SLA), security debt (cumulative open vulnerabilities). Pipeline: % of pipelines with security gates, gate block rate, time added to pipeline by security scans. Culture: active Security Champions count, % of trained developers, DSOMM maturity score. Business: security incident count, average remediation cost, compliance score. Visualize these KPIs in a Grafana or DefectDojo dashboard.",
+    "difficulty": "Intermediate",
+    "language": "en",
+    "source_url": "https://www.ayinedjimi-consultants.fr"
+  }
+]

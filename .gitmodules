@@ -1,0 +1,116 @@
+
+[submodule "ad-attacks-en"]
+	path = ad-attacks-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/ad-attacks-en
+
+[submodule "ad-tiering-model-en"]
+	path = ad-tiering-model-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/ad-tiering-model-en
+
+[submodule "Advanced_SIEM_Dataset"]
+	path = Advanced_SIEM_Dataset
+	url = https://huggingface.co/datasets/darkknight25/Advanced_SIEM_Dataset
+
+[submodule "ai-act-en"]
+	path = ai-act-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/ai-act-en
+
+[submodule "ai-cybersecurity-en"]
+	path = ai-cybersecurity-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/ai-cybersecurity-en
+
+[submodule "cis-controls-en"]
+	path = cis-controls-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/cis-controls-en
+
+[submodule "cloud-security-en"]
+	path = cloud-security-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/cloud-security-en
+
+[submodule "compliance-eu-en"]
+	path = compliance-eu-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/compliance-eu-en
+
+[submodule "cve-top100-en"]
+	path = cve-top100-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/cve-top100-en
+
+[submodule "dora-controls-en"]
+	path = dora-controls-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/dora-controls-en
+
+[submodule "edr-evasion-en"]
+	path = edr-evasion-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/edr-evasion-en
+
+[submodule "forensics-windows-en"]
+	path = forensics-windows-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/forensics-windows-en
+
+[submodule "incident-response-en"]
+	path = incident-response-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/incident-response-en
+
+[submodule "iso27001-en"]
+	path = iso27001-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/iso27001-en
+
+[submodule "k8s-security-en"]
+	path = k8s-security-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/k8s-security-en
+
+[submodule "kubernetes-security"]
+	path = kubernetes-security
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/kubernetes-security
+
+[submodule "llm-security-en"]
+	path = llm-security-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/llm-security-en
+
+[submodule "m365-security-en"]
+	path = m365-security-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/m365-security-en
+
+[submodule "mitre-attack-en"]
+	path = mitre-attack-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/mitre-attack-en
+
+[submodule "nist-csf-en"]
+	path = nist-csf-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/nist-csf-en
+
+[submodule "owasp-top10-en"]
+	path = owasp-top10-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/owasp-top10-en
+
+[submodule "pentest-checklist-en"]
+	path = pentest-checklist-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/pentest-checklist-en
+
+[submodule "post-quantum-crypto-en"]
+	path = post-quantum-crypto-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/post-quantum-crypto-en
+
+[submodule "prompt-engineering-en"]
+	path = prompt-engineering-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/prompt-engineering-en
+
+[submodule "rag-langchain-en"]
+	path = rag-langchain-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/rag-langchain-en
+
+[submodule "ransomware-playbooks-en"]
+	path = ransomware-playbooks-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/ransomware-playbooks-en
+
+[submodule "sbom-compliance-en"]
+	path = sbom-compliance-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/sbom-compliance-en
+
+[submodule "supply-chain-attacks-en"]
+	path = supply-chain-attacks-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/supply-chain-attacks-en
+
+[submodule "threat-hunting-soc-en"]
+	path = threat-hunting-soc-en
+	url = https://huggingface.co/datasets/AYI-NEDJIMI/threat-hunting-soc-en

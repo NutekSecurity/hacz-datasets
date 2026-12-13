@@ -1,0 +1,2131 @@
+[
+  {
+    "id": "en-art-001",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 1,
+    "title": "Subject matter",
+    "content": "This Directive lays down measures aimed at achieving a high common level of cybersecurity across the Union, with a view to improving the functioning of the internal market.",
+    "key_obligations": [
+      "Adoption of national cybersecurity strategies",
+      "Designation of competent authorities and CSIRTs",
+      "Risk management and incident reporting obligations",
+      "Cybersecurity information sharing"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Determined by Member States in accordance with Articles 34 and 36",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-002",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 2,
+    "title": "Scope",
+    "content": "The Directive applies to public or private entities that are medium-sized or large enterprises as set out in Annex I or II, and that provide their services or carry out their activities within the Union. It also applies, regardless of size, to providers of public electronic communications networks, trust service providers, top-level domain name registries, and DNS service providers.",
+    "key_obligations": [
+      "Scope determination by entity size",
+      "Inclusion of essential and important sectors",
+      "Exceptions for micro and small enterprises except in specific cases",
+      "Application to public administration entities"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Exclusion from scope may be subject to appeal",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-003",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 3,
+    "title": "Essential entities and important entities",
+    "content": "Essential entities include entities in Annex I sectors exceeding medium-sized enterprise thresholds, qualified trust service providers, TLD name registries, DNS service providers, and public electronic communications network providers. Important entities are those in Annex I or II that are not essential entities.",
+    "key_obligations": [
+      "Classification of entities as essential or important",
+      "Member States to establish a list of essential and important entities by 17 April 2025",
+      "Regular review and update of the list",
+      "Notification to the Commission of the number of entities per sector"
+    ],
+    "implementation_deadline": "2025-04-17",
+    "penalties": "Misclassification may lead to inadequate protection",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-004",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 4,
+    "title": "Sector-specific Union legal acts",
+    "content": "Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures or to notify significant incidents, and those requirements are at least equivalent in effect to the obligations laid down in this Directive, the relevant provisions of this Directive shall not apply.",
+    "key_obligations": [
+      "Assessment of equivalence of sector-specific requirements",
+      "Application of lex specialis principle",
+      "Coordination between NIS2 and sectoral regulations (DORA, CER)",
+      "Commission to publish guidelines on the application of sector-specific acts"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Subject to sector-specific penalty regimes",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-005",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 5,
+    "title": "Minimum harmonisation",
+    "content": "This Directive does not prevent Member States from adopting or maintaining provisions ensuring a higher level of cybersecurity, provided that such provisions are consistent with the obligations laid down in Union law.",
+    "key_obligations": [
+      "Minimum harmonisation allowing stricter national measures",
+      "Consistency with EU law obligations",
+      "Notification to the Commission of stricter national provisions",
+      "Ensuring no barriers to internal market functioning"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "National provisions must not create unjustified barriers",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-006",
+    "type": "article",
+    "chapter": "I - General Provisions",
+    "article_number": 6,
+    "title": "Definitions",
+    "content": "Defines key terms including 'network and information system', 'security of network and information systems', 'cybersecurity', 'national cybersecurity strategy', 'near miss', 'significant incident', 'large-scale cybersecurity incident', 'incident handling', 'risk', 'cyber threat', 'significant cyber threat', and 'ICT product, service and process'.",
+    "key_obligations": [
+      "Uniform application of definitions across Member States",
+      "Interpretation of 'significant incident' based on defined criteria",
+      "Standardised understanding of 'near miss' events",
+      "Common definition of risk and cyber threat"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Inconsistent interpretation may lead to compliance gaps",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-007",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 7,
+    "title": "National cybersecurity strategy",
+    "content": "Each Member State shall adopt a national cybersecurity strategy providing the strategic framework for enhanced coordination between competent authorities. The strategy shall address the security of supply chains, vulnerability management, cybersecurity education and awareness, and support for academic and research institutions.",
+    "key_obligations": [
+      "Adoption of a national cybersecurity strategy",
+      "Supply chain security policy",
+      "Inclusion of vulnerability management program",
+      "Development of cybersecurity workforce and skills"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Failure may lead to Commission infringement proceedings",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-008",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 8,
+    "title": "Competent authorities and single points of contact",
+    "content": "Each Member State shall designate one or more competent authorities responsible for cybersecurity and the supervision of the application of this Directive. Each Member State shall also designate a single point of contact to ensure cross-border cooperation.",
+    "key_obligations": [
+      "Designation of national competent authorities",
+      "Establishment of a single point of contact",
+      "Resource allocation for supervisory functions",
+      "Cross-border cooperation mechanisms"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Lack of designation may impair enforcement",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-009",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 9,
+    "title": "National cyber crisis management frameworks",
+    "content": "Each Member State shall designate one or more competent authorities responsible for managing large-scale cybersecurity incidents and crises. Member States shall adopt a national large-scale cybersecurity incident and crisis response plan.",
+    "key_obligations": [
+      "Designation of cyber crisis management authorities",
+      "Adoption of national crisis response plans",
+      "Integration with EU crisis management framework",
+      "Regular testing and updating of plans"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Inadequate crisis preparedness may lead to systemic risks",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-010",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 10,
+    "title": "Computer security incident response teams (CSIRTs)",
+    "content": "Each Member State shall designate one or more CSIRTs covering at least the sectors and entities covered by this Directive. CSIRTs shall comply with the requirements set out in Article 11.",
+    "key_obligations": [
+      "Designation of CSIRTs for all covered sectors",
+      "Compliance with CSIRT requirements in Article 11",
+      "Adequate resources and technical capabilities",
+      "Establishment of trusted communication channels"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Insufficient CSIRT capacity may impact incident response",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-011",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 11,
+    "title": "Requirements, technical capabilities and tasks of CSIRTs",
+    "content": "CSIRTs shall have appropriate technical capabilities, be available at all times, have adequate premises and information systems, be appropriately staffed, and have redundant communication channels. Their tasks include monitoring threats, providing early warnings, and responding to incidents.",
+    "key_obligations": [
+      "24/7 availability of CSIRTs",
+      "Technical capability requirements",
+      "Incident monitoring and early warning capabilities",
+      "Coordination with national and EU-level bodies"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Non-compliance may impact overall national cyber resilience",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-012",
+    "type": "article",
+    "chapter": "II - Coordinated Cybersecurity Frameworks",
+    "article_number": 12,
+    "title": "Coordinated vulnerability disclosure and European vulnerability database",
+    "content": "Member States shall ensure coordinated vulnerability disclosure policies. ENISA shall develop and maintain a European vulnerability database containing publicly known vulnerabilities in ICT products and services.",
+    "key_obligations": [
+      "Establishment of coordinated vulnerability disclosure processes",
+      "Contribution to the European vulnerability database",
+      "Cooperation between CSIRTs and vendors",
+      "Responsible disclosure timelines"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Failure to disclose may impact overall security posture",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-013",
+    "type": "article",
+    "chapter": "III - Cooperation",
+    "article_number": 13,
+    "title": "Cooperation Group",
+    "content": "A Cooperation Group is established to support strategic cooperation and exchange of information between Member States. It comprises representatives of Member States, the Commission, and ENISA, with the chair held by the Presidency of the Council.",
+    "key_obligations": [
+      "Participation in strategic cooperation activities",
+      "Exchange of best practices and information",
+      "Guidance development on implementation",
+      "Assessment of national cybersecurity strategies"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "N/A - cooperative framework",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-014",
+    "type": "article",
+    "chapter": "III - Cooperation",
+    "article_number": 14,
+    "title": "CSIRTs network",
+    "content": "A CSIRTs network is established composed of representatives of Member States' CSIRTs and CERT-EU. ENISA shall provide the secretariat and actively support cooperation among CSIRTs.",
+    "key_obligations": [
+      "Participation in the CSIRTs network",
+      "Exchange of information on incidents and threats",
+      "Coordinated response to cross-border incidents",
+      "Development of mutual trust among CSIRTs"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "N/A - cooperative framework",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-015",
+    "type": "article",
+    "chapter": "III - Cooperation",
+    "article_number": 15,
+    "title": "European cyber crises liaison organisation network (EU-CyCLONe)",
+    "content": "EU-CyCLONe is established to support the coordinated management of large-scale cybersecurity incidents and crises at the operational level. It is composed of representatives of Member States' cyber crisis management authorities and the Commission.",
+    "key_obligations": [
+      "Support for coordinated management of large-scale incidents",
+      "Situational awareness exchange between Member States",
+      "Assessment of consequences and impact of large-scale incidents",
+      "Coordination between technical and political levels"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "N/A - cooperative framework",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-016",
+    "type": "article",
+    "chapter": "III - Cooperation",
+    "article_number": 16,
+    "title": "Peer reviews",
+    "content": "Voluntary peer reviews may be established to assess the effectiveness of Member States' cybersecurity policies, with a methodology developed by the Cooperation Group with the assistance of the Commission and ENISA.",
+    "key_obligations": [
+      "Voluntary participation in peer reviews",
+      "Methodology development by the Cooperation Group",
+      "Sharing of findings and recommendations",
+      "Follow-up on identified areas for improvement"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "N/A - voluntary mechanism",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-017",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 20,
+    "title": "Governance",
+    "content": "Member States shall ensure that management bodies of essential and important entities approve the cybersecurity risk-management measures, oversee their implementation, and can be held liable for infringements. Members of management bodies shall follow training to gain sufficient knowledge and skills to identify risks and assess cybersecurity risk-management practices.",
+    "key_obligations": [
+      "Management body approval of cybersecurity measures",
+      "Management oversight of implementation",
+      "Personal liability of management for non-compliance",
+      "Mandatory cybersecurity training for management"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Personal liability for management bodies, including temporary suspension from management functions",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-018",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 21,
+    "title": "Cybersecurity risk-management measures",
+    "content": "Essential and important entities shall take appropriate and proportionate technical, operational, and organisational measures to manage the risks posed to the security of network and information systems. Measures shall be based on an all-hazards approach and include at least 10 specific areas defined in Article 21(2).",
+    "key_obligations": [
+      "All-hazards risk management approach",
+      "10 minimum security measures as defined in Article 21(2)",
+      "Proportionate measures based on risk assessment",
+      "Supply chain security requirements"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Up to EUR 10 million or 2% of global annual turnover for essential entities",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-019",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 22,
+    "title": "Coordinated security risk assessments of critical supply chains at Union level",
+    "content": "The Cooperation Group, in cooperation with the Commission and ENISA, may carry out coordinated security risk assessments of specific critical ICT services, ICT systems, or ICT products supply chains, taking into account technical and non-technical risk factors.",
+    "key_obligations": [
+      "Participation in EU-level supply chain risk assessments",
+      "Consideration of technical and non-technical risks",
+      "Implementation of assessment recommendations",
+      "Regular review of critical supply chains"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Non-compliance may lead to supervisory measures",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-020",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 23,
+    "title": "Reporting obligations",
+    "content": "Essential and important entities shall notify their CSIRT or competent authority of any significant incident without undue delay. An early warning within 24 hours, an incident notification within 72 hours, and a final report within one month of the incident notification are required.",
+    "key_obligations": [
+      "Early warning within 24 hours",
+      "Incident notification within 72 hours",
+      "Intermediate report on request",
+      "Final report within one month"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Failure to report may result in administrative fines",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-021",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 24,
+    "title": "Use of European cybersecurity certification schemes",
+    "content": "Member States may require essential and important entities to use particular ICT products, services, or processes that are certified under European cybersecurity certification schemes adopted pursuant to the Cybersecurity Act.",
+    "key_obligations": [
+      "Consideration of European certification schemes",
+      "Possible mandatory certification for specific ICT products",
+      "Alignment with Cybersecurity Act framework",
+      "Vendor compliance with certification requirements"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Non-use of required certified products may lead to sanctions",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-022",
+    "type": "article",
+    "chapter": "IV - Cybersecurity Risk-Management Measures and Reporting Obligations",
+    "article_number": 25,
+    "title": "Standardisation",
+    "content": "To promote the convergent implementation of cybersecurity risk-management measures, Member States shall encourage the use of European and international standards and technical specifications relevant to the security of network and information systems.",
+    "key_obligations": [
+      "Promotion of European and international standards",
+      "ENISA to develop guidance on technical areas and existing standards",
+      "Harmonised implementation across Member States",
+      "Reference to standards such as ISO 27001 and NIST CSF"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "N/A - best practice encouragement",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-023",
+    "type": "article",
+    "chapter": "V - Jurisdiction and Registration",
+    "article_number": 26,
+    "title": "Jurisdiction and territoriality",
+    "content": "Entities covered by this Directive shall be deemed to fall under the jurisdiction of the Member State in which they are established. Certain types of entities, including DNS service providers, TLD name registries, and cloud computing service providers, shall fall under the jurisdiction of the Member State in which they have their main establishment in the Union.",
+    "key_obligations": [
+      "Determination of jurisdiction based on establishment",
+      "Main establishment rule for specific entity types",
+      "Cooperation between Member States for cross-border entities",
+      "Notification to ENISA of cross-border entities"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Jurisdictional disputes may delay enforcement",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-024",
+    "type": "article",
+    "chapter": "V - Jurisdiction and Registration",
+    "article_number": 27,
+    "title": "Register of entities",
+    "content": "ENISA shall maintain a register of DNS service providers, TLD name registries, cloud computing service providers, data centre service providers, CDN providers, managed service providers, managed security service providers, online marketplace providers, online search engine providers, and social networking services platform providers.",
+    "key_obligations": [
+      "Registration requirement for specific entity types",
+      "Submission of information to competent authorities",
+      "Maintenance of registry by ENISA",
+      "Regular updates to registration data"
+    ],
+    "implementation_deadline": "2025-04-17",
+    "penalties": "Failure to register may lead to supervisory measures",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-025",
+    "type": "article",
+    "chapter": "V - Jurisdiction and Registration",
+    "article_number": 28,
+    "title": "Domain name registration data database",
+    "content": "TLD name registries and entities providing domain name registration services shall collect and maintain accurate and complete domain name registration data containing at least the domain name, registration date, registrant name, email address, and phone number.",
+    "key_obligations": [
+      "Collection and maintenance of accurate WHOIS data",
+      "Verification policies for registration data accuracy",
+      "Provision of access to legitimate access seekers",
+      "Compliance with GDPR for personal data processing"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Non-compliance may result in administrative fines",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-026",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 31,
+    "title": "General aspects concerning supervision and enforcement",
+    "content": "Member States shall ensure that competent authorities effectively monitor and take the measures necessary to ensure compliance with this Directive. Member States may allow competent authorities to prioritise their supervisory activities using a risk-based approach.",
+    "key_obligations": [
+      "Effective monitoring by competent authorities",
+      "Risk-based supervisory approach",
+      "Cooperation with other relevant authorities",
+      "Proportionate enforcement measures"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Framework for proportionate enforcement",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-027",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 32,
+    "title": "Supervisory and enforcement measures relating to essential entities",
+    "content": "Competent authorities shall have powers to subject essential entities to on-site inspections, regular and targeted security audits, ad hoc audits, security scans, and requests for information and evidence of implementation of cybersecurity policies.",
+    "key_obligations": [
+      "On-site and off-site inspections",
+      "Regular and ad hoc security audits",
+      "Security scans based on objective, non-discriminatory criteria",
+      "Power to issue binding instructions and orders"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Administrative fines up to EUR 10 million or 2% of global annual turnover",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-028",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 33,
+    "title": "Supervisory and enforcement measures relating to important entities",
+    "content": "When provided with evidence or indications that an important entity does not comply, competent authorities shall take action. Supervision for important entities is ex post, meaning it is triggered by evidence of non-compliance rather than proactive monitoring.",
+    "key_obligations": [
+      "Ex post supervision for important entities",
+      "Action based on evidence of non-compliance",
+      "Powers similar to essential entities but triggered differently",
+      "Proportionate measures based on entity risk"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Administrative fines up to EUR 7 million or 1.4% of global annual turnover",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-029",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 34,
+    "title": "General conditions for imposing administrative fines",
+    "content": "Administrative fines shall be effective, proportionate, and dissuasive. For essential entities, fines up to EUR 10,000,000 or 2% of total worldwide annual turnover, whichever is higher. For important entities, fines up to EUR 7,000,000 or 1.4% of total worldwide annual turnover, whichever is higher.",
+    "key_obligations": [
+      "Application of proportionate fines",
+      "Consideration of aggravating and mitigating factors",
+      "Coordination with GDPR fines where applicable",
+      "Publication of enforcement decisions where appropriate"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "EUR 10M/2% turnover (essential), EUR 7M/1.4% turnover (important)",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-030",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 35,
+    "title": "Infringements entailing a personal data breach",
+    "content": "Where competent authorities become aware that an infringement of the obligations laid down in Articles 21 and 23 may entail a personal data breach as defined by the GDPR, they shall inform the supervisory authorities under the GDPR without undue delay.",
+    "key_obligations": [
+      "Notification to GDPR supervisory authorities",
+      "Coordination between NIS2 and GDPR enforcement",
+      "Avoidance of double sanctions for the same infringement",
+      "Consistent application of penalty frameworks"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Subject to GDPR penalty framework for data breach aspects",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-031",
+    "type": "article",
+    "chapter": "VII - Supervision and Enforcement",
+    "article_number": 36,
+    "title": "Penalties",
+    "content": "Member States shall lay down rules on penalties applicable to infringements of national measures adopted pursuant to this Directive. Penalties shall be effective, proportionate, and dissuasive.",
+    "key_obligations": [
+      "Establishment of national penalty frameworks",
+      "Effective, proportionate, and dissuasive penalties",
+      "Notification to the Commission of penalty rules",
+      "Regular review and update of penalty provisions"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "As determined by national transposition measures",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-032",
+    "type": "article",
+    "chapter": "X - Final Provisions",
+    "article_number": 41,
+    "title": "Transposition",
+    "content": "Member States shall adopt and publish the laws, regulations, and administrative provisions necessary to comply with this Directive by 17 October 2024. They shall apply those measures from 18 October 2024.",
+    "key_obligations": [
+      "Transposition into national law by 17 October 2024",
+      "Application of national measures from 18 October 2024",
+      "Notification of transposition measures to the Commission",
+      "Inclusion of reference to this Directive in national measures"
+    ],
+    "implementation_deadline": "2024-10-17",
+    "penalties": "Infringement proceedings by the Commission for failure to transpose",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-art-033",
+    "type": "article",
+    "chapter": "X - Final Provisions",
+    "article_number": 46,
+    "title": "Entry into force and repeal",
+    "content": "This Directive entered into force on the twentieth day following its publication in the Official Journal of the European Union (16 January 2023). Directive (EU) 2016/1148 (NIS1) is repealed with effect from 18 October 2024.",
+    "key_obligations": [
+      "Entry into force on 16 January 2023",
+      "Repeal of NIS1 Directive from 18 October 2024",
+      "Transitional provisions for ongoing compliance",
+      "References to NIS1 to be read as references to NIS2"
+    ],
+    "implementation_deadline": "2024-10-18",
+    "penalties": "N/A - procedural provision",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-001",
+    "sector_name": "Energy",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Regular security audits",
+      "Business continuity plan",
+      "Supply chain security"
+    ],
+    "examples_entities": [
+      "Electricity companies (generation, transmission, distribution)",
+      "Natural gas companies",
+      "District heating and cooling operators",
+      "Oil companies",
+      "Hydrogen operators"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-002",
+    "sector_name": "Transport",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Network and system security",
+      "Business continuity plan",
+      "Supply chain security"
+    ],
+    "examples_entities": [
+      "Air transport (carriers, airports, traffic management)",
+      "Rail transport (railway undertakings, infrastructure managers)",
+      "Water transport (shipping companies, ports)",
+      "Road transport (traffic management, ITS operators)"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-003",
+    "sector_name": "Banking",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Penetration testing",
+      "Operational resilience",
+      "ICT third-party risk management"
+    ],
+    "examples_entities": [
+      "Credit institutions as defined in the Capital Requirements Regulation",
+      "Systemically important banks",
+      "Financial holding companies"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-004",
+    "sector_name": "Financial market infrastructures",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Operational resilience testing",
+      "ICT governance",
+      "Third-party risk management"
+    ],
+    "examples_entities": [
+      "Trading venues operators",
+      "Central counterparties (CCPs)",
+      "Central securities depositories"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-005",
+    "sector_name": "Health",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Protection of medical data",
+      "Business continuity plan",
+      "Medical device security"
+    ],
+    "examples_entities": [
+      "Healthcare providers (hospitals, clinics)",
+      "EU reference laboratories",
+      "Manufacturers of medical devices considered critical",
+      "Pharmaceutical companies (research and production)"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-006",
+    "sector_name": "Drinking water",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "SCADA/ICS system security",
+      "Water quality monitoring",
+      "Incident notification within 24h",
+      "Physical and cyber access control"
+    ],
+    "examples_entities": [
+      "Suppliers and distributors of water intended for human consumption",
+      "Water treatment plant operators",
+      "Water distribution network managers"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-007",
+    "sector_name": "Wastewater",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Industrial control system security",
+      "Incident notification within 24h",
+      "Business continuity plan",
+      "Environmental monitoring"
+    ],
+    "examples_entities": [
+      "Wastewater collection and treatment operators",
+      "Municipal wastewater treatment plants",
+      "Industrial wastewater treatment systems"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-008",
+    "sector_name": "Digital infrastructure",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Service redundancy",
+      "DDoS protection",
+      "Encryption and access control"
+    ],
+    "examples_entities": [
+      "Internet exchange point providers",
+      "DNS service providers",
+      "TLD name registries",
+      "Cloud computing service providers",
+      "Data centre service providers",
+      "Content delivery network providers",
+      "Trust service providers",
+      "Public electronic communications network providers"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-009",
+    "sector_name": "ICT service management (B2B)",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "SLA management",
+      "Client data protection",
+      "Penetration testing"
+    ],
+    "examples_entities": [
+      "Managed service providers (MSPs)",
+      "Managed security service providers (MSSPs)",
+      "IT outsourcing providers"
+    ],
+    "risk_level": "critical",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-010",
+    "sector_name": "Public administration",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Citizen data protection",
+      "Business continuity plan",
+      "Security audits"
+    ],
+    "examples_entities": [
+      "Central government entities",
+      "Regional government entities as defined by Member States",
+      "Entities providing critical public services"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-011",
+    "sector_name": "Space",
+    "sector_category": "essential",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Protection of space infrastructure",
+      "Communications security",
+      "Supply chain security"
+    ],
+    "examples_entities": [
+      "Operators of ground-based infrastructure supporting space-based services",
+      "Satellite operators",
+      "Space situational awareness service providers"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex I - Sectors of high criticality",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-012",
+    "sector_name": "Postal and courier services",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Logistics system security",
+      "Business continuity plan",
+      "Customer data protection"
+    ],
+    "examples_entities": [
+      "Postal service providers",
+      "Courier service providers",
+      "Parcel delivery companies"
+    ],
+    "risk_level": "moderate",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-013",
+    "sector_name": "Waste management",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Industrial system security",
+      "Environmental monitoring",
+      "Business continuity plan"
+    ],
+    "examples_entities": [
+      "Waste collection companies",
+      "Waste treatment and recycling operators",
+      "Hazardous waste management operators"
+    ],
+    "risk_level": "moderate",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-014",
+    "sector_name": "Manufacture, production and distribution of chemicals",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Industrial control system security",
+      "Environmental and safety monitoring",
+      "Supply chain security"
+    ],
+    "examples_entities": [
+      "Chemical product manufacturers",
+      "Chemical distributors",
+      "Petrochemical companies"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-015",
+    "sector_name": "Production, processing and distribution of food",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Traceability system security",
+      "Cold chain protection",
+      "Supply chain security"
+    ],
+    "examples_entities": [
+      "Food companies engaged in wholesale distribution",
+      "Industrial food production companies",
+      "Large-scale food distribution operators"
+    ],
+    "risk_level": "moderate",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-016",
+    "sector_name": "Manufacturing",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Industrial system security (OT/ICS)",
+      "Supply chain security",
+      "Product safety"
+    ],
+    "examples_entities": [
+      "Medical device manufacturers",
+      "Computer and electronic product manufacturers",
+      "Motor vehicle and trailer manufacturers",
+      "Machinery and equipment manufacturers",
+      "Electrical equipment manufacturers"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-017",
+    "sector_name": "Digital providers",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "User data protection",
+      "Service availability",
+      "Security audits"
+    ],
+    "examples_entities": [
+      "Online marketplace providers",
+      "Online search engine providers",
+      "Social networking services platform providers"
+    ],
+    "risk_level": "high",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-sec-018",
+    "sector_name": "Research",
+    "sector_category": "important",
+    "obligations": [
+      "Cyber risk management",
+      "Incident notification within 24h",
+      "Research data protection",
+      "Intellectual property security",
+      "Access control"
+    ],
+    "examples_entities": [
+      "Research organisations as defined by the Directive",
+      "Higher education institutions conducting critical research",
+      "Public research laboratories"
+    ],
+    "risk_level": "moderate",
+    "annexe": "Annex II - Other critical sectors",
+    "type": "sector",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-001",
+    "category": "Risk management",
+    "obligation_name": "Risk analysis and information system security policy",
+    "description": "Entities must establish and maintain a comprehensive risk analysis policy covering all their network and information systems, including identification, assessment, and treatment of cyber risks.",
+    "implementation_guide": "1. Conduct a complete inventory of information assets. 2. Identify and assess threats and vulnerabilities. 3. Determine acceptable risk level. 4. Implement risk treatment measures. 5. Document and regularly review the policy.",
+    "tools": [
+      "ISO 27005",
+      "EBIOS Risk Manager",
+      "NIST Cybersecurity Framework",
+      "OCTAVE"
+    ],
+    "timeline": "Immediate implementation, minimum annual review",
+    "article_reference": "Article 21(2)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-002",
+    "category": "Incident management",
+    "obligation_name": "Security incident handling",
+    "description": "Entities must establish processes for detecting, analysing, containing, and recovering from security incidents. This includes defining roles and responsibilities, communication procedures, and forensic analysis capabilities.",
+    "implementation_guide": "1. Define an incident response plan. 2. Establish a detection and triage team. 3. Implement incident detection tools (SIEM, IDS/IPS). 4. Define escalation and notification procedures. 5. Conduct post-incident reviews.",
+    "tools": [
+      "SIEM (Splunk, QRadar, Sentinel)",
+      "IDS/IPS (Snort, Suricata)",
+      "SOAR (Cortex XSOAR, TheHive)",
+      "EDR (CrowdStrike, SentinelOne)"
+    ],
+    "timeline": "Immediate implementation, quarterly testing",
+    "article_reference": "Article 21(2)(b)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-003",
+    "category": "Continuity",
+    "obligation_name": "Business continuity and crisis management",
+    "description": "Entities must ensure continuity of their essential services in the event of a major cyber incident. This includes backup management, disaster recovery, and crisis management.",
+    "implementation_guide": "1. Conduct a business impact analysis (BIA). 2. Define RTOs and RPOs. 3. Develop a disaster recovery plan. 4. Set up redundant systems. 5. Conduct regular continuity exercises.",
+    "tools": [
+      "Veeam",
+      "Zerto",
+      "Azure Site Recovery",
+      "AWS Disaster Recovery",
+      "Commvault"
+    ],
+    "timeline": "Plan within 6 months, regular testing every 6 months",
+    "article_reference": "Article 21(2)(c)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-004",
+    "category": "Supply Chain",
+    "obligation_name": "Supply chain security",
+    "description": "Entities must manage cybersecurity risks related to their suppliers and service providers, including risk assessment of direct suppliers and service providers.",
+    "implementation_guide": "1. Map critical suppliers and dependencies. 2. Assess each supplier's security posture. 3. Include cybersecurity clauses in contracts. 4. Monitor supplier compliance continuously. 5. Develop supplier substitution plans.",
+    "tools": [
+      "SecurityScorecard",
+      "BitSight",
+      "RiskRecon",
+      "OneTrust",
+      "ServiceNow VRM"
+    ],
+    "timeline": "Initial assessment within 6 months, continuous monitoring",
+    "article_reference": "Article 21(2)(d)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-005",
+    "category": "Secure development",
+    "obligation_name": "Security in acquisition, development and maintenance of systems",
+    "description": "Entities must integrate cybersecurity into the entire lifecycle of their network and information systems, from acquisition and development through to maintenance, including vulnerability handling and disclosure.",
+    "implementation_guide": "1. Implement a secure development lifecycle (SDLC). 2. Conduct security code reviews. 3. Perform regular application testing. 4. Manage vulnerabilities in development. 5. Validate security of third-party components.",
+    "tools": [
+      "SonarQube",
+      "Checkmarx",
+      "Snyk",
+      "OWASP ZAP",
+      "Burp Suite",
+      "GitLab SAST/DAST"
+    ],
+    "timeline": "Integration into all new projects immediately, existing within 12 months",
+    "article_reference": "Article 21(2)(e)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-006",
+    "category": "Assessment",
+    "obligation_name": "Assessment of the effectiveness of cybersecurity risk-management measures",
+    "description": "Entities must regularly evaluate the effectiveness of their cybersecurity measures through audits, tests, and performance reviews.",
+    "implementation_guide": "1. Define key performance indicators (KPIs). 2. Conduct regular internal audits. 3. Organise external penetration tests. 4. Measure compliance with policies. 5. Implement continuous improvement.",
+    "tools": [
+      "Qualys",
+      "Nessus",
+      "Rapid7 InsightVM",
+      "Audit frameworks (ISO 27001)",
+      "GRC platforms"
+    ],
+    "timeline": "Quarterly assessments, annual comprehensive audit",
+    "article_reference": "Article 21(2)(f)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-007",
+    "category": "Cyber hygiene",
+    "obligation_name": "Basic cyber hygiene practices and cybersecurity training",
+    "description": "Entities must implement basic cyber hygiene measures for all staff and provide regular cybersecurity awareness training, including for management bodies.",
+    "implementation_guide": "1. Implement a cybersecurity awareness programme. 2. Conduct regular phishing simulations. 3. Establish best practice policies (passwords, updates, backups). 4. Train management bodies on cybersecurity. 5. Measure programme effectiveness.",
+    "tools": [
+      "KnowBe4",
+      "Cofense",
+      "Proofpoint SAT",
+      "SANS Security Awareness",
+      "Terranova Security"
+    ],
+    "timeline": "Launch within 3 months, continuous training",
+    "article_reference": "Article 21(2)(g)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-008",
+    "category": "Encryption",
+    "obligation_name": "Policies and procedures regarding the use of cryptography and, where appropriate, encryption",
+    "description": "Entities must define and implement policies on the use of cryptography to protect the confidentiality, integrity, and authenticity of data.",
+    "implementation_guide": "1. Define a cryptography policy. 2. Deploy end-to-end encryption for sensitive data. 3. Manage encryption keys rigorously. 4. Monitor cipher suite compliance. 5. Plan for post-quantum cryptographic migration.",
+    "tools": [
+      "HSMs (Thales, Entrust)",
+      "HashiCorp Vault",
+      "Let's Encrypt",
+      "OpenSSL",
+      "Key management solutions"
+    ],
+    "timeline": "Policy within 3 months, full deployment within 12 months",
+    "article_reference": "Article 21(2)(h)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-009",
+    "category": "Human resources",
+    "obligation_name": "Human resources security",
+    "description": "Entities must implement access control policies and human resources security measures, including asset management policies and specific cybersecurity training for personnel with privileged access.",
+    "implementation_guide": "1. Conduct background checks on sensitive positions. 2. Define security access policies based on roles. 3. Implement arrival/departure procedures. 4. Manage privileged access. 5. Monitor insider threats.",
+    "tools": [
+      "IAM solutions (Okta, Azure AD, SailPoint)",
+      "PAM (CyberArk, BeyondTrust)",
+      "DLP (Symantec, Forcepoint)",
+      "UEBA solutions"
+    ],
+    "timeline": "Immediate implementation, continuous review",
+    "article_reference": "Article 21(2)(i)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-010",
+    "category": "Access control",
+    "obligation_name": "Multi-factor authentication or continuous authentication solutions",
+    "description": "Entities must use multi-factor authentication (MFA) or continuous authentication solutions, secured voice, video, and text communications, and where appropriate, emergency communication systems within the entity.",
+    "implementation_guide": "1. Deploy MFA for all critical accesses. 2. Implement SSO with MFA. 3. Establish continuous authentication for privileged accounts. 4. Secure internal communications. 5. Set up emergency communication systems.",
+    "tools": [
+      "Microsoft Authenticator",
+      "Duo Security",
+      "YubiKey",
+      "Okta MFA",
+      "Google Authenticator",
+      "FIDO2 keys"
+    ],
+    "timeline": "Critical deployment within 3 months, full coverage within 9 months",
+    "article_reference": "Article 21(2)(j)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-011",
+    "category": "Notification",
+    "obligation_name": "Early warning within 24 hours",
+    "description": "Entities must transmit an early warning to the CSIRT or competent authority within 24 hours of becoming aware of a significant incident, indicating whether suspicious malicious activity is suspected.",
+    "implementation_guide": "1. Establish an incident detection and classification process. 2. Define significance criteria. 3. Set up 24/7 notification channels. 4. Train teams on notification procedures. 5. Test the process regularly.",
+    "tools": [
+      "SIEM",
+      "Incident management platform",
+      "Secure notification portal",
+      "Encrypted communication channels"
+    ],
+    "timeline": "Immediate - within 24 hours of detection",
+    "article_reference": "Article 23(4)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-012",
+    "category": "Notification",
+    "obligation_name": "Incident notification within 72 hours",
+    "description": "Entities must submit a detailed incident notification within 72 hours of becoming aware of the significant incident, including an initial assessment of its severity and impact.",
+    "implementation_guide": "1. Conduct rapid assessment of incident impact. 2. Document technical and operational indicators. 3. Determine number of affected users/services. 4. Assess cross-border impact. 5. Submit notification via the designated channel.",
+    "tools": [
+      "Incident response platforms",
+      "Forensic tools",
+      "National CSIRT reporting portal",
+      "Documentation templates"
+    ],
+    "timeline": "Within 72 hours of becoming aware of the incident",
+    "article_reference": "Article 23(4)(b)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-013",
+    "category": "Notification",
+    "obligation_name": "Final incident report within one month",
+    "description": "Entities must submit a final report within one month of the incident notification, providing a detailed description of the incident, root cause analysis, mitigation measures applied, and cross-border impact if applicable.",
+    "implementation_guide": "1. Conduct in-depth forensic analysis. 2. Identify the root cause. 3. Document remediation measures. 4. Assess cross-border impact. 5. Provide recommendations to prevent recurrence.",
+    "tools": [
+      "Forensic tools (EnCase, FTK, Autopsy)",
+      "Reporting templates",
+      "GRC platforms",
+      "Root cause analysis tools"
+    ],
+    "timeline": "Within one month of the incident notification",
+    "article_reference": "Article 23(4)(d)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-014",
+    "category": "Governance",
+    "obligation_name": "Management body accountability",
+    "description": "Management bodies of essential and important entities must approve cybersecurity risk-management measures, oversee their implementation, and undergo cybersecurity training. They can be held personally liable for non-compliance.",
+    "implementation_guide": "1. Integrate cybersecurity into board-level governance. 2. Schedule regular cybersecurity briefings. 3. Ensure management training. 4. Document management decisions. 5. Establish reporting mechanisms.",
+    "tools": [
+      "GRC platforms (ServiceNow, RSA Archer, OneTrust)",
+      "Board reporting tools",
+      "Training platforms",
+      "Compliance dashboards"
+    ],
+    "timeline": "Immediate governance framework implementation",
+    "article_reference": "Article 20",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-015",
+    "category": "Asset management",
+    "obligation_name": "Information asset management and inventory",
+    "description": "Entities must maintain a complete and up-to-date inventory of all their information assets, including hardware, software, data, networks, and cloud services.",
+    "implementation_guide": "1. Conduct a complete IT asset inventory. 2. Classify assets by criticality. 3. Implement automated discovery tools. 4. Link asset inventory to risk management. 5. Review and update regularly.",
+    "tools": [
+      "ServiceNow CMDB",
+      "Lansweeper",
+      "Qualys Asset Inventory",
+      "Axonius",
+      "Snipe-IT"
+    ],
+    "timeline": "Initial inventory within 3 months, continuous updates",
+    "article_reference": "Article 21(2)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-016",
+    "category": "Network",
+    "obligation_name": "Network security and segmentation",
+    "description": "Entities must implement measures to secure their networks, including network segmentation to limit the spread of attacks and protect critical assets.",
+    "implementation_guide": "1. Map all networks and data flows. 2. Implement micro-segmentation. 3. Deploy next-generation firewalls. 4. Set up network intrusion detection. 5. Monitor traffic anomalies.",
+    "tools": [
+      "Palo Alto Networks",
+      "Fortinet",
+      "Cisco ISE",
+      "Illumio",
+      "Zscaler"
+    ],
+    "timeline": "Architecture within 6 months, full implementation within 12 months",
+    "article_reference": "Article 21(2)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-017",
+    "category": "Monitoring",
+    "obligation_name": "Security event monitoring and logging",
+    "description": "Entities must implement centralised logging and real-time monitoring of security events to detect threats and enable forensic analysis in case of incidents.",
+    "implementation_guide": "1. Deploy centralised log management (SIEM). 2. Define security monitoring use cases. 3. Establish alert and escalation rules. 4. Retain logs for the legally required period. 5. Correlate events for advanced detection.",
+    "tools": [
+      "Splunk",
+      "Microsoft Sentinel",
+      "Elastic SIEM",
+      "IBM QRadar",
+      "Wazuh"
+    ],
+    "timeline": "SIEM deployment within 6 months, initial use cases within 3 months",
+    "article_reference": "Article 21(2)(b)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-018",
+    "category": "Vulnerability management",
+    "obligation_name": "Patch and vulnerability management",
+    "description": "Entities must establish a systematic process for identifying, evaluating, and remediating vulnerabilities in their systems, including patch management and vulnerability management.",
+    "implementation_guide": "1. Conduct regular vulnerability scans. 2. Prioritise by CVSS score and business criticality. 3. Define SLAs for remediation. 4. Test patches before deployment. 5. Track remediation metrics.",
+    "tools": [
+      "Qualys VMDR",
+      "Tenable Nessus",
+      "Rapid7 InsightVM",
+      "Microsoft Defender VM",
+      "Patch management tools (WSUS, SCCM, Intune)"
+    ],
+    "timeline": "Scanning programme within 1 month, regular patching cycles",
+    "article_reference": "Article 21(2)(e)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-019",
+    "category": "Backup",
+    "obligation_name": "Backup and restoration policy",
+    "description": "Entities must implement a comprehensive backup strategy ensuring the availability and integrity of their critical data, with regular recovery testing.",
+    "implementation_guide": "1. Define the backup policy (3-2-1 strategy). 2. Implement automated backups. 3. Store backups offline or immutable. 4. Test restoration regularly. 5. Document RTOs and RPOs.",
+    "tools": [
+      "Veeam Backup",
+      "Commvault",
+      "Acronis",
+      "AWS Backup",
+      "Azure Backup"
+    ],
+    "timeline": "Strategy within 1 month, testing every quarter",
+    "article_reference": "Article 21(2)(c)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-020",
+    "category": "Physical security",
+    "obligation_name": "Physical and environmental security",
+    "description": "Entities must ensure the physical and environmental security of their critical network and information system infrastructure, including data centres, server rooms, and critical equipment.",
+    "implementation_guide": "1. Conduct a physical security risk assessment. 2. Implement physical access control systems. 3. Deploy surveillance and intrusion detection. 4. Protect against environmental risks (fire, flood, power). 5. Secure removable media and equipment.",
+    "tools": [
+      "Access control systems (HID, ASSA ABLOY)",
+      "CCTV",
+      "Environmental sensors",
+      "UPS and generators",
+      "Fire suppression systems"
+    ],
+    "timeline": "Assessment within 3 months, implementation within 12 months",
+    "article_reference": "Article 21(2)(a)(i)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-021",
+    "category": "Zero Trust",
+    "obligation_name": "Zero Trust security architecture",
+    "description": "Adoption of Zero Trust architecture principles to verify each access, minimise the attack surface, and implement the principle of least privilege, in line with NIS2 requirements for robust access control.",
+    "implementation_guide": "1. Map all critical data flows and assets. 2. Implement micro-segmentation. 3. Deploy identity-centric security. 4. Establish continuous verification. 5. Migrate towards a Zero Trust model progressively.",
+    "tools": [
+      "Zscaler Zero Trust Exchange",
+      "Microsoft Zero Trust",
+      "Palo Alto Prisma Access",
+      "Cloudflare Zero Trust",
+      "Google BeyondCorp"
+    ],
+    "timeline": "Strategy within 6 months, progressive deployment over 18 months",
+    "article_reference": "Article 21(2)(a)(j)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-022",
+    "category": "Testing",
+    "obligation_name": "Penetration testing and security exercises",
+    "description": "Entities must conduct regular penetration tests and security exercises to evaluate the effectiveness of their security measures and incident response capabilities.",
+    "implementation_guide": "1. Plan annual penetration tests. 2. Organise tabletop exercises every 6 months. 3. Conduct red team/blue team exercises. 4. Test incident response procedures. 5. Remediate identified findings.",
+    "tools": [
+      "Metasploit",
+      "Burp Suite Pro",
+      "Cobalt Strike",
+      "Kali Linux",
+      "Atomic Red Team",
+      "MITRE ATT&CK"
+    ],
+    "timeline": "Annual penetration tests, exercises every 6 months",
+    "article_reference": "Article 21(2)(f)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-023",
+    "category": "Data protection",
+    "obligation_name": "Data protection and privacy",
+    "description": "Entities must ensure the protection of personal and sensitive data in accordance with GDPR and NIS2, implementing appropriate technical and organisational measures to prevent data breaches.",
+    "implementation_guide": "1. Conduct a data protection impact assessment (DPIA). 2. Implement data classification. 3. Deploy data loss prevention (DLP) solutions. 4. Encrypt sensitive data. 5. Ensure NIS2/GDPR coordination.",
+    "tools": [
+      "OneTrust",
+      "BigID",
+      "Varonis",
+      "Microsoft Purview",
+      "Data Loss Prevention solutions"
+    ],
+    "timeline": "DPIA within 3 months, continuous controls",
+    "article_reference": "Articles 21 and 35",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-024",
+    "category": "Supply Chain",
+    "obligation_name": "Supplier and third-party risk management",
+    "description": "Entities must implement an enhanced third-party risk management programme covering assessment, monitoring, and management of cybersecurity risks posed by suppliers and service providers.",
+    "implementation_guide": "1. Establish a third-party risk management framework. 2. Conduct due diligence before onboarding. 3. Include security SLAs in contracts. 4. Conduct regular supplier audits. 5. Monitor suppliers' risk posture continuously.",
+    "tools": [
+      "SecurityScorecard",
+      "BitSight",
+      "Prevalent",
+      "OneTrust Third-Party Risk",
+      "ProcessUnity"
+    ],
+    "timeline": "Framework within 6 months, integration into all new contracts",
+    "article_reference": "Article 21(2)(d)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-025",
+    "category": "Cloud",
+    "obligation_name": "Cloud services and hybrid infrastructure security",
+    "description": "Entities must secure their cloud and hybrid infrastructure by implementing specific controls for multi-cloud environments, including identity management, configuration, and data protection.",
+    "implementation_guide": "1. Define a cloud security policy. 2. Implement CSPM (Cloud Security Posture Management). 3. Deploy cloud-native security tools. 4. Manage cloud identities and accesses. 5. Monitor and audit cloud configurations.",
+    "tools": [
+      "AWS Security Hub",
+      "Azure Security Center",
+      "Google Security Command Center",
+      "Prisma Cloud",
+      "Wiz",
+      "Lacework"
+    ],
+    "timeline": "Cloud security policy within 3 months, CSPM within 6 months",
+    "article_reference": "Article 21(2)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-026",
+    "category": "OT/ICS",
+    "obligation_name": "Industrial systems security (OT/ICS/SCADA)",
+    "description": "Entities operating industrial systems must implement specific measures to secure operational technology (OT), including IT/OT segmentation, protocol monitoring, and patch management adapted to industrial environments.",
+    "implementation_guide": "1. Conduct an OT asset inventory. 2. Segment IT and OT networks. 3. Deploy OT-specific monitoring solutions. 4. Implement secure remote access. 5. Train personnel on OT security.",
+    "tools": [
+      "Claroty",
+      "Nozomi Networks",
+      "Dragos",
+      "Fortinet OT",
+      "Tenable OT Security"
+    ],
+    "timeline": "OT assessment within 3 months, segmentation within 9 months",
+    "article_reference": "Article 21(2)(a)",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-obl-027",
+    "category": "Threat Intelligence",
+    "obligation_name": "Cyber threat information sharing",
+    "description": "Entities should participate in cyber threat information sharing to improve collective detection, prevention, and response to cybersecurity threats, in accordance with the information sharing framework established by NIS2.",
+    "implementation_guide": "1. Join sectoral ISACs/ISAOs. 2. Implement STIX/TAXII threat sharing standards. 3. Deploy a threat intelligence platform. 4. Share anonymised indicators of compromise. 5. Contribute to ENISA's threat landscape.",
+    "tools": [
+      "MISP",
+      "OpenCTI",
+      "ThreatConnect",
+      "Anomali",
+      "STIX/TAXII platforms"
+    ],
+    "timeline": "ISAC membership within 3 months, platform within 6 months",
+    "article_reference": "Article 29",
+    "type": "obligation",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-001",
+    "country": "France",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "ANSSI (Agence Nationale de la Sécurité des Systèmes d'Information)",
+    "transposition_status": "In progress - Bill on resilience of critical infrastructure and strengthening cybersecurity",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "ANSSI will be the national competent authority. The French bill provides extended supervisory and sanctioning powers.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-002",
+    "country": "Germany",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "BSI (Bundesamt für Sicherheit in der Informationstechnik)",
+    "transposition_status": "In progress - NIS2 Implementation and Cybersecurity Strengthening Act (NIS2UmsuCG)",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "The BSI will see its powers significantly expanded. Germany anticipates approximately 30,000 entities to be affected.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-003",
+    "country": "Belgium",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "CCB (Centre for Cybersecurity Belgium)",
+    "transposition_status": "Adopted - Law of 26 April 2024",
+    "transposition_date": "2024-04-26",
+    "additional_info": "Belgium was among the first Member States to transpose NIS2. The CCB has broad supervisory and sanctioning powers.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-004",
+    "country": "Netherlands",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "NCSC (Nationaal Cyber Security Centrum) and sector-specific regulators",
+    "transposition_status": "In progress - Cybersecurity Act (Cyberbeveiligingswet)",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "The Netherlands plans a multi-sector regulatory approach with the NCSC as the central coordinator.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-005",
+    "country": "Italy",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "ACN (Agenzia per la Cybersicurezza Nazionale)",
+    "transposition_status": "Adopted - Legislative Decree No. 138 of 4 September 2024",
+    "transposition_date": "2024-10-16",
+    "additional_info": "Italy transposed NIS2 close to the deadline. The ACN has broad supervisory powers and may impose progressive sanctions.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-006",
+    "country": "Spain",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "CCN-CERT (Centro Criptológico Nacional) and INCIBE",
+    "transposition_status": "In progress - draft bill in development",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Spain is developing its transposition with shared responsibilities between the CCN-CERT for the public sector and INCIBE for the private sector.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-007",
+    "country": "Poland",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "NASK and relevant sector-specific authorities",
+    "transposition_status": "In progress - amendment to the National Cybersecurity System Act",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Poland is revising its National Cybersecurity System Act to incorporate NIS2 requirements with extended sector coverage.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-008",
+    "country": "Sweden",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "MSB (Myndigheten för samhällsskydd och beredskap)",
+    "transposition_status": "In progress - Cybersecurity Act draft under consideration",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Sweden is developing its transposition based on MSB recommendations with a multi-authority approach.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-009",
+    "country": "Portugal",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "CNCS (Centro Nacional de Cibersegurança)",
+    "transposition_status": "In progress - Legal Framework for Cyberspace Security revision",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Portugal is revising its existing cybersecurity legal framework to incorporate NIS2 with extended CNCS powers.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-010",
+    "country": "Austria",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "BMI (Bundesministerium für Inneres) - Cybersecurity division",
+    "transposition_status": "In progress - NISG 2024 (Network and Information System Security Act)",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Austria is developing NISG 2024 to replace its existing NIS act with expanded scope and enhanced enforcement mechanisms.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-011",
+    "country": "Ireland",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "NCSC Ireland (National Cyber Security Centre)",
+    "transposition_status": "In progress - NIS2 transposition bill",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Ireland is developing its transposition legislation. Given the presence of many major tech companies, Irish implementation will have significant impact.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-012",
+    "country": "Croatia",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "SOA (Security and Intelligence Agency) - Cybersecurity division",
+    "transposition_status": "Adopted - Cybersecurity Act (October 2024)",
+    "transposition_date": "2024-10-15",
+    "additional_info": "Croatia was among the first countries to transpose NIS2, adopting its Cybersecurity Act just before the deadline.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-013",
+    "country": "Hungary",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "SZTFH (Szabályozott Tevékenységek Felügyeleti Hatósága)",
+    "transposition_status": "Adopted - Act of 2024 on cybersecurity certification and supervision",
+    "transposition_date": "2024-05-29",
+    "additional_info": "Hungary was one of the first EU countries to transpose NIS2 through its cybersecurity certification and supervision act.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-014",
+    "country": "Latvia",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "CERT.LV and MoD (Ministry of Defence)",
+    "transposition_status": "In progress - National Cybersecurity Law amendment",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Latvia is revising its national cybersecurity law to incorporate NIS2 requirements, leveraging its existing CERT.LV capabilities.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-015",
+    "country": "Finland",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "Traficom (Finnish Transport and Communications Agency)",
+    "transposition_status": "In progress - Cybersecurity Act (Kyberturvallisuuslaki)",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Finland is developing its transposition under the leadership of Traficom with a sector-specific supervisory approach.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-san-016",
+    "country": "Luxembourg",
+    "max_fine_essential": "EUR 10,000,000 or 2% of global annual turnover (whichever is higher)",
+    "max_fine_important": "EUR 7,000,000 or 1.4% of global annual turnover (whichever is higher)",
+    "national_authority": "ILR (Institut Luxembourgeois de Régulation) and CSSF",
+    "transposition_status": "In progress - NIS2 bill under parliamentary review",
+    "transposition_date": "2025 (expected)",
+    "additional_info": "Luxembourg is developing its transposition with specific attention to the financial sector given its importance in the country's economy.",
+    "type": "sanction",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-001",
+    "date": "2020-12-16",
+    "milestone": "European Commission proposal",
+    "description": "The European Commission publishes its proposal for the NIS2 Directive, aiming to replace the NIS1 Directive of 2016 to strengthen cybersecurity across the EU in response to increasing cyber threats.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-002",
+    "date": "2022-05-13",
+    "milestone": "Political agreement between Parliament and Council",
+    "description": "The European Parliament and the Council of the EU reach a provisional political agreement on the text of the NIS2 Directive, defining the key parameters of the new cybersecurity framework.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-003",
+    "date": "2022-11-10",
+    "milestone": "Adoption by the European Parliament",
+    "description": "The European Parliament formally adopts the NIS2 Directive by a large majority, confirming the political will to strengthen cybersecurity in the EU.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-004",
+    "date": "2022-11-28",
+    "milestone": "Adoption by the Council of the EU",
+    "description": "The Council of the European Union formally adopts the NIS2 Directive, completing the EU legislative process.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-005",
+    "date": "2022-12-27",
+    "milestone": "Publication in the Official Journal of the EU",
+    "description": "Directive (EU) 2022/2555 (NIS2) is published in the Official Journal of the European Union, marking the start of the transposition period for Member States.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-006",
+    "date": "2023-01-16",
+    "milestone": "Entry into force of the NIS2 Directive",
+    "description": "The NIS2 Directive enters into force on the twentieth day following its publication in the Official Journal, beginning the 21-month transposition period.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-007",
+    "date": "2024-10-17",
+    "milestone": "Deadline for transposition into national law",
+    "description": "Member States must have adopted and published the national laws, regulations, and administrative provisions necessary to comply with the NIS2 Directive by this date.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-008",
+    "date": "2024-10-18",
+    "milestone": "Application of the Directive and repeal of NIS1",
+    "description": "Member States begin applying their NIS2 national measures. Directive (EU) 2016/1148 (NIS1) is repealed and replaced by NIS2.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-009",
+    "date": "2025-04-17",
+    "milestone": "List of essential and important entities",
+    "description": "Member States must establish and submit to the Commission the list of essential and important entities, as well as entities providing domain name registration services.",
+    "status": "in_progress",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-010",
+    "date": "2025-10-17",
+    "milestone": "Commission report on the Cooperation Group and CSIRTs network",
+    "description": "The Commission must submit a report to the European Parliament and the Council on the functioning of the Cooperation Group and the CSIRTs network.",
+    "status": "upcoming",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-011",
+    "date": "2025-12-31",
+    "milestone": "First incident reports and operational compliance",
+    "description": "Most Member States expect full operational compliance of covered entities, with the first significant incident reports submitted under the NIS2 framework.",
+    "status": "upcoming",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-012",
+    "date": "2027-10-17",
+    "milestone": "Review of the Directive by the Commission",
+    "description": "The European Commission must review the functioning of the NIS2 Directive and submit a report to the European Parliament and the Council, with possible proposals for revision.",
+    "status": "upcoming",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-013",
+    "date": "2024-01-01",
+    "milestone": "Start of transposition work in Member States",
+    "description": "Most Member States begin their legislative work to transpose NIS2 into national law, with public consultations and draft bill publications.",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-tl-014",
+    "date": "2024-10-17",
+    "milestone": "Publication by the Commission of implementing acts on technical requirements",
+    "description": "The Commission publishes implementing acts specifying the technical and methodological requirements of cybersecurity risk-management measures for specific entity types (DNS, cloud, etc.).",
+    "status": "completed",
+    "type": "timeline",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-001",
+    "category": "General",
+    "question": "What is the NIS2 Directive?",
+    "answer": "The NIS2 Directive (Directive (EU) 2022/2555) is the European cybersecurity legislation that replaces the NIS1 Directive of 2016. It aims to establish a high common level of cybersecurity across the European Union. NIS2 significantly expands the scope, strengthens security requirements, harmonises sanctions, and improves cooperation between Member States. It was adopted on 14 December 2022 and was to be transposed into national law by Member States before 17 October 2024.",
+    "difficulty": "beginner",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-002",
+    "category": "Scope",
+    "question": "What are the main differences between NIS1 and NIS2?",
+    "answer": "The main differences include: 1) Extended scope - NIS2 covers 18 sectors vs 7 for NIS1. 2) Entity classification - NIS2 introduces 'essential' and 'important' categories vs NIS1's 'OES' and 'DSP'. 3) Harmonised sanctions - NIS2 sets maximum fines (EUR 10M/2% turnover for essential entities). 4) Management accountability - personal liability of management bodies. 5) Strengthened obligations - 10 minimum security measures. 6) Faster notification - 24h for early warning vs 72h under NIS1. 7) Supply chain - new supply chain security requirements. 8) EU cooperation - creation of EU-CyCLONe.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-003",
+    "category": "Scope",
+    "question": "How do I know if my organisation is covered by NIS2?",
+    "answer": "Your organisation is covered by NIS2 if: 1) It operates in one of the 18 listed sectors (11 highly critical in Annex I, 7 other critical in Annex II). 2) It is at least a medium-sized enterprise (50+ employees or EUR 10M+ turnover). 3) Regardless of size, certain entities are automatically included: public electronic communications network providers, trust service providers, TLD name registries, DNS service providers, and sole providers of a critical service. 4) Member States may also include additional entities based on national assessments.",
+    "difficulty": "beginner",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-004",
+    "category": "Classification",
+    "question": "What is the difference between an essential entity and an important entity?",
+    "answer": "Essential entities are: large enterprises in Annex I sectors (energy, transport, banking, health, water, digital infrastructure, ICT management, public administration, space), qualified trust service providers, TLD name registries, DNS service providers, and public electronic communications network providers. Important entities are: medium and large enterprises in Annex II sectors (postal, waste, chemicals, food, manufacturing, digital providers, research) as well as medium-sized Annex I entities. Essential entities are subject to proactive (ex ante) supervision, while important entities undergo reactive (ex post) supervision.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-005",
+    "category": "Obligations",
+    "question": "What are the 10 minimum risk management measures required by NIS2?",
+    "answer": "Article 21(2) requires the following 10 minimum measures: a) Risk analysis and information system security policies; b) Incident handling; c) Business continuity, backup management, and disaster recovery; d) Supply chain security; e) Security in acquisition, development, and maintenance of systems, including vulnerability handling; f) Policies for assessing effectiveness of risk management measures; g) Basic cyber hygiene practices and cybersecurity training; h) Policies on cryptography and encryption; i) Human resources security, access control, and asset management; j) Multi-factor authentication, secured communications, and emergency communication systems.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-006",
+    "category": "Notification",
+    "question": "How does the NIS2 incident reporting process work?",
+    "answer": "The NIS2 incident reporting process has 4 stages: 1) Early warning within 24 hours: initial notification to the CSIRT/competent authority indicating whether the incident is suspected to be caused by unlawful or malicious acts. 2) Incident notification within 72 hours: update with initial assessment, severity, impact, and indicators of compromise. 3) Intermediate report: upon request of the CSIRT or competent authority. 4) Final report within one month: detailed description, root cause analysis, mitigation measures, and cross-border impact. For ongoing incidents, an intermediate report is required one month after, with a final report within one month of resolution.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-007",
+    "category": "Sanctions",
+    "question": "What sanctions are provided for under NIS2?",
+    "answer": "NIS2 provides for significant sanctions: For essential entities: administrative fines up to EUR 10,000,000 or 2% of total worldwide annual turnover (whichever is higher). For important entities: fines up to EUR 7,000,000 or 1.4% of total worldwide annual turnover. Additionally: personal liability of management bodies, possible temporary prohibition from exercising management functions, mandatory publication of non-compliance, binding corrective instructions, on-site inspections, and mandatory security audits. Member States may add further sanctions in their national transpositions.",
+    "difficulty": "beginner",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-008",
+    "category": "Governance",
+    "question": "What is the responsibility of management under NIS2?",
+    "answer": "Under Article 20, management bodies have enhanced responsibilities: 1) They must approve cybersecurity risk-management measures. 2) They must oversee their implementation. 3) They can be held personally liable for non-compliance. 4) They must undergo specific cybersecurity training and encourage similar training for employees. 5) Non-compliance may result in temporary suspension from management functions. This represents a major change from NIS1, making cybersecurity a board-level responsibility rather than purely technical.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-009",
+    "category": "Supply Chain",
+    "question": "How does NIS2 address supply chain security?",
+    "answer": "NIS2 makes supply chain security a major requirement: 1) Article 21(2)(d) requires entities to assess the cybersecurity of their direct suppliers and service providers. 2) Factors to consider include: security practices of suppliers, quality of products and services, coordinated vulnerability disclosure results. 3) Article 22 provides for EU-level coordinated risk assessments of critical supply chains. 4) Entities must include cybersecurity clauses in contracts with suppliers. 5) Continuous monitoring of supplier security posture is required. This approach addresses systemic risks like SolarWinds or Log4j.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-010",
+    "category": "Transposition",
+    "question": "What is the status of NIS2 transposition in Member States?",
+    "answer": "As of early 2025, the transposition status varies significantly: Already transposed: Belgium (April 2024), Hungary (May 2024), Croatia (October 2024), Italy (October 2024), and a few others. In progress: France, Germany, Netherlands, Spain, Poland, and most other Member States are still developing their transposition legislation. The European Commission has initiated infringement proceedings against several Member States that missed the 17 October 2024 deadline. Most remaining countries are expected to complete transposition in 2025.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-011",
+    "category": "Technical",
+    "question": "Is multi-factor authentication (MFA) mandatory under NIS2?",
+    "answer": "Yes, Article 21(2)(j) explicitly requires the use of multi-factor authentication or continuous authentication solutions. Entities must implement MFA for: access to critical systems, remote access, privileged accounts, and sensitive data access. Acceptable MFA solutions include hardware tokens (YubiKey, FIDO2), mobile authenticator apps, smart cards, and biometric solutions. SMS-based authentication is considered less secure but may be accepted as a temporary measure. Continuous authentication based on contextual risk analysis is also encouraged.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-012",
+    "category": "Technical",
+    "question": "How does NIS2 interact with the GDPR?",
+    "answer": "NIS2 and GDPR are complementary: 1) Article 35 of NIS2 addresses incidents involving personal data breaches. 2) When a NIS2 incident involves a personal data breach, the GDPR supervisory authority must be informed. 3) The NIS2 competent authority may defer to the GDPR authority for data protection aspects. 4) There are no double sanctions for the same infringement. 5) Notification timelines differ: NIS2 requires 24h early warning vs GDPR's 72h notification. 6) Entities must coordinate their NIS2 and GDPR incident response processes. 7) Both regulations require appropriate technical and organisational measures.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-013",
+    "category": "Technical",
+    "question": "What frameworks and standards are recommended for NIS2 compliance?",
+    "answer": "Key recommended standards include: 1) ISO/IEC 27001: information security management (most widely referenced). 2) ISO/IEC 27002: security controls guide. 3) NIST Cybersecurity Framework (CSF): risk management framework. 4) ENISA guidelines: sector-specific guidance. 5) IEC 62443: for industrial systems (OT/ICS). 6) ISO 22301: business continuity management. 7) EBIOS Risk Manager: risk analysis method (especially used in France). 8) CIS Controls: practical security measures. 9) MITRE ATT&CK: for threat analysis. 10) SOC 2: for service providers. Article 25 specifically encourages the use of European and international standards.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-014",
+    "category": "General",
+    "question": "What is the NIS2 Commission Implementing Regulation?",
+    "answer": "Commission Implementing Regulation (EU) 2024/2690 of 17 October 2024 specifies the technical and methodological requirements of cybersecurity risk-management measures and further specifies the cases in which an incident is considered significant for certain types of entities (DNS service providers, TLD name registries, cloud computing, data centres, CDNs, managed service providers, online marketplaces, search engines, social networking platforms). It provides detailed requirements for each of the 10 Article 21(2) measures for these specific entity types.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-015",
+    "category": "General",
+    "question": "How does NIS2 interact with DORA?",
+    "answer": "NIS2 and DORA (Digital Operational Resilience Act) are complementary: 1) DORA applies specifically to the financial sector (banks, insurers, investment firms, etc.). 2) Under Article 4, DORA is considered a sector-specific act (lex specialis) that takes precedence over NIS2 for covered financial entities. 3) DORA imposes stricter requirements in some areas (e.g., ICT third-party risk management, advanced penetration testing). 4) Financial entities covered by DORA are not subject to NIS2's Articles 21 and 23 provisions. 5) However, NIS2 cooperation mechanisms remain applicable. 6) DORA has been in application since 17 January 2025.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-016",
+    "category": "Compliance",
+    "question": "What are the key steps to achieve NIS2 compliance?",
+    "answer": "Key compliance steps include: 1) Assessment - determine if your organisation falls under NIS2 scope and whether it's essential or important. 2) Gap analysis - evaluate your current posture against NIS2's 10 minimum measures. 3) Risk management - implement an all-hazards approach risk analysis methodology. 4) Technical measures - deploy required security controls (MFA, encryption, monitoring). 5) Processes - establish incident response, business continuity, and supply chain management procedures. 6) Governance - involve management, implement training programmes. 7) Notification - set up incident notification capabilities (24h/72h/1 month). 8) Documentation - maintain compliance evidence. 9) Testing - conduct regular audits and penetration testing. 10) Continuous improvement - update and adapt measures regularly.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-017",
+    "category": "Scope",
+    "question": "Are SMEs covered by NIS2?",
+    "answer": "In principle, NIS2 targets medium-sized and large enterprises. However, SMEs may be covered in the following cases: 1) If they are the sole provider of a service essential for maintaining critical social or economic activities. 2) If a disruption to their service could have a significant impact on public safety or health. 3) Trust service providers, TLD name registries, and DNS service providers are included regardless of size. 4) Public electronic communications network providers are included regardless of size. 5) Member States may designate additional entities regardless of their size. SMEs outside these criteria should still follow NIS2 best practices proactively.",
+    "difficulty": "beginner",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-018",
+    "category": "Cooperation",
+    "question": "What is ENISA's role under NIS2?",
+    "answer": "ENISA (European Union Agency for Cybersecurity) has multiple roles under NIS2: 1) Secretariat of the CSIRTs network and EU-CyCLONe. 2) Development and maintenance of the European vulnerability database. 3) Development of technical guidelines and reference documents. 4) Support for the Cooperation Group. 5) Maintenance of the registry of specific digital infrastructure entities. 6) Biennial publication of the European cybersecurity threat landscape report. 7) Support for peer reviews between Member States. 8) Organisation of cybersecurity exercises. 9) Development of guidelines on technical areas and standards.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-019",
+    "category": "Technical",
+    "question": "What is a significant incident under NIS2?",
+    "answer": "Under Article 23(3), an incident is considered significant if: 1) It has caused or is capable of causing severe operational disruption of services or financial loss to the concerned entity. 2) It has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage. The implementing regulation further specifies significance criteria for certain entity types, including: number of affected users (thresholds vary by sector), duration of service disruption, geographic extent of impact, financial losses, and data compromise. Near misses that could have caused significant damage may also need to be reported.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-020",
+    "category": "Technical",
+    "question": "How to set up a NIS2-compliant SOC?",
+    "answer": "Setting up a NIS2-compliant SOC involves: 1) SIEM deployment: centralised log collection and correlation (Splunk, Sentinel, QRadar). 2) 24/7 monitoring: detection and response teams (internal or managed SOC). 3) Use cases: specific rules covering the 10 NIS2 measures. 4) Incident response: playbooks aligned with NIS2 notification timelines. 5) Threat intelligence: integration of CTI feeds and MITRE ATT&CK. 6) Compliance: dashboards for NIS2 reporting. 7) Team: qualified analysts (tiers 1-3). 8) Processes: documented procedures for each incident type. Budget: typically between EUR 500,000 and EUR 2 million annually for a mid-sized SOC, or EUR 100,000 to EUR 500,000 for a managed SOC service.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-021",
+    "category": "Compliance",
+    "question": "What budget should be expected for NIS2 compliance?",
+    "answer": "The NIS2 compliance budget varies significantly based on organisation size: Small entities (50-249 employees): EUR 200,000 to EUR 500,000 initially, then EUR 100,000 to EUR 200,000 annually for maintenance. Medium entities (250-999 employees): EUR 500,000 to EUR 2 million initially, then EUR 200,000 to EUR 500,000 annually. Large entities (1000+): EUR 2 million to EUR 10 million initially, then EUR 500,000 to EUR 2 million annually. Key cost items include: security tools (30-40%), consultants and audits (20-25%), training (10-15%), additional staff (25-30%). These estimates exclude pre-existing security investments. The European Commission estimated an average cost increase of 22% in cybersecurity spending for newly in-scope entities.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-022",
+    "category": "Scope",
+    "question": "Does NIS2 apply to public administrations?",
+    "answer": "Yes, NIS2 includes central government entities as essential entities in Annex I. However: 1) Member States may decide to include regional and local government entities. 2) Entities engaged in national security, public safety, defence, or law enforcement are excluded. 3) The judiciary, parliaments, and central banks may also be excluded. 4) Public administration entities must implement the same risk management and notification requirements as private sector essential entities. 5) Member States have discretion in defining the exact scope within their public sector. This represents a significant extension from NIS1, which did not explicitly cover public administration.",
+    "difficulty": "beginner",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-023",
+    "category": "Cooperation",
+    "question": "What is EU-CyCLONe?",
+    "answer": "EU-CyCLONe (European Cyber Crises Liaison Organisation Network) is a new body created by NIS2 (Article 16) for: 1) Coordinated management of large-scale cybersecurity incidents and crises at the operational level. 2) Regular exchange of relevant information between Member States and EU institutions. 3) Coordination with the CSIRTs network for technical matters. 4) Assessment of the consequences and impact of large-scale incidents. 5) Acting as an intermediary between the technical level (CSIRTs) and the political level (Council). It is composed of representatives of Member States' cyber crisis management authorities and the Commission. EU-CyCLONe strengthens EU preparedness for large-scale cross-border cyber events.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-024",
+    "category": "Technical",
+    "question": "How to manage coordinated vulnerability disclosure under NIS2?",
+    "answer": "Coordinated vulnerability disclosure under NIS2 involves: 1) Establishing a national CVD policy (Article 12). 2) CSIRTs act as trusted intermediaries between researchers and vendors. 3) ENISA develops and maintains the European vulnerability database. 4) Security researchers can report vulnerabilities to CSIRTs or directly to vendors. 5) CSIRTs coordinate disclosure timelines with vendors. 6) Information on remediated vulnerabilities is added to the European database. 7) Entities should establish their own vulnerability disclosure policies. 8) Cooperation between CSIRTs at EU level for vulnerabilities affecting multiple vendors. This framework aims to encourage responsible security research while ensuring rapid vulnerability remediation.",
+    "difficulty": "advanced",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-025",
+    "category": "Compliance",
+    "question": "How does NIS2 impact supplier contracts?",
+    "answer": "NIS2 significantly impacts supplier contracts: 1) Cybersecurity clauses are mandatory in contracts with critical suppliers. 2) Contracts must include: security requirements, audit and monitoring rights, incident notification obligations, supply chain requirements. 3) SLAs must integrate cybersecurity performance indicators. 4) Right to audit supplier cybersecurity practices. 5) Immediate notification clauses in case of security incidents. 6) Contractual requirements for supplier employees' training and awareness. 7) Data protection and encryption clauses. 8) Exit clauses providing for data reversibility and secure deletion. 9) Force majeure provisions adapted to cyber events. 10) Periodic contract reviews to incorporate evolving NIS2 requirements.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-026",
+    "category": "General",
+    "question": "What is the CER Directive and how is it related to NIS2?",
+    "answer": "The CER Directive (Critical Entities Resilience - Directive (EU) 2022/2557) is the companion directive to NIS2, adopted on the same day. Differences and links: 1) CER focuses on physical resilience of critical entities, while NIS2 covers cybersecurity. 2) CER covers 11 sectors (similar to NIS2's essential sectors). 3) CER-designated critical entities are automatically considered essential entities under NIS2. 4) Both directives share some definitions and cooperation mechanisms. 5) Member States must ensure coordination between NIS2 and CER competent authorities. 6) CER also had to be transposed by 17 October 2024. 7) Together, they form a comprehensive framework for the resilience of critical infrastructures in the EU.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "en-qa-027",
+    "category": "Compliance",
+    "question": "Is ISO 27001 certification sufficient for NIS2 compliance?",
+    "answer": "ISO 27001 certification is a solid foundation but is not sufficient on its own for NIS2 compliance: 1) ISO 27001 covers many NIS2 requirements (risk management, security policies, access control, incident management). 2) However, NIS2 adds specific requirements not covered by ISO 27001: mandatory incident notification (24h/72h/1 month), management body personal liability, supply chain security with specific obligations, mandatory cooperation with authorities, specific requirements for each sector. 3) Organisations should use ISO 27001 as a foundation and supplement it with NIS2 gap analysis. 4) The Implementing Regulation references ISO 27001 as a relevant standard but does not consider it sufficient on its own. 5) A combined ISO 27001 + NIS2 gap analysis approach is recommended.",
+    "difficulty": "intermediate",
+    "type": "qa",
+    "language": "en",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2555"
+  }
+]
