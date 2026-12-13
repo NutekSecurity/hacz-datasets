@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HACKZ Datasets — Cybersecurity Knowledge Browser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">⚔ HACKZ <span>Datasets</span></h1>
+      <p class="tagline">Red Team · Blue Team · General Security Knowledge</p>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Fuzzy search datasets and entries…" autocomplete="off" spellcheck="false" />
+        <span class="search-hint" id="search-stats"></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab tab-red" data-cat="red_team">🔴 Red Team</button>
+    <button class="tab tab-blue" data-cat="blue_team">🔵 Blue Team</button>
+    <button class="tab tab-general" data-cat="general">🧠 General</button>
+  </nav>
+
+  <main>
+    <section id="dataset-view" class="view active">
+      <div id="dataset-grid" class="grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <p>No datasets match your search.</p>
+      </div>
+    </section>
+
+    <section id="item-view" class="view">
+      <button id="back-btn" class="back-btn">← Back to datasets</button>
+      <div class="item-header">
+        <h2 id="item-title"></h2>
+        <p id="item-desc" class="item-desc"></p>
+        <a id="item-folder-link" class="folder-link" target="_blank" rel="noopener">📁 Open source folder</a>
+      </div>
+      <input id="item-search" type="search" placeholder="Search within this dataset…" autocomplete="off" />
+      <div id="item-list" class="item-list"></div>
+      <button id="load-more" class="load-more hidden">Load more</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-stats"></span>
+    <span class="footer-note">Rebuild with <code>python3 build.py</code> to pick up new datasets.</span>
+  </footer>
+
+  <script src="fuse.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
