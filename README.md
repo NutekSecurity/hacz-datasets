@@ -169,7 +169,16 @@ The script will:
 
 ## 📝 License
 
-Individual datasets may have their own licenses. Check each dataset's folder for details.
+This project is licensed under a **Personal Use License** — free for personal, non-commercial use.
+
+- ✅ Personal projects, learning, research
+- ❌ Commercial products or services
+
+**Copyright © 2026 Szymon Bronisław Błaszczyński**
+
+See [LICENSE.md](LICENSE.md) for full terms, including commercial licensing options.
+
+*Note: Individual datasets may have their own licenses. Check each dataset's folder for specific terms.*
 
 ## 🤝 Contributing
 
