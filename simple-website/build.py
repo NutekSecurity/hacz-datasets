@@ -11,6 +11,10 @@ Re-run `python3 build.py` whenever new datasets are added to the repo.
 Manual category tweaks go in simple-website/classification_overrides.json
 (keyed by folder name) and survive rebuilds.
 
+Git submodule handling: before processing datasets, checks if any submodules
+are uninitialized (empty folders) and auto-initializes them via
+`git submodule update --init`. Pass --no-submodule-init to skip this check.
+
 Git LFS handling: before parsing a dataset folder, any Git LFS pointer
 files ("version https://git-lfs..." placeholders) are materialized by
 fetching from the dataset's HuggingFace repo. Author detection is fully
@@ -151,6 +155,65 @@ def is_lfs_pointer(path):
             head = f.read(120)
         return head.startswith(b"version https://git-lfs")
     except Exception:
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Git submodule auto-initialization
+# ---------------------------------------------------------------------------
+
+def check_submodules():
+    """Check if submodules are initialized. Returns list of uninitialized paths."""
+    gitmodules = ROOT / ".gitmodules"
+    if not gitmodules.exists():
+        return []
+    
+    # Parse .gitmodules to get submodule paths
+    uninitialized = []
+    try:
+        with gitmodules.open() as f:
+            current_path = None
+            for line in f:
+                line = line.strip()
+                if line.startswith("[submodule"):
+                    # Extract path from next line
+                    pass
+                elif line.startswith("path"):
+                    current_path = line.split("=", 1)[1].strip().strip('"')
+                    folder = ROOT / current_path
+                    # Check if folder exists and has content
+                    if not folder.exists() or not any(folder.iterdir()):
+                        uninitialized.append(current_path)
+    except Exception:
+        return []
+    
+    return uninitialized
+
+
+def init_submodules(paths=None):
+    """Initialize git submodules. If paths is None, initialize all."""
+    try:
+        if paths:
+            for path in paths:
+                print(f"[submodule] Initializing {path} ...")
+                r = subprocess.run(
+                    ["git", "submodule", "update", "--init", path],
+                    cwd=ROOT, capture_output=True, timeout=300
+                )
+                if r.returncode != 0:
+                    print(f"[submodule] Failed to initialize {path}")
+        else:
+            print("[submodule] Initializing all submodules ...")
+            r = subprocess.run(
+                ["git", "submodule", "update", "--init", "--recursive"],
+                cwd=ROOT, capture_output=True, timeout=600
+            )
+            if r.returncode != 0:
+                print(f"[submodule] Failed: {r.stderr.decode()}")
+                return False
+        return True
+    except Exception as e:
+        print(f"[submodule] Error: {e}")
         return False
 
 
@@ -517,7 +580,22 @@ def main():
     parser.add_argument("--no-lfs-repair",
                         action="store_true",
                         help="skip auto-downloading Git LFS pointer files")
+    parser.add_argument("--no-submodule-init",
+                        action="store_true",
+                        help="skip auto-initializing git submodules")
     args = parser.parse_args()
+
+    # Check for uninitialized submodules and offer to fix them
+    if not args.no_submodule_init:
+        uninitialized = check_submodules()
+        if uninitialized:
+            print(f"[submodule] Found {len(uninitialized)} uninitialized submodule(s)")
+            print("[submodule] Run 'git submodule update --init --recursive' to populate them")
+            print("[submodule] Or use --no-submodule-init to skip this check")
+            if init_submodules():
+                print("[submodule] All submodules initialized")
+            else:
+                print("[submodule] WARNING: Some submodules failed to initialize")
 
     if not args.no_lfs_repair and not git_lfs_available():
         print("[lfs] git-lfs not available - pointer files will be skipped "

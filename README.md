@@ -44,12 +44,16 @@ The `simple-website/` folder contains a web browser for exploring all datasets.
 ### How It Works
 
 1. **`build.py`** scans all dataset folders in the root directory
-2. Reads `.jsonl`, `.json`, `.csv`, and `.txt` files
-3. Converts each record into a searchable item
-4. Generates `data/datasets.json` (single JSON file with all datasets)
-5. **`app.js`** loads the JSON and builds a Fuse.js index
-6. Search queries run against a **flat item index** (all items from all datasets)
-7. Results are rendered with match highlighting and pagination
+2. **Auto-initializes submodules** if any are uninitialized (empty folders)
+3. Reads `.jsonl`, `.json`, `.csv`, and `.txt` files
+4. Repairs Git LFS pointer files by fetching from Hugging Face
+5. Converts each record into a searchable item
+6. Generates `data/datasets.json` (single JSON file with all datasets)
+7. **`app.js`** loads the JSON and builds a Fuse.js index
+8. Search queries run against a **flat item index** (all items from all datasets)
+9. Results are rendered with match highlighting and pagination
+
+**Submodule handling:** On a fresh clone, 30 dataset folders are Git submodules pointing to Hugging Face repos. `build.py` automatically detects and initializes them. To skip this check: `python3 build.py --no-submodule-init`
 
 ### Running the Website
 
@@ -63,6 +67,7 @@ sh run.sh
 The `run.sh` script automatically:
 - Creates a Python virtual environment on first run
 - Installs dependencies (pandas, pyarrow)
+- **Auto-initializes submodules** if any are uninitialized
 - Builds the dataset index if needed
 - Starts the server
 
@@ -154,10 +159,13 @@ python3 build.py
 ```
 
 The script will:
+- **Auto-initialize submodules** if any are uninitialized (empty folders)
 - Scan all dataset folders
 - Repair Git LFS pointers if needed
 - Generate `data/datasets.json`
 - Print statistics
+
+**Skip submodule check:** Use `python3 build.py --no-submodule-init` if you want to skip the automatic submodule initialization.
 
 ## 📝 License
 
