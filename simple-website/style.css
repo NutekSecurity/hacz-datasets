@@ -10,6 +10,7 @@
   --blue: #388bfd;
   --green: #3fb950;
   --radius: 10px;
+  --highlight-bg: rgba(88, 166, 255, 0.35);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -187,16 +188,7 @@ main {
 }
 .back-btn:hover { color: var(--text); border-color: var(--text-dim); }
 
-.folder-link {
-  display: inline-block;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 0.9rem;
-  border: 1px solid var(--border);
-  padding: 8px 14px;
-  border-radius: 8px;
-}
-.folder-link:hover { border-color: var(--accent); }
+
 
 #item-search { margin-bottom: 16px; }
 
@@ -289,10 +281,16 @@ main {
 .load-more:hover { border-color: var(--accent); }
 
 mark {
-  background: rgba(88, 166, 255, 0.35);
+  background: var(--highlight-bg);
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;
+}
+
+/* Also style mark in card descriptions */
+.card-desc mark {
+  /* Ensure highlights in dataset cards are visible */
+  font-weight: 400;
 }
 
 .site-footer {

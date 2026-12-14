@@ -1,4 +1,4 @@
-/* HACKZ Datasets browser — vanilla JS + Fuse.js, no build step. */
+/* HACZ Datasets browser — vanilla JS + Fuse.js, no build step. */
 "use strict";
 
 const state = {
@@ -15,12 +15,12 @@ const els = {
   tabs: document.getElementById("tabs"),
   grid: document.getElementById("dataset-grid"),
   empty: document.getElementById("empty-state"),
+  searchLoadMore: document.getElementById("search-load-more"),
   datasetView: document.getElementById("dataset-view"),
   itemView: document.getElementById("item-view"),
   back: document.getElementById("back-btn"),
   itemTitle: document.getElementById("item-title"),
   itemDesc: document.getElementById("item-desc"),
-  itemFolderLink: document.getElementById("item-folder-link"),
   itemList: document.getElementById("item-list"),
   itemSearch: document.getElementById("item-search"),
   loadMore: document.getElementById("load-more"),
@@ -147,62 +147,60 @@ function remapFtRanges(it, ranges) {
   return out;
 }
 
-/* ---------- dataset-level search ---------- */
+/* ---------- flat item search ---------- */
 
-// Per-dataset haystack: name + description + item texts, lowercased once.
-// Capped to keep the Fuse index and per-keystroke scoring bounded.
-const DATASET_HAYSTACK_CAP = 150000;
-
-function datasetHaystack(d) {
-  if (d._haystack !== undefined) return d._haystack;
-  let joined = [d.name || "", d.description || ""].join(" ");
-  for (const it of d.items || []) {
-    if (joined.length >= DATASET_HAYSTACK_CAP) break;
-    buildItemKeys(it);
-    const text = Array.isArray(it.f) ? it._ft : `${it.t || ""} ${it.b || ""}`;
-    joined += " " + text.toLowerCase();
+// Build ONE Fuse index over ALL items from ALL datasets.
+// Each item is tagged with its source dataset name and category for
+// display and filtering. This replaces the old dataset-level search.
+function buildFlatItemFuse() {
+  const allItems = [];
+  for (const d of state.data.datasets) {
+    for (const it of d.items || []) {
+      buildItemKeys(it);
+      allItems.push({ ...it, _dataset: d.name, _category: d.category });
+    }
   }
-  d._haystack = joined.toLowerCase().slice(0, DATASET_HAYSTACK_CAP);
-  return d._haystack;
-}
-
-// Eagerly built at boot: one Fuse index over all datasets.
-function buildDatasetFuse() {
-  return new Fuse(state.data.datasets, fuseOptions([
-    { name: "name", weight: 3 },
-    { name: "description", weight: 2 },
-    { name: "_haystack", weight: 0.5 },
+  return new Fuse(allItems, fuseOptions([
+    { name: "t", weight: 3 },
+    { name: "_ft", weight: 2 },
+    { name: "b", weight: 1 },
   ]));
 }
 
+// Pagination state for search results
+const SEARCH_PAGE_SIZE = 20;
+let searchResults = [];
+let searchOffset = 0;
+
 function renderDatasetGrid() {
   const q = state.query.trim();
-  const all = state.data.datasets;
 
-  let cards; // { d, nr, dr }: dataset + name/description highlight ranges
-  if (q && state.data._datasetFuse) {
-    cards = [];
-    for (const r of state.data._datasetFuse.search(q)) {
-      if (state.category !== "all" && r.item.category !== state.category) continue;
-      const nr = [];
-      const dr = [];
-      for (const m of r.matches || []) {
-        if (m.key === "name") nr.push(...m.indices);
-        else if (m.key === "description") dr.push(...m.indices);
-      }
-      cards.push({ d: r.item, nr, dr });
-    }
+  if (q && state.data._flatItemFuse) {
+    // Search mode: search all items across all datasets
+    const results = state.data._flatItemFuse.search(q);
+    searchResults = state.category === "all"
+      ? results
+      : results.filter((r) => r.item._category === state.category);
+    searchOffset = 0;
+    renderSearchResults();
   } else {
-    const inCat = state.category === "all" ? all : all.filter((d) => d.category === state.category);
-    cards = [...inCat]
-      .sort((a, b) => (b.itemCount || 0) - (a.itemCount || 0))
-      .map((d) => ({ d, nr: [], dr: [] }));
+    // Browse mode (no query): show dataset cards sorted by item count
+    renderDatasetBrowse();
   }
+}
+
+function renderDatasetBrowse() {
+  const all = state.data.datasets;
+  const inCat = state.category === "all" ? all : all.filter((d) => d.category === state.category);
+  const cards = [...inCat]
+    .sort((a, b) => (b.itemCount || 0) - (a.itemCount || 0))
+    .map((d) => ({ d }));
 
   els.grid.innerHTML = "";
   els.empty.classList.toggle("hidden", cards.length > 0);
+  els.searchLoadMore.classList.add("hidden");
 
-  for (const { d, nr, dr } of cards) {
+  for (const { d } of cards) {
     const card = document.createElement("div");
     card.className = "card";
     card.setAttribute("role", "button");
@@ -212,10 +210,10 @@ function renderDatasetGrid() {
     const countStr = itemCount.toLocaleString ? itemCount.toLocaleString() : String(itemCount);
     card.innerHTML = `
       <div class="card-top">
-        <span class="card-name">${highlightIndices(d.name, nr)}</span>
+        <span class="card-name">${esc(d.name)}</span>
         <span class="badge ${esc(d.category)}">${esc(label)}</span>
       </div>
-      <div class="card-desc">${highlightIndices(d.description || "No description available.", dr)}</div>
+      <div class="card-desc">${esc(d.description || "No description available.")}</div>
       <div class="card-meta">
         <span>📦 ${esc(countStr)} entries</span>
         <span>📁 ${esc(d.path)}</span>
@@ -226,12 +224,77 @@ function renderDatasetGrid() {
     els.grid.appendChild(card);
   }
 
-  els.searchStats.textContent = q && state.data._datasetFuse
-    ? `${cards.length} match${cards.length === 1 ? "" : "es"}`
+  els.searchStats.textContent = "";
+}
+
+// Build a short highlighted snippet from an item for display in search results.
+function itemSnippet(it, m) {
+  if (Array.isArray(it.f) && it.f.length > 0) {
+    const kv = it.f[0];
+    const ranges = m && m.fields ? m.fields[0] : null;
+    const key = String(kv[0] ?? "");
+    const val = String(kv[1] ?? "").slice(0, 100);
+    return `<span class="field-key">${highlightIndices(key, ranges ? ranges.k : [])}</span>: <span class="field-val">${highlightIndices(val, ranges ? ranges.v : [])}</span>`;
+  }
+  if (it.b) {
+    const text = it.b.slice(0, 160);
+    const ranges = m && m.body ? m.body : [];
+    // Adjust ranges for truncation so marks stay within the snippet
+    const adjusted = ranges
+      .map(([s, e]) => [Math.min(s, 160), Math.min(e, 160)])
+      .filter(([s, e]) => s < e);
+    return highlightIndices(text, adjusted);
+  }
+  return "";
+}
+
+function renderSearchResults() {
+  const page = searchResults.slice(searchOffset, searchOffset + SEARCH_PAGE_SIZE);
+
+  els.grid.innerHTML = "";
+  els.empty.classList.toggle("hidden", page.length > 0);
+
+  for (const r of page) {
+    attachMatches(r);
+    const it = r.item;
+    const m = it._matches;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+
+    const title = highlightIndices(it.t || "(untitled)", m ? m.title : []);
+    const snippet = itemSnippet(it, m);
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="card-name">${title}</span>
+        <span class="badge">${esc(it._dataset)}</span>
+      </div>
+      <div class="card-desc">${snippet}</div>
+      <div class="card-meta">
+        <span>📂 ${esc(it._dataset)}</span>
+      </div>`;
+
+    // Find the parent dataset to open when clicked
+    const parentDataset = state.data.datasets.find((d) => d.name === it._dataset);
+    const open = () => { if (parentDataset) openDataset(parentDataset); };
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+
+    els.grid.appendChild(card);
+  }
+
+  // Show load-more if there are more results beyond the current page
+  const hasMore = searchOffset + SEARCH_PAGE_SIZE < searchResults.length;
+  els.searchLoadMore.classList.toggle("hidden", !hasMore);
+  els.searchStats.textContent = state.query.trim()
+    ? `${searchResults.length} match${searchResults.length === 1 ? "" : "es"}`
     : "";
 }
 
-/* ---------- item list ---------- */
+/* ---------- item list (dataset detail view) ---------- */
 
 // Last rendered filtered list, shared by renderItems and "Load more…".
 // Each item carries `_matches` with per-render-target ranges (set when a
@@ -327,13 +390,6 @@ function openDataset(d) {
   els.itemSearch.value = state.itemQuery;
   els.itemTitle.textContent = d.name;
   els.itemDesc.textContent = d.description || "";
-  // Folder links are relative to the repo root (../<path>). If the site is
-  // served from inside simple-website/ instead, fall back to <path>.
-  const rel = d.path.replace(/\/$/, "");
-  els.itemFolderLink.href = "../" + rel;
-  fetch("../" + rel + "/", { method: "HEAD" })
-    .then((r) => { if (!r.ok) els.itemFolderLink.href = rel + "/"; })
-    .catch(() => {});
   els.datasetView.classList.remove("active");
   els.itemView.classList.add("active");
   window.scrollTo(0, 0);
@@ -379,6 +435,16 @@ els.tabs.addEventListener("click", (e) => {
 });
 
 els.back.addEventListener("click", closeDataset);
+
+// Load more search results (main page pagination)
+els.searchLoadMore.addEventListener("click", () => {
+  if (searchResults.length > searchOffset + SEARCH_PAGE_SIZE) {
+    searchOffset += SEARCH_PAGE_SIZE;
+    renderSearchResults();
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+});
+
 els.itemList.addEventListener("click", (e) => {
   const btn = e.target.closest(".field-more");
   if (!btn) return;
@@ -420,10 +486,9 @@ fetch("data/datasets.json")
   .then((r) => r.json())
   .then((data) => {
     state.data = data;
-    // Build the dataset-level Fuse index once, up front. Item-level indexes
-    // are lazy (see buildItemFuse) since most datasets are never opened.
-    for (const d of data.datasets) datasetHaystack(d);
-    data._datasetFuse = buildDatasetFuse();
+    // Build the flat item Fuse index once, up front. All items from all
+    // datasets are flattened into a single searchable array.
+    data._flatItemFuse = buildFlatItemFuse();
     els.footerStats.textContent =
       `${data.stats.datasets} datasets · ${data.stats.items.toLocaleString()} entries · generated ${new Date(data.generatedAt).toLocaleString()}`;
     renderDatasetGrid();

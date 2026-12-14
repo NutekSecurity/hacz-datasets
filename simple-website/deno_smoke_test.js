@@ -1,113 +1,177 @@
-// Deno smoke test for app.js Fuse.js search layer (run from simple-website/).
-// Stubs the DOM, loads fuse.min.js then app.js via global eval, and exercises
-// the real search/highlight functions against the real datasets.json.
-// Usage: deno run --allow-read deno_smoke_test.js
+// Deno smoke test for app.js flat-item search layer
+// Usage: cd simple-website && deno run --allow-read deno_smoke_test.js
 
 const stubEl = () => ({
-  value: "",
-  textContent: "",
-  innerHTML: "",
-  href: "",
-  tabIndex: 0,
-  classList: {
-    _s: new Set(),
-    add(c) { this._s.add(c); },
-    remove(c) { this._s.delete(c); },
-    toggle(c, f) { f ? this.add(c) : this.remove(c); },
-    contains(c) { return this._s.has(c); },
-  },
-  addEventListener() {},
-  appendChild() {},
-  setAttribute() {},
-  querySelectorAll: () => [],
-  querySelector: () => null,
-  closest: () => null,
-  focus() {},
+  value: "", textContent: "", innerHTML: "", href: "", tabIndex: 0,
+  classList: { add: () => {}, remove: () => {}, toggle: () => {} },
+  childNodes: [], querySelector: () => null, addEventListener: () => {},
 });
 
 globalThis.document = {
-  getElementById: stubEl,
-  createElement: stubEl,
-  createDocumentFragment: () => ({ appendChild() {} }),
-  addEventListener() {},
-  activeElement: null,
+  getElementById: () => stubEl(),
+  querySelectorAll: () => [],
+  addEventListener: () => {},
+  body: { scrollHeight: 0 },
 };
-globalThis.window = { scrollTo() {} };
-globalThis.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+globalThis.window = { location: { href: "file:///test" }, scrollTo: () => {} };
+globalThis.fetch = () => Promise.resolve({ json: () => Promise.resolve({}) });
 
-// Load the UMD bundle so it sets globalThis.Fuse, then load app.js with a
-// test hook exposing the search internals.
-(0, eval)(await Deno.readTextFile("fuse.min.js"));
-const testHook =
-  "\nglobalThis.__t = { state, highlightIndices, buildItemKeys, remapFtRanges, datasetHaystack, fuseOptions, attachMatches, buildDatasetFuse, buildItemFuse };";
-(0, eval)(await Deno.readTextFile("app.js") + testHook);
-const t = globalThis.__t;
+// Load fuse.min.js as a browser global
+const fuseSrc = await Deno.readTextFile("fuse.min.js");
+await eval(fuseSrc);
 
-const data = JSON.parse(await Deno.readTextFile("data/datasets.json"));
-
-let failures = 0;
-const check = (name, cond) => {
-  if (cond) console.log(`PASS  ${name}`);
-  else { console.error(`FAIL  ${name}`); failures++; }
+const appJs = await Deno.readTextFile("app.js");
+// Append test hooks at the end (after all declarations are in scope)
+const hookSrc = `
+globalThis.__t = {
+  state, highlightIndices, buildItemKeys, remapFtRanges,
+  fuseOptions, attachMatches, buildFlatItemFuse,
+  buildItemFuse, itemSnippet, esc,
+  SEARCH_PAGE_SIZE,
+  get searchResults() { return searchResults; },
+  set searchResults(v) { searchResults = v; },
+  get searchOffset() { return searchOffset; },
+  set searchOffset(v) { searchOffset = v; },
+  renderDatasetGrid, renderSearchResults, renderDatasetBrowse,
+  renderItems, openDataset, closeDataset,
 };
+`;
+// Replace the boot fetch with a no-op, then append hooks
+const patched = appJs
+  .replace(
+    /fetch\("data\/datasets\.json"\)[\s\S]*$/,
+    hookSrc
+  );
+const t = await eval(patched);
 
-// --- highlightIndices ---
-// Inclusive [start,end] pairs must become half-open and merge when adjacent.
-check("highlightIndices merges adjacent ranges",
-  t.highlightIndices("abcdef", [[0, 1], [2, 3]]) === "<mark>abcd</mark>ef");
-check("highlightIndices escapes HTML",
-  t.highlightIndices("a<b&c", [[0, 2]]) === "<mark>a&lt;b</mark>&amp;c");
-check("highlightIndices without ranges is plain escaped",
-  t.highlightIndices("a<b", []) === "a&lt;b");
-
-// --- field-span remapping ---
-// Item shape {t, f:[[k,v]...]}: build _ft + span map, then verify remapped
-// ranges land on the correct key/value offsets.
-const item = { t: "probe", f: [["name", "mitre"], ["desc", "a description"]] };
-t.buildItemKeys(item);
-// _ft = "name mitre desc a description "
-// Search for the substring "mitre" in _ft: positions 5..9 (inclusive).
-const ftIdx = item._ft.indexOf("mitre");
-check("_ft joins fields with separators", ftIdx === 5);
-const remapped = t.remapFtRanges(item, [[ftIdx, ftIdx + 4]]);
-check("remap finds field 0 (name)", remapped.length > 0 && remapped[0] !== undefined);
-const field0 = remapped.find((r, i) => r); // first truthy slot
-check("remapped value offsets point into 'mitre'",
-  field0.v.some(([s, e]) => s === 0 && e === 0));
-// Remap the whole _ft and confirm every char lands somewhere valid.
-const allRanges = t.remapFtRanges(item, [[0, item._ft.length - 1]]);
-check("remap covers both fields", allRanges.filter(Boolean).length === 2);
-
-// --- real-data dataset search ---
-t.state.data = data;
-for (const d of data.datasets) t.datasetHaystack(d);
-const dfuse = t.buildDatasetFuse();
-
-const mitreHits = dfuse.search("mitre").map((r) => r.item.name);
-console.log(`"mitre" matched: ${mitreHits.slice(0, 5).join(", ")}`);
-check("'mitre' matches a MITRE dataset", mitreHits.some((n) => /mitre/i.test(n)));
-
-const tight = dfuse.search("local security authority mitre").map((r) => r.item.name);
-console.log(`"local security authority mitre" matched ${tight.length} datasets`);
-check("multi-word query is selective (< half of 78)",
-  tight.length > 0 && tight.length < data.datasets.length / 2);
-check("MITRE dataset ranks near the top of the tight query",
-  tight.length > 0 && /mitre/i.test(tight[0]));
-
-// --- item-level search + match attachment ---
-const mitreDs = data.datasets.find((d) => /mitre/i.test(d.name));
-check("found a MITRE dataset for item tests", !!mitreDs);
-if (mitreDs) {
-  check("buildItemFuse succeeds", t.buildItemFuse(mitreDs) === true);
-  const res = mitreDs._itemFuse.search("mitre");
-  check("item search finds items in MITRE dataset", res.length > 0);
-  if (res.length) {
-    t.attachMatches(res[0]);
-    const m = res[0].item._matches;
-    check("attachMatches stores title/body/fields",
-      m && Array.isArray(m.title) && Array.isArray(m.body) && Array.isArray(m.fields));
-  }
+let passed = 0, failed = 0;
+function check(name, actual, expected) {
+  const match = actual === expected;
+  if (match) { passed++; console.log(`  PASS: ${name}`); }
+  else { failed++; console.log(`  FAIL: ${name} — got "${actual}", expected "${expected}"`); }
 }
 
-console.log(failures === 0 ? "\nALL TESTS PASSED" : `\n${failures} FAILURE(S)`);
-Deno.exit(failures === 0 ? 0 : 1);
+console.log("\n=== highlightIndices ===");
+check("merges adjacent ranges",
+  t.highlightIndices("abcdef", [[0, 1], [2, 3]]),
+  "<mark>abcd</mark>ef");
+check("escapes HTML",
+  t.highlightIndices("a<b&c", [[0, 2]]),
+  "<mark>a&lt;b</mark>&amp;c");
+check("no ranges returns escaped",
+  t.highlightIndices("a<b", []),
+  "a&lt;b");
+
+console.log("\n=== buildItemKeys ===");
+const fItem = { f: [["a", "1"], ["b", "2"]] };
+t.buildItemKeys(fItem);
+check("_ft is joined string", fItem._ft, "a 1 b 2 ");
+check("_ftSpans has entries", Array.isArray(fItem._ftSpans) && fItem._ftSpans.length > 0, true);
+
+const bItem = { t: "x", b: "hello" };
+t.buildItemKeys(bItem);
+check("_ft empty for b-shape", bItem._ft, "");
+
+console.log("\n=== remapFtRanges ===");
+const ftItem = { f: [["key", "value"]], t: "title" };
+t.buildItemKeys(ftItem);
+const ranges = [[0, 2]];
+const remapped = t.remapFtRanges(ftItem, ranges);
+check("remap produces field 0 entry", remapped[0] !== undefined, true);
+
+console.log("\n=== fuseOptions ===");
+const opts = t.fuseOptions([{ name: "t", weight: 1 }]);
+check("threshold set", opts.threshold, 0.4);
+check("minMatchCharLength set", opts.minMatchCharLength, 2);
+check("includeMatches true", opts.includeMatches, true);
+
+console.log("\n=== buildFlatItemFuse ===");
+t.state.data = {
+  datasets: [
+    {
+      name: "Alpha", category: "text",
+      items: [
+        { t: "entry1", b: "The first entry", f: [["k1", "val1"]] },
+        { t: "entry2", b: "The second entry" },
+      ],
+    },
+    {
+      name: "Beta", category: "code",
+      items: [
+        { t: "entry3", b: "Entry three" },
+        { t: "entry4", b: "Entry four" },
+      ],
+    },
+  ],
+};
+t.state.data._flatItemFuse = t.buildFlatItemFuse();
+check("fuse created", t.state.data._flatItemFuse !== undefined, true);
+
+const resEntry = t.state.data._flatItemFuse.search("entry");
+check("search 'entry' finds 4 items", resEntry.length, 4);
+
+const resFirst = t.state.data._flatItemFuse.search("first");
+check("search 'first' finds 1 item", resFirst.length, 1);
+
+const resK1 = t.state.data._flatItemFuse.search("k1");
+check("search 'k1' finds 1 item", resK1.length, 1);
+
+const resEmpty = t.state.data._flatItemFuse.search("\n");
+check("empty search returns 0 (minMatchCharLength)", resEmpty.length, 0);
+
+check("result has _dataset tag", resEntry[0].item._dataset !== undefined, true);
+check("result has _category tag", resEntry[0].item._category !== undefined, true);
+
+console.log("\n=== attachMatches ===");
+const r0 = resEntry[0];
+t.attachMatches(r0);
+check("_matches set on item", r0.item._matches !== undefined, true);
+check("matches has title array", Array.isArray(r0.item._matches.title), true);
+check("matches has body array", Array.isArray(r0.item._matches.body), true);
+check("matches has fields array", Array.isArray(r0.item._matches.fields), true);
+
+console.log("\n=== itemSnippet ===");
+const snippetItem = { t: "title", b: "This is a long body text." };
+const snippet = t.itemSnippet(snippetItem, null);
+check("snippet is a string", typeof snippet, "string");
+
+const fieldSnippetItem = { t: "title", f: [["key", "value"]] };
+t.buildItemKeys(fieldSnippetItem);
+const fieldSnippet = t.itemSnippet(fieldSnippetItem, null);
+check("field snippet contains key", fieldSnippet.includes("key"), true);
+
+console.log("\n=== pagination ===");
+t.searchResults = resEntry;
+t.searchOffset = 0;
+const page1 = t.searchResults.slice(0, t.SEARCH_PAGE_SIZE);
+check("page 1 has all 4", page1.length, 4);
+
+t.searchResults = Array(50).fill(null).map((_, i) => ({ item: { t: `item${i}` } }));
+t.searchOffset = 0;
+const page2 = t.searchResults.slice(0, t.SEARCH_PAGE_SIZE);
+check("page 2 truncated to PAGE_SIZE", page2.length, t.SEARCH_PAGE_SIZE);
+t.searchOffset = t.SEARCH_PAGE_SIZE;
+const page3 = t.searchResults.slice(t.searchOffset, t.searchOffset + t.SEARCH_PAGE_SIZE);
+check("page 3 continues from offset", page3.length, t.SEARCH_PAGE_SIZE);
+
+console.log("\n=== category filtering ===");
+const codeResults = t.state.data._flatItemFuse.search("entry")
+  .filter(r => r.item._category === "code");
+check("category 'code' filters to 2 items", codeResults.length, 2);
+
+const textResults = t.state.data._flatItemFuse.search("entry")
+  .filter(r => r.item._category === "text");
+check("category 'text' filters to 2 items", textResults.length, 2);
+
+console.log("\n=== buildItemFuse (per-dataset lazy) ===");
+const d = t.state.data.datasets[0];
+t.buildItemFuse(d);
+check("dataset fuse created", d._itemFuse !== undefined, true);
+const dRes = d._itemFuse.search("entry");
+check("dataset fuse search works", dRes.length, 2);
+
+console.log("\n=== esc ===");
+check("escapes all special chars", t.esc('<a&"\''), "&lt;a&amp;&quot;&#39;");
+
+console.log(`\n=== Results: ${passed} passed, ${failed} failed ===`);
+if (failed > 0) Deno.exit(1);

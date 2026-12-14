@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HACKZ Datasets — Cybersecurity Knowledge Browser</title>
+  <title>HACZ Datasets — Cybersecurity Knowledge Browser</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <h1 class="logo">⚔ HACKZ <span>Datasets</span></h1>
+      <h1 class="logo">⚔ HACZ <span>Datasets</span></h1>
       <p class="tagline">Red Team · Blue Team · General Security Knowledge</p>
       <div class="search-wrap">
         <input id="search" type="search" placeholder="Fuzzy search datasets and entries…" autocomplete="off" spellcheck="false" />
@@ -31,6 +31,7 @@
       <div id="empty-state" class="empty-state hidden">
         <p>No datasets match your search.</p>
       </div>
+      <button id="search-load-more" class="load-more hidden">Load more results</button>
     </section>
 
     <section id="item-view" class="view">
@@ -38,7 +39,6 @@
       <div class="item-header">
         <h2 id="item-title"></h2>
         <p id="item-desc" class="item-desc"></p>
-        <a id="item-folder-link" class="folder-link" target="_blank" rel="noopener">📁 Open source folder</a>
       </div>
       <input id="item-search" type="search" placeholder="Search within this dataset…" autocomplete="off" />
       <div id="item-list" class="item-list"></div>
