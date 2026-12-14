@@ -8,7 +8,7 @@ This repository contains **70+ datasets** organized as individual folders. Each 
 
 - **Data files** (`.jsonl`, `.json`, `.csv`, `.txt`)
 - **README** with description and usage
-- **Git LFS support** for large files
+- **Git LFS support** for large files (required for some datasets — see Requirements below)
 
 ### Dataset Categories
 
@@ -98,7 +98,7 @@ python3 -m http.server 8080
 ### Requirements
 
 - **Python 3.7+** — Required for `build.py` and the web server (Windows users: download from [python.org](https://www.python.org/downloads/))
-- **Git LFS** (optional) — auto-downloads large pointer files
+- **Git LFS** — Required for building datasets with large files (auto-downloads pointer files from Hugging Face)
 - **Modern browser** with ES6+ support
 
 ### Testing
