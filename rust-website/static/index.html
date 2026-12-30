@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HACZ Datasets — Blazing-Fast Rust Cybersecurity Browser</title>
+  <meta name="description" content="Explore 78+ open-source cybersecurity datasets (Red Team, Blue Team, General Security) powered by a Rust fuzzy search engine with Hugging Face source attribution." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="logo">⚔ HACZ <span>Datasets</span></h1>
+          <p class="tagline">Red Team · Blue Team · General Security · Powered by Rust</p>
+        </div>
+        <div class="header-badges">
+          <span class="engine-badge" id="engine-badge">⚡ Rust Fuzzy Engine</span>
+          <button class="sources-btn" id="open-sources-btn" type="button">🤗 Hugging Face Sources</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Fuzzy search 38,000+ entries &amp; datasets… (press / to focus)" autocomplete="off" spellcheck="false" maxlength="200" />
+        <span class="search-hint" id="search-stats"></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Dataset categories">
+    <button class="tab active" data-cat="all" type="button">All</button>
+    <button class="tab tab-red" data-cat="red_team" type="button">🔴 Red Team</button>
+    <button class="tab tab-blue" data-cat="blue_team" type="button">🔵 Blue Team</button>
+    <button class="tab tab-general" data-cat="general" type="button">🧠 General</button>
+    <button class="tab tab-sources" data-cat="sources" type="button">🤗 Sources &amp; Licenses</button>
+  </nav>
+
+  <main>
+    <section id="dataset-view" class="view active">
+      <div id="search-items-section" class="hidden">
+        <div class="section-head">
+          <h2 class="section-title">Matching Entries</h2>
+          <span id="items-match-count" class="section-meta"></span>
+        </div>
+        <div id="global-item-list" class="item-list"></div>
+        <button id="search-load-more" class="load-more hidden" type="button">Load more entries</button>
+      </div>
+
+      <div id="datasets-section">
+        <div class="section-head">
+          <h2 class="section-title" id="datasets-section-title">Datasets</h2>
+          <span id="datasets-match-count" class="section-meta"></span>
+        </div>
+        <div id="dataset-grid" class="grid"></div>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>No datasets or entries match your search.</p>
+      </div>
+    </section>
+
+    <section id="item-view" class="view">
+      <button id="back-btn" class="back-btn" type="button">← Back to datasets</button>
+      <div class="item-header">
+        <div class="item-header-top">
+          <h2 id="item-title"></h2>
+          <span id="item-category-badge" class="cat-badge"></span>
+        </div>
+        <p id="item-desc" class="item-desc"></p>
+        <div id="item-source-bar" class="source-bar"></div>
+      </div>
+      <div class="search-wrap inner-search-wrap">
+        <input id="item-search" type="search" placeholder="Fuzzy search within this dataset…" autocomplete="off" spellcheck="false" maxlength="200" />
+        <span class="search-hint" id="item-search-stats"></span>
+      </div>
+      <div id="item-list" class="item-list"></div>
+      <button id="load-more" class="load-more hidden" type="button">Load more</button>
+    </section>
+
+    <section id="sources-view" class="view">
+      <div class="sources-intro">
+        <h2>🤗 Open-Source Dataset Attribution</h2>
+        <p>All datasets indexed in HACZ Datasets originate from open-source repositories on Hugging Face. Below is the full attribution table with repository links, authors, and licenses.</p>
+      </div>
+      <div id="sources-table-wrap" class="sources-table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-stats">Loading index…</span>
+    <span class="footer-note">Open-source cybersecurity datasets · Indexed in memory with Rust <code>nucleo-matcher</code></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

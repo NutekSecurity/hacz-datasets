@@ -1,0 +1,28 @@
+# Keep Docker build context small and fast (~27 MB)
+.git
+.github
+**/target
+**/.venv
+**/venv
+**/__pycache__
+.DS_Store
+*.log
+
+# Raw dataset folders are already indexed in simple-website/data/datasets.json
+# and rust-website/sources.json
+*_Dataset/
+*_dataset/
+*-en/
+*.jsonl/
+airecon-datasets/
+blue_team_defense_dataset/
+incident-response-playbooks/
+kubernetes-security/
+linux_window_priv_esic_dataset/
+nosql_injection_dataset/
+phishing_benign_email_dataset/
+polyglot_paylods_datasets/
+redteam_manualcommands/
+software_vulnerabilities_dataset/
+supply-chain-security/
+threat-intelligence/

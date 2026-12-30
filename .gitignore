@@ -10,3 +10,6 @@ Thumbs.db
 
 # Temp logs from the one-time Git LFS pointer recovery
 _lfs_fix*.log
+
+# Rust build artifacts
+rust-website/target/

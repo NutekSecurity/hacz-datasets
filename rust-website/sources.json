@@ -1,0 +1,548 @@
+{
+  "ai-agent-evasion-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=AI_Agent_Evasion_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "anti-forensic-dataset-jsonl": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=ANTI_forensic_dataset.jsonl",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "api-misconfiguration-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=API_MISCONFIGURATION_DATASET",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "apt-style-privilege-escalation-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=APT_STYLE_Privilege_Escalation_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "advanced-siem-dataset": {
+    "url": "https://huggingface.co/datasets/darkknight25/Advanced_SIEM_Dataset",
+    "search_url": "https://huggingface.co/datasets?search=Advanced_SIEM_Dataset",
+    "author": "darkknight25",
+    "license": null,
+    "verified": true
+  },
+  "adversarial-machine-learning-textfooler-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Adversarial_Machine_Learning_TextFooler_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "cloud-vulnerabilities-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Cloud_Vulnerabilities_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "cryptanalysis-toolkit-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Cryptanalysis_Toolkit_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "exploit-database-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Exploit_Database_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "forensic-toolkit-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Forensic_Toolkit_Dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "incident-response-playbook-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Incident_Response_Playbook_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "interrogation-dataset-for-ai-deception-detection": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Interrogation_Dataset_for_AI_Deception_Detection",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "kali-linux-toolkit-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=KALI_LINUX_TOOLKIT_DATASET",
+    "author": "sunny",
+    "license": "mit",
+    "verified": false
+  },
+  "lotl-apt-red-team-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=LOTL_APT_Red_Team_Dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "linux-terminal-commands-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Linux_Terminal_Commands_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "malicious-file-trick-detection-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Malicious_File_Trick_Detection_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "mitre-attacks-framework-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Mitre_Attacks_Framework_Dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "modern-cyber-threat-simulation-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Modern_Cyber_Threat_Simulation_Dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "multilingual-jailbreak-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Multilingual_Jailbreak_Dataset",
+    "author": null,
+    "license": "mit",
+    "verified": false
+  },
+  "networking-commands-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Networking_Commands_Dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "phishing-link-pattern-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Phishing_Link_Pattern_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "prompt-injection-benign-prompt-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Prompt_Injection_Benign_Prompt_Dataset",
+    "author": "sunny Thakur ",
+    "license": "mit",
+    "verified": false
+  },
+  "red-team-prompt-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=RED_TEAM_PROMPT_DATASET",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "red-team-tactics-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=RED_team_tactics_dataset",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "red-team-operations-shellscript-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Red_Team_Operations_ShellScript_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "reverse-shell-payloads-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Reverse_Shell_Payloads_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "shellcode-exploit-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Shellcode_Exploit_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "smart-contract-vulnerability-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Smart_Contract_Vulnerability_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "vulnerable-programming-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Vulnerable_Programming_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "waf-detection-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=WAF_DETECTION_DATASET",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "web-application-payloads-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=Web_Application_Payloads_Dataset",
+    "author": null,
+    "license": null,
+    "verified": false
+  },
+  "yara-rules-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=YARA_Rules_Dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "ad-attacks-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/ad-attacks-en",
+    "search_url": "https://huggingface.co/datasets?search=ad-attacks-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "ad-tiering-model-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/ad-tiering-model-en",
+    "search_url": "https://huggingface.co/datasets?search=ad-tiering-model-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "ai-act-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/ai-act-en",
+    "search_url": "https://huggingface.co/datasets?search=ai-act-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "ai-cybersecurity-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/ai-cybersecurity-en",
+    "search_url": "https://huggingface.co/datasets?search=ai-cybersecurity-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "airecon-datasets": {
+    "url": "https://huggingface.co/datasets/pikpikcu/airecon-datasets",
+    "search_url": "https://huggingface.co/datasets?search=airecon-datasets",
+    "author": "pikpikcu",
+    "license": "mit",
+    "verified": true
+  },
+  "blue-team-defense-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=blue_team_defense_dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "bug-bounty-pentest-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/bug-bounty-pentest-fr",
+    "search_url": "https://huggingface.co/datasets?search=bug-bounty-pentest-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "cis-controls-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/cis-controls-en",
+    "search_url": "https://huggingface.co/datasets?search=cis-controls-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "cloud-security-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/cloud-security-en",
+    "search_url": "https://huggingface.co/datasets?search=cloud-security-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "compliance-eu-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/compliance-eu-en",
+    "search_url": "https://huggingface.co/datasets?search=compliance-eu-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "cve-top100-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/cve-top100-en",
+    "search_url": "https://huggingface.co/datasets?search=cve-top100-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "devsecops-pipeline-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/devsecops-pipeline-fr",
+    "search_url": "https://huggingface.co/datasets?search=devsecops-pipeline-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "dora-controls-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/dora-controls-en",
+    "search_url": "https://huggingface.co/datasets?search=dora-controls-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "edr-evasion-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/edr-evasion-en",
+    "search_url": "https://huggingface.co/datasets?search=edr-evasion-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "forensics-windows-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/forensics-windows-en",
+    "search_url": "https://huggingface.co/datasets?search=forensics-windows-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "gdpr-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/rgpd-fr",
+    "search_url": "https://huggingface.co/datasets?search=gdpr-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "incident-response-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/incident-response-en",
+    "search_url": "https://huggingface.co/datasets?search=incident-response-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "incident-response-playbooks": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/incident-response-playbooks",
+    "search_url": "https://huggingface.co/datasets?search=incident-response-playbooks",
+    "author": "AYI-NEDJIMI",
+    "license": "mit",
+    "verified": true
+  },
+  "iso27001-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/iso27001-en",
+    "search_url": "https://huggingface.co/datasets?search=iso27001-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "k8s-security-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/k8s-security-en",
+    "search_url": "https://huggingface.co/datasets?search=k8s-security-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "kubernetes-security": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/kubernetes-security",
+    "search_url": "https://huggingface.co/datasets?search=kubernetes-security",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "linux-window-priv-esic-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=linux_window_priv_esic_dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "llm-security-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/llm-security-en",
+    "search_url": "https://huggingface.co/datasets?search=llm-security-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "m365-security-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/m365-security-en",
+    "search_url": "https://huggingface.co/datasets?search=m365-security-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "mitre-attack-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/mitre-attack-en",
+    "search_url": "https://huggingface.co/datasets?search=mitre-attack-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "nis2-directive-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/nis2-directive-fr",
+    "search_url": "https://huggingface.co/datasets?search=nis2-directive-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "nist-csf-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/nist-csf-en",
+    "search_url": "https://huggingface.co/datasets?search=nist-csf-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "nosql-injection-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=nosql_injection_dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "oauth-api-security-en": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=oauth-api-security-en",
+    "author": "OAuth & API Security (English)",
+    "license": "apache-2.0",
+    "verified": false
+  },
+  "owasp-top10-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/owasp-top10-en",
+    "search_url": "https://huggingface.co/datasets?search=owasp-top10-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "pentest-checklist-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/pentest-checklist-en",
+    "search_url": "https://huggingface.co/datasets?search=pentest-checklist-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "phishing-benign-email-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=phishing_benign_email_dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "polyglot-paylods-datasets": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=polyglot_paylods_datasets",
+    "author": "sunnythakur",
+    "license": "mit",
+    "verified": false
+  },
+  "post-quantum-crypto-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/post-quantum-crypto-en",
+    "search_url": "https://huggingface.co/datasets?search=post-quantum-crypto-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "prompt-engineering-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/prompt-engineering-en",
+    "search_url": "https://huggingface.co/datasets?search=prompt-engineering-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "rag-langchain-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/rag-langchain-en",
+    "search_url": "https://huggingface.co/datasets?search=rag-langchain-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "ransomware-playbooks-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/ransomware-playbooks-en",
+    "search_url": "https://huggingface.co/datasets?search=ransomware-playbooks-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "redteam-manualcommands": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=redteam_manualcommands",
+    "author": null,
+    "license": null,
+    "verified": false
+  },
+  "sbom-compliance-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/sbom-compliance-en",
+    "search_url": "https://huggingface.co/datasets?search=sbom-compliance-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "soc-analyst-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/soc-analyst-fr",
+    "search_url": "https://huggingface.co/datasets?search=soc-analyst-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "software-vulnerabilities-dataset": {
+    "url": null,
+    "search_url": "https://huggingface.co/datasets?search=software_vulnerabilities_dataset",
+    "author": "sunny thakur",
+    "license": "mit",
+    "verified": false
+  },
+  "supply-chain-attacks-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/supply-chain-attacks-en",
+    "search_url": "https://huggingface.co/datasets?search=supply-chain-attacks-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "supply-chain-security": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/supply-chain-security",
+    "search_url": "https://huggingface.co/datasets?search=supply-chain-security",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "threat-hunting-soc-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/threat-hunting-soc-en",
+    "search_url": "https://huggingface.co/datasets?search=threat-hunting-soc-en",
+    "author": "AYI-NEDJIMI",
+    "license": null,
+    "verified": true
+  },
+  "threat-intelligence": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/threat-intelligence",
+    "search_url": "https://huggingface.co/datasets?search=threat-intelligence",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  },
+  "zero-trust-en": {
+    "url": "https://huggingface.co/datasets/AYI-NEDJIMI/zero-trust-fr",
+    "search_url": "https://huggingface.co/datasets?search=zero-trust-en",
+    "author": "AYI-NEDJIMI",
+    "license": "apache-2.0",
+    "verified": true
+  }
+}
