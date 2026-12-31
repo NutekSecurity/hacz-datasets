@@ -4,11 +4,11 @@ This repository is ready for automated CI/CD deployment from **GitHub → Cloud 
 
 ## 1. Prerequisites (one-time GCP setup)
 
-Set your GCP project and region (default in `cloudbuild.yaml` is `europe-central2` / Warsaw):
+Set your GCP project and region (default in `cloudbuild.yaml` is `europe-west4` / Netherlands):
 
 ```bash
 export PROJECT_ID="your-gcp-project-id"
-export REGION="europe-central2"
+export REGION="europe-west4"
 
 gcloud config set project "$PROJECT_ID"
 

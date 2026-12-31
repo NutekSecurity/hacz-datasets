@@ -1,6 +1,6 @@
 # Google Cloud Build pipeline: GitHub -> Artifact Registry -> Cloud Run
 substitutions:
-  _REGION: europe-central2
+  _REGION: europe-west4
   _AR_REPO: hacz-datasets
   _SERVICE_NAME: hacz-datasets
   _MIN_INSTANCES: "0"
